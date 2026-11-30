@@ -1,0 +1,95 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Achado', typeNamePlural: 'Achados',
+                title: { type: #STANDARD, value: 'Nome' },
+                description: { type: #STANDARD, value: 'Usuario' } },
+  presentationVariant: [ { sortOrder: [ { by: 'Quantidade', direction: #DESC } ], visualizations: [ { type: #AS_LINEITEM } ] } ],
+  // As abas do app, pelo tipo do usuario (decisao de 18/11/2026)
+  selectionVariant: [
+    { qualifier: 'Pessoas',  text: 'Pessoas',            filter: 'TipoUsuario EQ "Pessoa"' },
+    { qualifier: 'Tecnicos', text: 'Usuários técnicos',  filter: 'TipoUsuario EQ "Técnico"' },
+    { qualifier: 'SemCad',   text: 'Usuário inexistente', filter: 'TipoUsuario EQ "Sem cadastro"' },
+    { qualifier: 'Rede',     text: 'Sem usuário (rede)', filter: 'TipoUsuario EQ "Sem usuário"' },
+    { qualifier: 'Sap',      text: 'Usuários da SAP',    filter: 'TipoUsuario EQ "Usuário da SAP"' },
+    { qualifier: 'Aceitos',  text: 'Aceitos por exceção', filter: 'Situacao EQ "Aceito"' } ]
+}
+annotate entity ZC_AIG_RX_ACHADOS with
+{
+  @UI.facet: [ { id: 'Achado', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'O achado', position: 10 },
+               { id: 'Lupa', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Lupa',
+                 label: 'A lupa: o que levar ao Basis', position: 20 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @UI.lineItem: [ { position: 10, importance: #MEDIUM, label: 'Dia' } ]
+  @UI.identification: [ { position: 80, label: 'Dia' } ]
+  @EndUserText.label: 'Dia'
+  Dia;
+  @UI.lineItem: [ { position: 20, importance: #MEDIUM, label: 'Hora' } ]
+  @UI.identification: [ { position: 90, label: 'Hora (início)' } ]
+  @EndUserText.label: 'Hora'
+  Hora;
+  @UI.selectionField: [ { position: 30 } ]
+  @UI.lineItem: [ { position: 30, importance: #HIGH, label: 'Regra' } ]
+  @UI.identification: [ { position: 10, label: 'Regra' } ]
+  @EndUserText.label: 'Regra'
+  Regra;
+  @UI.selectionField: [ { position: 20 } ]
+  @UI.lineItem: [ { position: 60, importance: #HIGH, label: 'Usuário' } ]
+  @UI.identification: [ { position: 30, label: 'Usuário' } ]
+  @UI.fieldGroup: [ { qualifier: 'Lupa', position: 10, label: 'Usuário suspeito' } ]
+  @EndUserText.label: 'Usuário'
+  Usuario;
+  @UI.lineItem: [ { position: 65, importance: #MEDIUM, label: 'Tipo do usuário' } ]
+  @UI.identification: [ { position: 35, label: 'Tipo do usuário' } ]
+  @UI.selectionField: [ { position: 25 } ]
+  @EndUserText.label: 'Tipo do usuário'
+  TipoUsuario;
+  @UI.lineItem: [ { position: 67, importance: #LOW, label: 'Situação' } ]
+  @UI.identification: [ { position: 36, label: 'Situação (aberto ou aceito por exceção)' } ]
+  @EndUserText.label: 'Situação'
+  Situacao;
+  @UI.hidden: true
+  GravidadeNum;
+  @UI.lineItem: [ { position: 70, importance: #MEDIUM, label: 'IP' } ]
+  @UI.identification: [ { position: 40, label: 'IP' } ]
+  @EndUserText.label: 'IP'
+  Ip;
+  @UI.lineItem: [ { position: 40, importance: #HIGH, label: 'O que pegou' } ]
+  @UI.identification: [ { position: 20, label: 'O que pegou' } ]
+  @EndUserText.label: 'O que pegou'
+  Nome;
+  @UI.selectionField: [ { position: 40 } ]
+  @UI.lineItem: [ { position: 50, importance: #HIGH, label: 'Gravidade', criticality: 'Criticidade' } ]
+  @UI.identification: [ { position: 25, label: 'Gravidade', criticality: 'Criticidade' } ]
+  @EndUserText.label: 'Gravidade'
+  Gravidade;
+  @UI.hidden: true
+  Criticidade;
+  @UI.lineItem: [ { position: 80, importance: #HIGH, label: 'Vezes' } ]
+  @UI.identification: [ { position: 50, label: 'Vezes' } ]
+  @EndUserText.label: 'Vezes'
+  Quantidade;
+  @UI.hidden: true
+  Achados;
+  @UI.lineItem: [ { position: 90, importance: #LOW, label: 'Primeiro' } ]
+  @UI.identification: [ { position: 60, label: 'Primeiro (AAAAMMDDhhmmss)' } ]
+  @EndUserText.label: 'Primeiro'
+  Primeiro;
+  @UI.lineItem: [ { position: 100, importance: #LOW, label: 'Último' } ]
+  @UI.identification: [ { position: 70, label: 'Último (AAAAMMDDhhmmss)' } ]
+  @EndUserText.label: 'Último'
+  Ultimo;
+  @UI.identification: [ { position: 76, label: 'Terminal' } ]
+  @EndUserText.label: 'Terminal'
+  Terminal;
+  @UI.identification: [ { position: 77, label: 'Eventos' } ]
+  @EndUserText.label: 'Eventos'
+  Eventos;
+  @UI.lineItem: [ { position: 110, importance: #LOW, label: 'Detalhe' } ]
+  @UI.identification: [ { position: 75, label: 'Detalhe' } ]
+  @UI.fieldGroup: [ { qualifier: 'Lupa', position: 20, label: 'O que ele fez' } ]
+  @EndUserText.label: 'Detalhe'
+  Detalhe;
+  @UI.identification: [ { position: 95, label: 'Coletado em' } ]
+  @EndUserText.label: 'Coletado em'
+  ColetadoEm;
+}

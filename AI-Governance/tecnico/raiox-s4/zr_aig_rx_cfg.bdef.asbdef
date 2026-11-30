@@ -1,0 +1,35 @@
+managed implementation in class zbp_aig_rx_cfg unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_AIG_RX_CFG alias Configuracao
+persistent table zaig_rx_cfg
+draft table zaig_rx_cfg_d
+etag master LocalAlteradoEm
+lock master total etag AlteradoEm
+authorization master ( global )
+{
+  field ( readonly ) Id, ModoTexto, GravidadeTexto, AlteradoPor, AlteradoEm, LocalAlteradoEm;
+
+  update;
+
+  validation conferir on save { field AvisoModo, AvisoGravidade, Destinatarios, VigiaHoras; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation conferir; }
+
+  mapping for zaig_rx_cfg
+  {
+    Id = id;
+    AvisoModo = aviso_modo;
+    AvisoGravidade = aviso_gravidade;
+    Destinatarios = destinatarios;
+    VigiaHoras = vigia_horas;
+    AlteradoPor = alterado_por;
+    AlteradoEm = alterado_em;
+    LocalAlteradoEm = local_alterado_em;
+  }
+}

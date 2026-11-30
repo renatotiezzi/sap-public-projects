@@ -1,0 +1,7 @@
+Sonda: 2026-11-25 15:20:14
+R06: ligada "", efeito B, parâmetros "", mudada por RXTIEZZI em 2026-11-25 15:19:14
+R16: ligada "X", efeito B, parâmetros "", mudada por RXTIEZZI em 2026-11-25 15:00:12
+PROVA-DENTRO pede a USR02 -> resultado B, motivo "ALVO_FORA_DA_LISTA", regra "": "USR02" não está na lista que a política CONSULTA libera para sap_ler_tabela.
+PROVA-CURIOSA já passou 20 chamadas hoje.
+PROVA-CURIOSA lê a MARA -> resultado P, motivo "", regra "R02": 
+

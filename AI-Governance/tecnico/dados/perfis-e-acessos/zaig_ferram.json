@@ -1,0 +1,44 @@
+{
+ "tabela": "ZAIG_FERRAM",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 4,
+ "dados": [
+  {
+   "FERRAMENTA": "sap_ler_tabela",
+   "TITULO": "Ler tabela",
+   "DESCRICAO": "Lê linhas de uma tabela do SAP, com filtro por campo. Só as tabelas que o perfil libera; campos mascarados não são devolvidos.",
+   "TIPO": "L",
+   "RISCO": "M",
+   "IMPLEMENTACAO": "LER_TABELA",
+   "ATIVA": "X"
+  },
+  {
+   "FERRAMENTA": "sap_descrever_tabela",
+   "TITULO": "Descrever tabela",
+   "DESCRICAO": "Os campos de uma tabela no dicionário do SAP: nome, chave, tipo, tamanho e descrição.",
+   "TIPO": "L",
+   "RISCO": "B",
+   "IMPLEMENTACAO": "DESCREVER_TABELA",
+   "ATIVA": "X"
+  },
+  {
+   "FERRAMENTA": "sap_ler_fonte",
+   "TITULO": "Ler código ABAP",
+   "DESCRICAO": "O código-fonte ativo de um programa, de uma classe ou de uma interface ABAP.",
+   "TIPO": "L",
+   "RISCO": "M",
+   "IMPLEMENTACAO": "LER_FONTE",
+   "ATIVA": "X"
+  },
+  {
+   "FERRAMENTA": "sap_buscar_objeto",
+   "TITULO": "Buscar objeto",
+   "DESCRICAO": "Acha objetos do repositório ABAP pelo nome, com * como curinga.",
+   "TIPO": "L",
+   "RISCO": "B",
+   "IMPLEMENTACAO": "BUSCAR_OBJETO",
+   "ATIVA": "X"
+  }
+ ]
+}

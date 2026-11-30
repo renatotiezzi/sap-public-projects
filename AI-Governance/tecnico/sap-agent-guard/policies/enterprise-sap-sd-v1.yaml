@@ -1,0 +1,47 @@
+# Organization policy. Lives on the gateway side; the agent, the harness and
+# the MCP server can neither read the full file nor change it.
+policy_id: enterprise-sap-sd-v1
+version: 1
+tenant: tenant-abc
+
+identity:
+  # Agent workloads (RFC 8693 act.sub) the organization recognizes.
+  trusted_actors:
+    - spiffe://corp.example/agent/claude-code
+    - spiffe://corp.example/agent/speedup
+  # A token WITHOUT an actor is a human credential (or an agent hiding behind
+  # one). Since 11/11/2026 (review 2, finding 5) it does nothing through the
+  # gateway: people use the Fiori; machines come as a named agent.
+  no_actor_allowed_actions: []
+
+environments:
+  QAS:
+    SalesOrder:
+      READ:
+        effect: allow
+        allow_data_classes: [public, internal]   # confidential is redacted
+        max_records: 50
+      CREATE:
+        effect: require_approval
+        allowed_sales_orgs: ["1010"]
+      UPDATE:
+        effect: require_approval
+        deny_if:
+          # SAP semantics, evaluated on the record as it is in SAP right now
+          - {attr: resource.TotalNetAmount, gt: "50000.00", reason: amount_above_agent_limit}
+      DELETE:
+        effect: deny
+  PRD:
+    SalesOrder:
+      READ:
+        effect: allow
+        allow_data_classes: [public, internal]
+        max_records: 20
+      CREATE: {effect: deny}
+      UPDATE: {effect: deny}
+      DELETE: {effect: deny}
+
+approval:
+  ttl_seconds: 120
+  four_eyes: true            # approver must differ from requester
+  approver_group: sd-approvers

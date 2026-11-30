@@ -1,0 +1,41 @@
+{
+ "tabela": "ZAIG_CONTROLE",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 3,
+ "dados": [
+  {
+   "CONTROLE_ID": "CPROVA01",
+   "TITULO": "Toda IA tem usuario tecnico proprio",
+   "DESCRICAO": "",
+   "DONO": "Dono de prova (Renato)",
+   "FREQUENCIA_DIAS": 30,
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 0,
+   "ALTERADO_POR": "",
+   "ALTERADO_EM": 0
+  },
+  {
+   "CONTROLE_ID": "CPROVA02",
+   "TITULO": "Nenhuma IA le tabela de RH",
+   "DESCRICAO": "",
+   "DONO": "Dono de prova (Renato)",
+   "FREQUENCIA_DIAS": 30,
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 0,
+   "ALTERADO_POR": "",
+   "ALTERADO_EM": 0
+  },
+  {
+   "CONTROLE_ID": "CPROVA03",
+   "TITULO": "Controle de prova que nunca recebe evidencia",
+   "DESCRICAO": "",
+   "DONO": "Dono de prova (Renato)",
+   "FREQUENCIA_DIAS": 30,
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 0,
+   "ALTERADO_POR": "",
+   "ALTERADO_EM": 0
+  }
+ ]
+}

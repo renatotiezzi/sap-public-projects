@@ -1,0 +1,224 @@
+{
+ "tabela": "ZAIG_RG_PAR",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 24,
+ "dados": [
+  {
+   "REGRA_ID": "P02",
+   "PARAM": "TIPOS",
+   "ORDEM": 1,
+   "TITULO": "Tipos de usuário aceitos",
+   "TIPO": "L",
+   "RECOMENDADO": "B,S",
+   "AJUDA": "B = sistema, S = serviço. A = diálogo (pessoa) quebra a regra."
+  },
+  {
+   "REGRA_ID": "P03",
+   "PARAM": "MESES",
+   "ORDEM": 1,
+   "TITULO": "Validade máxima (meses)",
+   "TIPO": "N",
+   "RECOMENDADO": "12",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P04",
+   "PARAM": "SISTEMAS",
+   "ORDEM": 1,
+   "TITULO": "Sistemas fechados para IA",
+   "TIPO": "L",
+   "RECOMENDADO": "PRD",
+   "AJUDA": "DEV, QAS ou PRD, separados por vírgula."
+  },
+  {
+   "REGRA_ID": "P05",
+   "PARAM": "SISTEMAS",
+   "ORDEM": 1,
+   "TITULO": "Sistemas de produção",
+   "TIPO": "L",
+   "RECOMENDADO": "PRD",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P05",
+   "PARAM": "DE",
+   "ORDEM": 2,
+   "TITULO": "Das",
+   "TIPO": "H",
+   "RECOMENDADO": "080000",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P05",
+   "PARAM": "ATE",
+   "ORDEM": 3,
+   "TITULO": "Até",
+   "TIPO": "H",
+   "RECOMENDADO": "180000",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P11",
+   "PARAM": "LINHAS",
+   "ORDEM": 1,
+   "TITULO": "Linhas por chamada",
+   "TIPO": "N",
+   "RECOMENDADO": "500",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P16",
+   "PARAM": "DIA",
+   "ORDEM": 1,
+   "TITULO": "Chamadas por dia",
+   "TIPO": "N",
+   "RECOMENDADO": "500",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P16",
+   "PARAM": "HORA",
+   "ORDEM": 2,
+   "TITULO": "Chamadas por hora",
+   "TIPO": "N",
+   "RECOMENDADO": "100",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P17",
+   "PARAM": "DE",
+   "ORDEM": 1,
+   "TITULO": "O expediente começa",
+   "TIPO": "H",
+   "RECOMENDADO": "070000",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P17",
+   "PARAM": "ATE",
+   "ORDEM": 2,
+   "TITULO": "O expediente acaba",
+   "TIPO": "H",
+   "RECOMENDADO": "200000",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P18",
+   "PARAM": "BARRADAS",
+   "ORDEM": 1,
+   "TITULO": "Barradas até suspender",
+   "TIPO": "N",
+   "RECOMENDADO": "10",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "P18",
+   "PARAM": "MINUTOS",
+   "ORDEM": 2,
+   "TITULO": "Na janela de (minutos)",
+   "TIPO": "N",
+   "RECOMENDADO": "60",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L01",
+   "PARAM": "LIMIAR",
+   "ORDEM": 1,
+   "TITULO": "Logons falhos até virar achado",
+   "TIPO": "N",
+   "RECOMENDADO": "5",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L01",
+   "PARAM": "SPRAY_USUARIOS",
+   "ORDEM": 2,
+   "TITULO": "Usuários diferentes da mesma origem",
+   "TIPO": "N",
+   "RECOMENDADO": "5",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L01",
+   "PARAM": "SPRAY_ORIGENS",
+   "ORDEM": 3,
+   "TITULO": "Origens diferentes do mesmo usuário",
+   "TIPO": "N",
+   "RECOMENDADO": "3",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L03",
+   "PARAM": "LIMIAR",
+   "ORDEM": 1,
+   "TITULO": "Leituras até virar achado (tabela comum)",
+   "TIPO": "N",
+   "RECOMENDADO": "20",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L04",
+   "PARAM": "LIMIAR",
+   "ORDEM": 1,
+   "TITULO": "Usos até virar achado",
+   "TIPO": "N",
+   "RECOMENDADO": "5",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L16",
+   "PARAM": "LIMIAR",
+   "ORDEM": 1,
+   "TITULO": "Chamadas a serviço comum na hora",
+   "TIPO": "N",
+   "RECOMENDADO": "50",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L17",
+   "PARAM": "BASE_HORAS",
+   "ORDEM": 1,
+   "TITULO": "Horas de histórico para ter linha de base",
+   "TIPO": "N",
+   "RECOMENDADO": "3",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L17",
+   "PARAM": "FATOR",
+   "ORDEM": 2,
+   "TITULO": "Vezes acima da média do usuário",
+   "TIPO": "N",
+   "RECOMENDADO": "5",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L17",
+   "PARAM": "MINIMO",
+   "ORDEM": 3,
+   "TITULO": "Passos mínimos na hora",
+   "TIPO": "N",
+   "RECOMENDADO": "200",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L18",
+   "PARAM": "PASSOS",
+   "ORDEM": 1,
+   "TITULO": "Passos seguidos de diálogo",
+   "TIPO": "N",
+   "RECOMENDADO": "20",
+   "AJUDA": ""
+  },
+  {
+   "REGRA_ID": "L18",
+   "PARAM": "PAUSA",
+   "ORDEM": 2,
+   "TITULO": "Pausa mediana de robô (segundos)",
+   "TIPO": "N",
+   "RECOMENDADO": "1",
+   "AJUDA": ""
+  }
+ ]
+}

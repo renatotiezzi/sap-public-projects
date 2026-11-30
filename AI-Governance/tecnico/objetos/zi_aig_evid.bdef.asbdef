@@ -1,0 +1,33 @@
+managed implementation in class zbp_aig_evid unique;
+strict ( 2 );
+
+define behavior for ZI_AIG_EVID alias Evidencia
+persistent table zaig_evid
+lock master
+authorization master ( global )
+{
+  internal create;
+  field ( readonly ) EvidId, Tipo, Origem, OrigemRef, ControleId, Periodo, Titulo, Conteudo, Estado, ColetadoPor, ColetadoEm,
+    ValidadoPor, ValidadoEm, CongeladoAte;
+
+  action validar result [1] $self;
+  action reprovar result [1] $self;
+
+  mapping for zaig_evid
+  {
+    EvidId = evid_id;
+    Tipo = tipo;
+    Origem = origem;
+    OrigemRef = origem_ref;
+    ControleId = controle_id;
+    Periodo = periodo;
+    Titulo = titulo;
+    Conteudo = conteudo;
+    Estado = estado;
+    ColetadoPor = coletado_por;
+    ColetadoEm = coletado_em;
+    ValidadoPor = validado_por;
+    ValidadoEm = validado_em;
+    CongeladoAte = congelado_ate;
+  }
+}

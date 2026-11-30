@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Guardrails V2 (teste local)</title>
+<script>
+// Teste local da V2: o UI5 do CDN e o servico trocado pelos dados de teste (nunca vai ao SAP)
+var ATENCAO = { ok: true, pedemAtencao: 1, regras: [
+  { id: "P01", atencao: false, frases: [], serie: ["0","0","1","0","2","0","3"], semana: 6 },
+  { id: "P02", atencao: true, frases: ["1 exceção vencida"], serie: ["0","0","0","0","0","1","4"], semana: 5, titulo: "Cada IA com o seu usuário técnico", porque: "Com usuário compartilhado não se sabe se quem agiu foi a pessoa ou a IA.", como: "Quebra quando o usuário serve a mais de uma IA." } ] };
+var _f = window.fetch;
+// P6: ?modo=erro (o catalogo cai), ?modo=parcial (a rota v2/atencao cai), ?modo=vazio (nenhuma regra ligada, o dia 1)
+var MODO = new URLSearchParams(location.search).get("modo") || "";
+window.fetch = function (u, o) {
+  u = String(u);
+  var r = null;
+  if (MODO === "erro" && u.indexOf("/sap/bc/zaig/regras/catalogo") >= 0) return Promise.resolve(new Response("{}", { status: 500 }));
+  if (MODO === "parcial" && u.indexOf("/sap/bc/zaig/regras/v2/atencao") >= 0) return Promise.resolve(new Response("{}", { status: 500 }));
+  // P2: ?cust=REQUEST|FECHADO|LIVRE (o modo da SCC4) e a request nova
+  var CUST = new URLSearchParams(location.search).get("cust") || "LIVRE";
+  var FRASE = { REQUEST: "Este sistema grava a configuração numa request de customizing: escolha uma nova ou uma sua.",
+    FECHADO: "Este sistema não aceita mudança de configuração. Ajuste no DEV e suba por request.", LIVRE: "Gravado só neste sistema, sem request." };
+  if (u.indexOf("/sap/bc/zaig/regras/v2/cust/nova") >= 0) r = Promise.resolve({ ok: true, request: "S4HK914999" });
+  else if (u.indexOf("/sap/bc/zaig/regras/v2/cust") >= 0) r = Promise.resolve({ ok: true, modo: CUST, frase: FRASE[CUST], podeCriar: true, semAutorizacao: "",
+    requests: CUST === "REQUEST" ? [{ request: "S4HK914500", descricao: "AI Governance: configuração de novembro", dono: "RXTIEZZI" }] : [] });
+  else if (u.indexOf("/sap/bc/zaig/regras/v2/atencao") >= 0) r = Promise.resolve(ATENCAO);
+  else if (u.indexOf("/sap/bc/zaig/regras/catalogo") >= 0) r = _f("teste-catalogo.json").then(function (x) { return x.json(); }).then(function (j) {
+    if (MODO === "vazio") { j.ligadas = 0; }
+    return j;
+  });
+  else if (u.indexOf("/sap/bc/zaig/regras/categorias") >= 0) r = _f("teste-categorias.json").then(function (x) { return x.json(); });
+  else if (u.indexOf("/sap/bc/zaig/regras/") >= 0) r = Promise.resolve({ ok: true, mensagem: "teste local" });
+  if (r) return r.then(function (j) { return new Response(JSON.stringify(j), { status: 200, headers: { "Content-Type": "application/json" } }); });
+  return _f(u, o);
+};
+</script>
+<script id="sap-ui-bootstrap" src="https://ui5.sap.com/1.120.30/resources/sap-ui-core.js"
+  data-sap-ui-theme="sap_horizon" data-sap-ui-compatVersion="edge" data-sap-ui-async="true"
+  data-sap-ui-resourceroots='{"aig.regrasv2": "./webapp/"}' data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"></script>
+</head><body class="sapUiBody" style="height:100%">
+<div data-sap-ui-component data-name="aig.regrasv2" data-id="container" data-height="100%" style="height:100vh"></div>
+</body></html>

@@ -1,0 +1,37 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Configuração', typeNamePlural: 'Configuração',
+                title: { type: #STANDARD, value: 'ModoTexto' },
+                description: { type: #STANDARD, value: 'Id' } },
+  selectionVariant: [ { qualifier: 'Todos', text: 'Configuração' } ]
+}
+annotate entity ZC_AIG_CONFIG with
+{
+  @UI.facet: [ { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'O bloqueio de quem sai do caminho', position: 10 } ]
+  @UI.hidden: true
+  Id;
+  @UI.lineItem: [ { position: 10, importance: #HIGH } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.textArrangement: #TEXT_ONLY
+  @EndUserText.label: 'Modo do bloqueio'
+  ModoBloqueio;
+  @UI.hidden: true
+  ModoTexto;
+  @UI.lineItem: [ { position: 30, importance: #HIGH } ]
+  @UI.identification: [ { position: 30, label: 'Simulação (não muda nada)' } ]
+  @EndUserText.label: 'Simulação'
+  Simulacao;
+  @UI.lineItem: [ { position: 40, importance: #MEDIUM } ]
+  @UI.identification: [ { position: 40 } ]
+  @EndUserText.label: 'Dias de guarda do registro'
+  GuardaDias;
+  @UI.lineItem: [ { position: 50, importance: #LOW } ]
+  @UI.identification: [ { position: 50 } ]
+  @EndUserText.label: 'Alterado por'
+  AlteradoPor;
+  @UI.identification: [ { position: 60 } ]
+  @EndUserText.label: 'Alterado em'
+  AlteradoEm;
+  @UI.hidden: true
+  LocalAlteradoEm;
+}

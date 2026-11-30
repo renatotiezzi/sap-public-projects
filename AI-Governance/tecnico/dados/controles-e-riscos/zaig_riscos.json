@@ -1,0 +1,18 @@
+{
+ "tabela": "ZAIG_RISCOS",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 1,
+ "dados": [
+  {
+   "RISCO_ID": "RPROVA01",
+   "TITULO": "IA le dado pessoal sem rastro do humano",
+   "DONO": "Dono de prova (Renato)",
+   "PROBABILIDADE": 4,
+   "IMPACTO": 5,
+   "ALVO": 8,
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 0
+  }
+ ]
+}

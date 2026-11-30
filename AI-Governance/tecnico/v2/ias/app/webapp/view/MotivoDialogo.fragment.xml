@@ -1,0 +1,14 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<!-- A janela que o selo vermelho abre -->
+	<Dialog id="dlgMotivo" title="{v>/motivo/titulo}" contentWidth="46rem" resizable="true" draggable="true" class="sapUiContentPadding">
+		<content>
+			<core:Fragment fragmentName="aig.iasv2.view.Motivo" type="XML"/>
+		</content>
+		<beginButton>
+			<Button text="{i18n>motivoAbrirFichaIa}" press=".onMotivoFicha"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>motivoFechar}" press=".onMotivoFechar"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

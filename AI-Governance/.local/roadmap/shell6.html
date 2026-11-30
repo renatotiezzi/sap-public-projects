@@ -1,0 +1,1170 @@
+<meta charset="utf-8">
+<title>Roadmap AI Governance</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: uma sala de controle do SAP. Menu fixo a esquerda com as seis paginas, a pagina com o desenho no alto e o texto da fonte embaixo. */
+:root{
+ --bg:#f4f6f8; --surface:#ffffff; --ink:#15202b; --muted:#566373; --line:#d8dee5;
+ --accent:#0b6aa2; --accent-soft:#e2eff7;
+ --ok:#1d7548; --ok-soft:#e1f2e8; --warn:#9a5b06; --warn-soft:#f8ecd9; --risk:#b03328; --risk-soft:#f8e3e0; --off:#6d7886; --off-soft:#eceff2;
+ --f-head:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+ --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0e1319; --surface:#151c24; --ink:#e5eaf0; --muted:#98a4b2; --line:#29333f;
+ --accent:#52ade3; --accent-soft:#12293a;
+ --ok:#54c28c; --ok-soft:#12291e; --warn:#e3a751; --warn-soft:#2e2312; --risk:#f07d70; --risk-soft:#331816; --off:#8f9aa7; --off-soft:#1e252e; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0e1319; --surface:#151c24; --ink:#e5eaf0; --muted:#98a4b2; --line:#29333f;
+ --accent:#52ade3; --accent-soft:#12293a;
+ --ok:#54c28c; --ok-soft:#12291e; --warn:#e3a751; --warn-soft:#2e2312; --risk:#f07d70; --risk-soft:#331816; --off:#8f9aa7; --off-soft:#1e252e; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{border-right:1px solid var(--line);background:var(--surface);padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:16px;position:sticky;top:env(safe-area-inset-top,0px);height:100vh;overflow-y:auto}
+.brand{font-family:var(--f-head);font-weight:700;font-size:19px;line-height:1.2;letter-spacing:.01em}
+.brand small{display:block;font-family:var(--f-mono);font-weight:400;font-size:11.5px;color:var(--muted);letter-spacing:0;margin-top:6px}
+nav{display:flex;flex-direction:column;gap:2px;margin-top:22px}
+nav a{display:flex;gap:10px;align-items:baseline;padding:9px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-weight:500}
+nav a .n{font-family:var(--f-mono);font-size:11px;color:var(--muted);min-width:18px}
+nav a:hover{background:var(--off-soft)}
+nav a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+nav a[aria-current="page"] .n{color:var(--accent)}
+.nota{margin-top:16px;border:1px solid var(--warn);background:var(--warn-soft);border-radius:8px;padding:10px 12px;display:grid;gap:3px}
+.nota b{font-family:var(--f-head);font-size:26px;line-height:1.05;color:var(--warn)}
+.nota span{font-size:12.5px;color:var(--ink)}
+.nota a{color:var(--ink)}
+.tally{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;display:grid;gap:8px;font-size:13px}
+.tally div{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+.tally b{font-family:var(--f-mono);font-weight:500}
+main{min-width:0;padding-block:32px 64px;padding-left:max(16px,40px);padding-right:max(16px,env(safe-area-inset-right,0px),40px)}
+.wrap{max-width:1040px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+h1{font-family:var(--f-head);font-weight:700;font-size:clamp(28px,4vw,40px);line-height:1.1;margin:.25em 0 .35em;text-wrap:balance}
+h2{font-family:var(--f-head);font-weight:600;font-size:22px;margin:0 0 .5em;text-wrap:balance}
+.lede{font-size:17px;max-width:68ch;color:var(--ink)}
+.prose{max-width:72ch}
+.prose p,.prose li{color:var(--ink)}
+.prose ul{padding-left:20px}
+.prose code,.mono{font-family:var(--f-mono);font-size:.88em}
+.block{margin-top:28px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11.5px;font-weight:500;padding:3px 8px;border-radius:999px;white-space:nowrap}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s-ok{color:var(--ok);background:var(--ok-soft)} .s-warn{color:var(--warn);background:var(--warn-soft)}
+.s-risk{color:var(--risk);background:var(--risk-soft)} .s-off{color:var(--off);background:var(--off-soft)}
+.s-accent{color:var(--accent);background:var(--accent-soft)}
+/* A dor */
+.qs{display:grid;gap:12px;margin-top:8px}
+.q{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.3fr) auto;gap:18px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.q h3{margin:0;font-family:var(--f-head);font-weight:600;font-size:18px;line-height:1.25;text-wrap:balance}
+.lab{display:block;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.q p{margin:0;font-size:14px}
+.q .hoje p{color:var(--muted)}
+/* Desenho */
+.diag{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.diag svg{display:block;min-width:820px;width:100%;height:auto}
+.diag .bx{fill:var(--bg);stroke:var(--line);stroke-width:1.2}
+.diag .bx-a{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.2}
+.diag .bx-x{fill:var(--risk-soft);stroke:var(--risk);stroke-width:1.2}
+.diag .bx-d{fill:var(--surface);stroke:var(--off);stroke-width:1.2;stroke-dasharray:5 4}
+.diag .sap{fill:none;stroke:var(--accent);stroke-width:1.6}
+.diag .t{fill:var(--ink);font:600 14px var(--f-head)}
+.diag .ts{fill:var(--muted);font:12px var(--f-body)}
+.diag .th{fill:var(--muted);font:500 11px var(--f-mono);letter-spacing:.08em}
+.diag .ta{fill:var(--accent);font:600 12px var(--f-mono);letter-spacing:.06em}
+.diag .ln{stroke:var(--ink);stroke-width:1.4;fill:none}
+.diag .ln-x{stroke:var(--risk);stroke-width:1.4;fill:none;stroke-dasharray:6 4}
+.diag .ln-d{stroke:var(--off);stroke-width:1.4;fill:none;stroke-dasharray:5 4}
+.diag .hd{fill:var(--ink)} .diag .hd-x{fill:var(--risk)} .diag .hd-d{fill:var(--off)}
+.diag .lt{fill:var(--muted);font:11px var(--f-mono)}
+.diag .lt-x{fill:var(--risk);font:11px var(--f-mono)}
+.pieces{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.piece{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.piece .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.piece h3{margin:0;font-family:var(--f-head);font-size:17px}
+.piece .where{font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.piece p{margin:0;font-size:14px}
+/* Valor */
+.chart{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.chart svg{display:block;min-width:560px;width:100%;height:auto}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .ax{fill:var(--muted);font:11px var(--f-mono)}
+.chart .axt{fill:var(--muted);font:500 11px var(--f-mono);letter-spacing:.06em}
+.chart .num{font:600 11px var(--f-mono);fill:var(--surface)}
+.chart .num-o{font:600 11px var(--f-mono);fill:var(--accent)}
+.chart .zone{fill:var(--accent-soft);opacity:.55}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.groups{display:grid;gap:22px}
+.cand{display:grid;grid-template-columns:34px minmax(0,1fr) 70px 70px;gap:14px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.cand:first-of-type{border-top:0}
+.cand .id{font-family:var(--f-mono);font-size:12px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:600}
+.cand h3{margin:0 0 3px;font-size:15px;font-weight:600}
+.cand p{margin:0;font-size:13.5px;color:var(--muted)}
+.cand .k{font-family:var(--f-mono);font-size:12px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.cand .k b{display:block;font-size:15px;color:var(--ink);font-weight:500}
+.meter{display:inline-flex;gap:3px;margin-top:4px}
+.meter i{width:8px;height:8px;border-radius:2px;background:var(--line)}
+.meter i.on{background:var(--accent)}
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:6px}
+.gh h3{margin:0;font-family:var(--f-head);font-size:19px}
+.gh span{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+/* O que entra: os blocos com nomes */
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sb{display:grid;gap:2px;font:inherit;text-align:left;cursor:pointer;text-decoration:none;color:var(--ink);border-radius:8px;padding:14px 16px;border:1px solid var(--line);background:var(--surface)}
+.sb b{font-family:var(--f-head);font-size:34px;line-height:1}
+.sb span{font-weight:600}
+.sb small{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.sb-agora{border-color:var(--accent);background:var(--accent-soft)} .sb-agora b{color:var(--accent)}
+.sb-feito b{color:var(--ok)} .sb-depois b{color:var(--off)} .sb-fora b{color:var(--muted)}
+.hint{margin:6px 0 4px;color:var(--muted);font-size:14px}
+.rc{display:grid;grid-template-columns:40px minmax(0,1fr) 190px;gap:16px;padding:14px 0;border-top:1px solid var(--line);align-items:start}
+.rn{font-family:var(--f-head);font-weight:700;font-size:26px;line-height:1;color:var(--accent)}
+.rc h3{margin:0 0 4px;font-family:var(--f-head);font-size:19px;font-weight:600}
+.rw{margin:0;font-size:14.5px}
+.rd{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.rm{display:grid;gap:8px;justify-items:start}
+.hb{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;width:100%}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin-top:8px}
+.cc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.cc h3{margin:0;font-family:var(--f-head);font-size:17px}
+.cc p{margin:0;font-size:13.5px;color:var(--muted)}
+.cm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cc-feito{border-color:var(--ok);background:var(--ok-soft)}
+.cc-fora{background:var(--bg)}
+.how{margin:-4px 0 0;max-width:72ch;font-size:15px;color:var(--muted)}
+/* v6: a tese, as frentes, como mostrar, os riscos */
+.sum5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sb-base{border-color:var(--ink)} .sb-base b{color:var(--ink)}
+.only{margin:6px 0 0;font-size:13.5px;color:var(--accent)}
+.formula{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.3fr);gap:12px;align-items:center}
+.fx{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:4px;min-width:0}
+.fx b{font-family:var(--f-head);font-size:20px}
+.fx small{font-size:13px;color:var(--muted)}
+.fx-r{border-color:var(--accent);background:var(--accent-soft)}
+.fx-r small{color:var(--ink)}
+.op{font-family:var(--f-head);font-size:30px;color:var(--muted);text-align:center}
+.lenses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:1200px){.lenses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lens{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.lens h3{margin:0;font-family:var(--f-head);font-size:20px}
+.lens p{margin:0;font-size:13.5px}
+.q2{font-weight:600}
+.forca{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px;max-width:640px}
+.mxw{overflow-x:auto;margin-top:10px}
+.mx{border-collapse:separate;border-spacing:4px;width:100%;min-width:560px;font-size:13.5px}
+.mx th{font-weight:600;text-align:left;padding:6px 8px;color:var(--muted)}
+.mx thead th{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.mx tbody th{color:var(--ink);font-family:var(--f-head);font-size:14.5px}
+.mx td{padding:10px;border-radius:6px}
+.c-ok{background:var(--ok-soft);color:var(--ok)} .c-warn{background:var(--warn-soft);color:var(--warn)}
+.c-risk{background:var(--risk-soft);color:var(--risk);font-weight:600} .c-off{background:var(--off-soft);color:var(--off)}
+.risks{display:grid;gap:12px}
+.risk{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.risk .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.risk h3{margin:0 0 8px;font-family:var(--f-head);font-size:18px}
+.rk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rk p{margin:2px 0 0;font-size:14px}
+/* v7: o produto e as ondas */
+.apps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.appc{font:inherit;text-align:left;cursor:pointer;display:grid;gap:4px;align-content:start;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.appc b{font-family:var(--f-head);font-size:20px;line-height:1.15}
+.appc small{font-size:12.5px;color:var(--muted)}
+.appc .ac{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px;font-family:var(--f-mono);font-size:11.5px;color:var(--muted)}
+.appc .ac .ok{color:var(--ok)} .appc .ac .ac1{color:var(--accent)}
+.appc:hover{border-color:var(--accent)}
+.appc.on{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.ad .oc{margin-top:16px}
+.ot{font-family:var(--f-head);font-size:16px;margin:0 0 4px;padding:4px 0;border-bottom:1px solid var(--line)}
+.ot small{font-family:var(--f-mono);font-size:12px;color:var(--muted);font-weight:400}
+.ot-Hoje{color:var(--ok)} .ot-1{color:var(--accent)}
+.ft{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ft h4{margin:0 0 2px;font-size:15px}
+.ft p{margin:0;font-size:13.5px;color:var(--muted)}
+.ft .only{color:var(--accent);margin-top:4px}
+.ftm{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.waves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wave{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.wave-1{border-color:var(--accent);background:var(--accent-soft)}
+.wave h3{margin:0 0 8px;font-family:var(--f-head);font-size:18px}
+.wa{margin-top:8px}
+.wa ul{margin:2px 0 0;padding-left:18px;font-size:13.5px}
+.ef{font-size:12.5px;color:var(--muted)}
+.pdg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pd{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:8px;align-content:start;min-width:0}
+.pd h3{margin:0;font-family:var(--f-head);font-size:19px}
+.pd p{margin:0;font-size:14px}
+.pdf{color:var(--ink)}
+.pdr{border-left:3px solid var(--line);padding-left:10px}
+.pdr.ok{border-color:var(--ok)} .pdr.dep{border-color:var(--warn)}
+.pdr p{color:var(--muted);font-size:13.5px}
+.pdl{font-size:13.5px}
+/* Onde estamos */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.col{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.col header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.col header b{font-family:var(--f-mono);font-size:22px;font-weight:500;font-variant-numeric:tabular-nums}
+.item{padding:10px 0;border-top:1px solid var(--line)}
+.item h4{margin:0 0 3px;font-size:14px;font-weight:600;line-height:1.35}
+.item p{margin:0;font-size:13px;color:var(--muted)}
+/* Norte */
+.steps{display:grid;gap:0;counter-reset:s}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr) 180px;gap:16px;padding:16px 0;border-top:1px solid var(--line);align-items:start}
+.step:first-child{border-top:0}
+.step .o{font-family:var(--f-head);font-weight:700;font-size:28px;line-height:1;color:var(--accent)}
+.step .o small{display:block;font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted);margin-top:6px}
+.step h3{margin:0 0 4px;font-size:16px;font-weight:600}
+.step p{margin:0;font-size:14px;color:var(--muted)}
+.step .meta{display:grid;gap:6px;justify-items:start;font-size:12.5px}
+.bar{height:6px;border-radius:3px;background:var(--accent);min-width:4px}
+.bar-wrap{width:100%;height:6px;background:var(--off-soft);border-radius:3px}
+.next-card{background:var(--accent-soft);border:1px solid var(--accent);border-radius:8px;padding:16px 18px}
+.next-card .eyebrow{color:var(--accent)}
+.next-card h3{margin:.2em 0 .2em;font-family:var(--f-head);font-size:21px}
+.next-card p{margin:0}
+/* Depois */
+.later{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.later article{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.later h3{margin:0;font-family:var(--f-head);font-size:17px}
+.later .qq{font-size:14px;font-weight:500}
+.later p{margin:0;font-size:13.5px;color:var(--muted)}
+.prose table{border-collapse:collapse;font-size:13.5px;width:100%}
+.prose th,.prose td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tablewrap{overflow-x:auto}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.pager a{text-decoration:none;font-weight:500}
+@media (max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding-right:max(16px,env(safe-area-inset-right,0px))}
+ nav{flex-direction:row;overflow-x:auto;gap:4px;margin-top:14px}
+ nav a{white-space:nowrap}
+ .tally{display:none}
+ .nota{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 12px;margin-top:10px}
+ .nota b{font-size:20px}
+ .rm{display:flex;flex-wrap:wrap;gap:6px}
+ main{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+ .q{grid-template-columns:minmax(0,1fr)}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .step{grid-template-columns:44px minmax(0,1fr)}
+ .step .meta{grid-column:2}
+ .cand{grid-template-columns:30px minmax(0,1fr) 56px}
+ .rc{grid-template-columns:30px minmax(0,1fr)}
+ .rm{grid-column:2}
+ .sum,.sum5{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .formula{grid-template-columns:minmax(0,1fr)}
+ .op{display:none}
+ .rk{grid-template-columns:minmax(0,1fr)}
+ .apps{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .waves{grid-template-columns:minmax(0,1fr)}
+ .ft{grid-template-columns:minmax(0,1fr)}
+ .ftm{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .lenses{grid-template-columns:minmax(0,1fr)}
+ .pdg{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){.view{animation:in .25s ease-out}@keyframes in{from{transform:translateY(4px)}to{transform:none}}}
+/* v9: a experiencia e a prova na mesma pagina */
+.navg{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:14px 10px 4px}
+.navg:first-child{padding-top:0}
+.src{font-size:12.5px;color:var(--muted);margin-top:6px}
+.src a{color:var(--muted)}
+.prose h2,.dh{font-family:var(--f-head);font-weight:600;font-size:21px;margin:1.3em 0 .4em}
+.prose h3{font-family:var(--f-head);font-size:17px;margin:1.1em 0 .3em}
+.prose blockquote{margin:0;border-left:3px solid var(--accent);padding:2px 0 2px 14px;color:var(--muted)}
+.dd{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:4px 16px;margin-top:12px}
+.dd>summary{cursor:pointer;font-family:var(--f-head);font-weight:600;font-size:17px;padding:10px 0;list-style-position:outside}
+.dd[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}
+.gests{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gest{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;display:grid;gap:6px;align-content:start}
+.gest .gn{font-family:var(--f-head);font-weight:700;font-size:24px;line-height:1;color:var(--accent)}
+.gest h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.35}
+.gest p{margin:0;font-size:13.5px;color:var(--muted)}
+.gest .tira{color:var(--ink)}
+.tsel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tsel button{font:inherit;text-align:left;cursor:pointer;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px 14px;display:grid;gap:2px}
+.tsel button b{font-family:var(--f-head);font-size:18px}
+.tsel button small{font-size:12px;color:var(--muted)}
+.tsel button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:14px;font-weight:600;padding:7px 18px;border:0;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.segl{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.h-frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#f5f6f7;margin-top:10px}
+.h-frame img{display:block;width:100%;height:auto}
+.fsn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+.fsn>div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;min-width:0}
+.fsn ul{margin:6px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:5px}
+.fsn .prose{max-width:none;font-size:13.5px}
+.fsn .prose ol{padding-left:18px;margin:6px 0 0;display:grid;gap:6px}
+.tg{display:inline-block;font-family:var(--f-mono);font-size:10.5px;font-weight:500;border-radius:999px;padding:1px 7px;margin:0 3px;white-space:nowrap;vertical-align:1px}
+.tg-existe{background:var(--ok-soft);color:var(--ok)} .tg-visual{background:var(--accent-soft);color:var(--accent)}
+.tg-texto{background:var(--warn-soft);color:var(--warn)} .tg-novo{background:#f3e8fa;color:#7b2c9e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tg-novo{background:#2e1838;color:#d6a2f5}}
+:root[data-theme="dark"] .tg-novo{background:#2e1838;color:#d6a2f5}
+@media (max-width:900px){.tsel{grid-template-columns:repeat(2,minmax(0,1fr))}.fsn{grid-template-columns:minmax(0,1fr)}}
+/* v10: cinco areas no topo, abas dentro de cada area, o Inicio (DESENHO_DA_PAGINA.md) */
+body{margin:0}
+.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:28px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.brand2{font-family:var(--f-head);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;line-height:1.15;flex:none}
+.brand2 small{display:block;font-family:var(--f-mono);font-weight:400;font-size:11px;color:var(--muted)}
+.areas{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;margin:0;flex-direction:row}
+.areas a{display:flex;flex-direction:column;gap:1px;padding:7px 14px;border-radius:8px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.areas a b{font-weight:600;font-size:15px}
+.areas a small{font-size:11.5px;color:var(--muted)}
+.areas a:hover{background:var(--off-soft)}
+.areas a[aria-current="page"]{background:var(--accent-soft);color:var(--accent)}
+.areas a[aria-current="page"] small{color:var(--accent)}
+.main2{padding:26px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+.wrap2{max-width:1240px;margin:0 auto}
+.ahead{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.ahead h1{margin:.1em 0 .1em}
+.tabs2{display:flex;flex-direction:row;gap:4px;flex-wrap:wrap;margin:14px 0 6px;border-bottom:1px solid var(--line)}
+.tabs2 a{display:block;padding:9px 14px;border-radius:0;background:transparent;text-decoration:none;color:var(--muted);font-weight:600;font-size:14.5px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs2 a:hover{color:var(--ink);background:transparent}
+.tabs2 a[aria-current="page"]{color:var(--accent);background:transparent;border-bottom-color:var(--accent)}
+.areas{flex-direction:row;margin-top:0}
+.pager{flex-direction:row}
+.tabh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-top:18px}
+.tabh h2{font-size:24px;margin:0}
+.tabh .how{margin:4px 0 0}
+/* Inicio */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:grid;gap:8px;align-content:start;min-width:0}
+.tile .big{font-family:var(--f-head);font-weight:700;font-size:44px;line-height:1}
+.tile .big small{font-size:18px;color:var(--muted);font-weight:600}
+.tile h3{margin:0;font-family:var(--f-head);font-size:21px;line-height:1.2}
+.tile p{margin:0;font-size:14px}
+.tile .go{font-weight:600;font-size:14px;text-decoration:none}
+.trend{font-family:var(--f-mono);font-size:12.5px;color:var(--ok)}
+.lbars{display:grid;gap:6px;margin-top:4px}
+.lbar{display:grid;grid-template-columns:88px minmax(0,1fr) 30px;gap:8px;align-items:center;font-size:12.5px}
+.lbar .tr{height:8px;border-radius:4px;background:var(--off-soft);overflow:hidden}
+.lbar .tr i{display:block;height:100%;border-radius:4px}
+.lbar b{font-family:var(--f-mono);font-weight:500;text-align:right}
+.cnt3{display:grid;gap:10px}
+.cnt3 a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;text-decoration:none;color:var(--ink);padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.cnt3 a:hover{border-color:var(--accent)}
+.cnt3 b{font-family:var(--f-head);font-size:26px;line-height:1}
+.tl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;position:relative;margin-top:6px}
+.tl .st2{position:relative;padding:28px 10px 4px 0}
+.tl .st2::before{content:"";position:absolute;top:10px;left:0;right:0;height:2px;background:var(--line)}
+.tl .st2 .dt{position:absolute;top:3px;left:0;width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--off)}
+.tl .st2.on .dt{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.tl .st2.on::before{background:linear-gradient(90deg,var(--accent) 0 16px,var(--line) 16px)}
+.tl .st2 b{display:block;font-family:var(--f-head);font-size:15.5px;line-height:1.25}
+.tl .st2 span{font-size:12px;color:var(--muted)}
+.tl .st2.on b{color:var(--accent)}
+.acards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink);display:grid;gap:6px;align-content:start}
+.acard:hover{border-color:var(--accent)}
+.acard .ic{width:34px;height:34px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center}
+.acard h3{margin:0;font-family:var(--f-head);font-size:20px}
+.acard p{margin:0;font-size:13.5px;color:var(--muted)}
+.acard .k{font-family:var(--f-mono);font-size:12.5px;color:var(--ink)}
+/* Cartoes de lista do .md */
+.ncards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.nc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.nc .nn{font-family:var(--f-head);font-weight:700;font-size:22px;line-height:1;color:var(--accent)}
+.nc h3{margin:0;font-size:15.5px;font-weight:600;line-height:1.35}
+.nc .nx{font-size:13.5px;color:var(--muted)}
+.nc .nx p{margin:0}
+.nc .nx ul,.nc .nx ol{margin:4px 0 0;padding-left:18px}
+.nc details summary{cursor:pointer;font-size:13px;color:var(--accent);font-weight:600}
+.nc details[open] summary{margin-bottom:6px}
+.nc .nx2{font-size:13.5px}
+.nc .nx2 p{margin:0 0 6px}
+.nc .nx2 ul,.nc .nx2 ol{margin:4px 0;padding-left:18px}
+/* Mapas de calor */
+.heat{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px;min-width:720px}
+.heat.mx2{table-layout:fixed}.heat.mx2 thead th:first-child{width:30%}.heat.mx2 thead th:last-child{width:28%}
+.heat th{font-weight:600;color:var(--muted);text-align:left;padding:6px 8px;font-size:12px}
+.heat thead th{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;text-align:center}
+.heat tbody th{color:var(--ink);font-size:13.5px;font-weight:500;max-width:340px}
+.heat td{text-align:center;padding:8px 6px;border-radius:5px;font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+.heat td.fl{text-align:left;font-family:var(--f-body);white-space:normal;color:var(--muted);font-size:12.5px;background:transparent}
+.heat tr.tot th,.heat tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+.h0{background:var(--off-soft);color:var(--off)} .h1{background:var(--risk-soft);color:var(--risk)} .h2{background:var(--warn-soft);color:var(--warn)}
+.h3{background:var(--accent-soft);color:var(--accent)} .h4{background:var(--ok-soft);color:var(--ok)}
+.hleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);margin-top:8px;align-items:center}
+.hleg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:4px}
+.gtit{font-family:var(--f-head);font-size:18px;margin:22px 0 6px}
+.tbadge{font-family:var(--f-mono);font-size:12px;border-radius:999px;padding:2px 8px}
+@media (max-width:900px){
+ .topin{flex-direction:column;align-items:flex-start;gap:8px}
+ .areas{width:100%}
+ .hero,.acards{grid-template-columns:minmax(0,1fr)}
+ .tl{grid-template-columns:minmax(0,1fr)}
+ .tl .st2{padding:2px 0 12px 28px}.tl .st2::before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}.tl .st2 .dt{top:2px}
+}
+/* Para aprovar */
+.aprc{font:inherit;text-align:left;cursor:pointer}
+.aprc[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.aprh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;border-top:2px solid var(--ink);padding-top:14px}
+.prose.apr{max-width:none}
+.prose.apr table{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.prose.apr thead th{background:var(--off-soft);font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.prose.apr th,.prose.apr td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.prose.apr tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--off-soft) 45%,transparent)}
+.prose.apr td:first-child{font-weight:600}
+.aprduo{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+.aprs.in .gtit{color:var(--ok)} .aprs.out .gtit{color:var(--warn)}
+.ver9{background:var(--warn-soft);border:1px solid var(--warn);border-radius:10px;padding:16px 18px}.ver9 .vfr{font-size:17px;line-height:1.5;margin:6px 0 10px;color:var(--ink)}.vnums{display:flex;flex-wrap:wrap;gap:8px 18px}.vnums span{display:inline-flex;gap:6px;align-items:center}.vnums i{font-style:normal;padding:2px 8px;border-radius:999px;font-family:var(--f-mono);font-size:13px}
+.duas9{display:grid;grid-template-columns:120px 120px 1fr;gap:14px;align-items:start}.n9{border-radius:10px;padding:12px;text-align:center}.n9 b{display:block;font-size:30px;font-family:var(--f-head)}.n9 span{font-size:12px;text-transform:uppercase;letter-spacing:.04em}@media(max-width:900px){.duas9{grid-template-columns:1fr 1fr}.duas9>div:last-child{grid-column:1/-1}}
+.rg9 td{vertical-align:top;text-align:left;white-space:normal;font-family:var(--f-body);font-size:13px}.rg9 td:first-child{font-family:var(--f-mono);white-space:nowrap}.rg9 td.h1,.rg9 td.h2,.rg9 td.h4,.rg9 td.h0{font-weight:600;min-width:84px;font-size:12.5px}.rg9 .rq{min-width:240px;max-width:420px}.rg9{min-width:980px}.rg9 .rh{max-width:420px;color:var(--muted)}.rg9 summary{cursor:pointer;color:var(--accent)}
+.fig95{margin:14px 0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow-x:auto}.fig95 svg{min-width:720px;color:var(--ink)}
+.cam3,.mand3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.cam,.mand{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}.cam h4,.mand h4{margin:2px 0 6px}.cam p,.mand p{margin:4px 0;font-size:13.5px}.cam-customizing{border-left:4px solid var(--accent)}.cam-workbench{border-left:4px solid var(--ok)}.cam-fica{border-left:4px solid var(--off)}.mand.m0{border-left:4px solid var(--accent)}.mand.m1{border-left:4px solid var(--warn)}.mand.m2{border-left:4px solid var(--off)}@media(max-width:900px){.cam3,.mand3{grid-template-columns:1fr}}
+.tres9{grid-template-columns:100px 100px 100px 1fr}.n3g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:8px 0}.n3c{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}.n3c h4{margin:0 0 8px}.n3r{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.n3r .n9{padding:8px 4px}.n3r .n9 b{font-size:24px}
+.c3 td{text-align:center!important;min-width:56px}.c3 td:first-child{text-align:left!important}.c3 summary{cursor:pointer;font-weight:700;list-style:none}.c3 details[open] span{display:block;text-align:left;font-weight:400;margin-top:4px;min-width:160px}@media(max-width:900px){.tres9{grid-template-columns:1fr 1fr 1fr}}
+.roda svg{max-width:1000px}.steps5{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:4px 0 12px}.steps5 div{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--surface);font-size:14px}.steps5 b{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;margin-right:6px;font-size:13px}@media(max-width:900px){.steps5{grid-template-columns:1fr}}
+.fx b{font-size:inherit;font-weight:700}.fx span.mk{color:#fff!important;border:0!important;padding:0!important;border-radius:50%!important;background:#d20a0a!important;font-weight:700!important}.fx-steps span.mk{color:#fff;border:0;padding:0;display:inline-grid}
+.fx{margin:14px 0 6px;font-family:"72","72full",Arial,Helvetica,sans-serif;color:#1d2d3e;overflow-x:auto}.fx figcaption{font-size:12.5px;color:var(--muted);margin-top:6px;font-family:inherit}
+.fx-win{border:1px solid #c9d1da;border-radius:10px;overflow:hidden;background:#f5f6f7;box-shadow:0 2px 10px rgba(0,0,0,.08);min-width:860px}
+.fx-shell{display:flex;align-items:center;gap:14px;background:#fff;border-bottom:1px solid #e5e5e5;padding:8px 14px;font-size:13px}
+.fx-logo{background:linear-gradient(#00aeef,#0070f2);color:#fff;padding:2px 9px;border-radius:2px;font-size:12px;letter-spacing:.5px}.fx-app{font-weight:700}
+.fx-search{flex:1;max-width:380px;margin:0 auto;background:#eff1f2;border-radius:16px;padding:5px 14px;color:#556b82}.fx-ic{color:#556b82;position:relative}.fx-ic.on{color:#0064d9}
+.fx-dot{position:absolute;top:-6px;right:-10px;background:#d20a0a;color:#fff;border-radius:8px;font-size:10px;font-style:normal;padding:0 5px}
+.fx-av{background:#0064d9;color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center;font-size:11px}
+.fx-ph{background:#fff;padding:10px 18px 0;border-bottom:1px solid #e5e5e5}.fx-pt{font-size:17px;font-weight:700}
+.fx-tabs{display:flex;gap:22px;margin-top:8px;font-size:13.5px}.fx-tabs span{padding:8px 0;color:#556b82}.fx-tabs span.on{color:#0064d9;border-bottom:3px solid #0064d9;font-weight:700}
+.fx-cnt{font-style:normal;background:#0064d9;color:#fff;border-radius:9px;padding:0 6px;font-size:11px}
+.fx-body{padding:14px 18px;font-size:13px;line-height:1.45}.fx-body p{margin:6px 0}
+.fx-row{display:flex;align-items:center;gap:10px;margin:8px 0}.fx-row.sb{justify-content:space-between}
+.fx-kpis{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0 10px}.fx-kpi{background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:8px 14px;min-width:120px}
+.fx-kpi b{display:block;font-size:20px}.fx-kpi span{font-size:11.5px;color:#556b82}.fx-kpi.ok b{color:#188918}.fx-kpi.warn b{color:#c35500}
+.fx-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fx-card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start}
+.fx-ct{font-size:15px;font-weight:700}.fx-sm{font-size:12px;color:#556b82}.fx-nums{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:#556b82;align-items:center}.fx-nums b{color:#1d2d3e;font-size:14px}
+.fx-ok{font-size:12px;color:#188918}.fx-falta{font-size:12px;background:#fff8d6;border-radius:8px;padding:8px;color:#5a3d00}
+.fx-badge{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:1px 7px;background:#eff1f2;color:#556b82;margin-right:4px}
+.fx-badge.ok{background:#f5fae5;color:#256f3a;border:1px solid #bde986}.fx-badge.info{background:#e5f0fa;color:#0064d9}.fx-badge.off{background:#eaecee;color:#475e75}
+.fx-badge.risk{background:#ffeaf4;color:#aa0808;border:1px solid #ffb2d2}.fx-badge.warn{background:#fff3b8;color:#a45d00}
+.fx-btn{display:inline-block;border:1px solid #bcc3ca;border-radius:8px;padding:5px 12px;font-size:12.5px;color:#0064d9;background:#fff;margin:2px 4px 2px 0;font-weight:600}.fx-btn.pri{background:#0070f2;border-color:#0070f2;color:#fff}
+.fx-steps{display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:#fff;border:1px solid #e5e5e5;border-radius:10px;padding:8px 10px;margin-bottom:10px;font-size:12px}
+.fx-steps span{display:flex;align-items:center;gap:6px;color:#556b82;padding-right:10px;border-right:1px solid #e5e5e5}.fx-steps span:last-child{border:0}
+.fx-steps i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;border:1px solid #bcc3ca;font-size:11px}
+.fx-steps .done i{background:#188918;border-color:#188918;color:#fff}.fx-steps .on{color:#0064d9;font-weight:700}.fx-steps .on i{background:#0064d9;border-color:#0064d9;color:#fff}
+.fx-cols{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;align-items:start}.fx-cols.lm{grid-template-columns:1fr 1.6fr}
+.fx-side,.fx-det,.fx-list,.fx-sec,.fx-notif{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:12px}.fx-h{font-weight:700;font-size:13.5px;margin:4px 0 6px}
+.fx-t{width:100%;border-collapse:collapse;background:#fff;font-size:12.3px;margin:6px 0}.fx-t th{text-align:left;color:#556b82;font-weight:600;border-bottom:1px solid #e5e5e5;padding:5px 6px}.fx-t td{border-bottom:1px solid #f0f0f0;padding:5px 6px}.fx-t tr.dim td{color:#8396a8}
+.fx-in{display:inline-block;border:1px solid #bcc3ca;border-bottom:2px solid #556b82;border-radius:4px;padding:1px 8px;background:#fff;min-width:44px}.fx-lb{color:#556b82}
+.fx-pre{background:#f5f6f7;border:1px solid #e5e5e5;border-radius:8px;padding:8px;font-size:11.5px;white-space:pre;overflow:auto;margin:6px 0;font-family:ui-monospace,Consolas,monospace;color:#1d2d3e}
+.fx-foot{display:flex;justify-content:flex-end;gap:4px;margin-top:10px;align-items:center;flex-wrap:wrap}.fx-foot.l{justify-content:flex-start}.fx-sp{flex:1}
+.fx-oh{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:12px;margin-bottom:10px}
+.fx-big{font-size:18px;font-weight:700;margin:2px 0}.fx-big.s{font-size:16px}
+.fx-tabs2{display:flex;gap:20px;border-bottom:1px solid #e5e5e5;margin:4px 0 10px;font-size:13px;align-items:center}.fx-tabs2 span{padding:6px 0;color:#556b82}.fx-tabs2 span.on{color:#0064d9;border-bottom:3px solid #0064d9;font-weight:700}
+.fx-bars{display:flex;align-items:flex-end;gap:3px;height:70px;border-bottom:1px solid #e5e5e5;margin:6px 0}.fx-bars i{flex:1;background:#188918;border-radius:2px 2px 0 0;min-height:2px}.fx-bars i.d{background:#d20a0a}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px}.lg.ok{background:#188918}.lg.d{background:#d20a0a}.lg.n{background:#bcc3ca}
+.fx-ul{margin:4px 0;padding-left:18px}.fx-ul li{margin:4px 0}
+.fx-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}.fx-chips span{border:1px solid #bcc3ca;border-radius:14px;padding:3px 10px;font-size:12px}.fx-chips span.on{background:#e5f0fa;border-color:#0064d9;color:#0064d9;font-weight:700}
+.fx-li{border-bottom:1px solid #f0f0f0;padding:8px 6px}.fx-li.on{background:#e5f0fa;border-left:3px solid #0064d9}
+.fx-tag{display:inline-block;font-size:11px;font-weight:700;color:#0064d9;border:1px solid #0064d9;border-radius:4px;padding:0 5px;margin-left:4px}.fx-tag.on{background:#0064d9;color:#fff}
+.fx-pop{margin:6px 0 2px;background:#1d2d3e;color:#fff;border-radius:8px;padding:7px 10px;font-size:11.5px;font-family:ui-monospace,Consolas,monospace}
+.fx-sec{margin-top:10px}.fx-sec.dim{background:#f5f6f7;color:#556b82}.fx-notif{max-width:520px;margin-left:auto}
+.mk{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#d20a0a;color:#fff;font-size:11.5px;font-weight:700;margin-right:6px;vertical-align:middle;flex:none;box-shadow:0 0 0 2px #fff;font-style:normal}
+.fx table.fx-t>.mk{display:none}
+.cen .prose{max-width:none}.cen .prose>p,.cen .prose>ul,.cen .prose>ol{max-width:82ch}.cen .prose table{width:100%}
+.ctoc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 14px}.ctoc a{border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;text-decoration:none;color:var(--ink);background:var(--surface)}.ctoc a:hover{border-color:var(--accent);color:var(--accent)}.cen pre{white-space:pre-wrap;font-size:12.5px;line-height:1.45}.cen h3{font-size:17px}.cen{scroll-margin-top:90px}
+.govg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:8px 0 20px}.gov{border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:12px;background:var(--surface)}.gov h4{margin:0 0 6px}.gov p{margin:0 0 8px;font-size:14px}
+.fichaM{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:8px 0 20px;overflow:hidden}.fhd{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);font-size:18px}.fgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--line)}.fgr section{background:var(--surface);padding:12px 14px}.fgr h5{margin:0 0 2px;font-size:14px}.fgr .hint{margin:0 0 6px}.fex{font-size:14px}
+.cex pre{white-space:pre-wrap;font-size:13px}
+.gst{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.gs{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface)}.gs h4{margin:6px 0 4px;font-size:15px}.gs p{margin:0}.gs .nn{font-family:var(--f-mono);font-size:12px;color:var(--accent)}
+.conf9{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px}.nota9{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--ok-soft);color:var(--ok);font-family:var(--f-mono)}.c9g{display:grid;grid-template-columns:1fr 1fr;gap:18px}.c9g h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.c9g ol{margin:0;padding-left:20px}.c9g li{margin-bottom:6px}@media(max-width:900px){.c9g{grid-template-columns:1fr}}
+.lp{margin:10px 0}.lp img{max-width:100%;border:1px solid var(--line);border-radius:8px}
+.decv2{background:var(--ok-soft,#e8f5ec);border:1px solid var(--ok,#2e7d4f);border-radius:10px;padding:16px 18px}.decv2 h3{margin:4px 0 6px}
+.v1v2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.v1v2 figure{margin:0}.v1v2 figcaption{margin-bottom:6px}.v2vazio{border:2px dashed var(--line,#ccc);border-radius:10px;padding:28px 18px;color:var(--muted,#666);min-height:160px;display:flex;align-items:center}
+@media(max-width:900px){.v1v2{grid-template-columns:1fr}}
+.resp{border-left:3px solid var(--ok,#2e7d4f);padding-left:10px;margin-top:8px}
+.aprbox{background:var(--accent-soft);border:1px solid var(--accent);border-radius:10px;padding:16px 18px}
+.aboxes{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0}
+.abox{font-weight:600;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.abox.on{border-color:var(--ok);color:var(--ok);background:var(--ok-soft)}
+.tg-fica{background:var(--off-soft);color:var(--off)} .tg-forma{background:var(--accent-soft);color:var(--accent)} .tg-sai{background:var(--risk-soft);color:var(--risk)}
+@media (max-width:900px){.aprduo{grid-template-columns:minmax(0,1fr)}}
+/* As maquetes Horizon (maquetes/estilo.css) */
+/*MAQ*/
+</style>
+
+<header class="top">
+ <div class="topin">
+  <a class="brand2" href="#inicio">AI Governance for SAP<small id="ver"></small></a>
+  <nav id="areas" class="areas" aria-label="As áreas do projeto"></nav>
+ </div>
+</header>
+<main class="main2"><div class="wrap2" id="view"></div></main>
+
+<script>
+const DATA=/*DATA*/null;
+const S={};DATA.secs.forEach(s=>S[s.id]=s);
+const AREAS=[
+ {id:"inicio",n:"Início",q:"Onde estamos e o que vem",tabs:[["inicio","Início"]]},
+ {id:"produto",n:"O produto",q:"O que construímos, para quem",tabs:[["a-dor","A dor"],["o-produto","Os apps"],["por-dentro","Por dentro"],["o-desenho","O desenho"],["a-central","A Central de agentes"],["onde-rodam","Onde rodam os agentes"],["a-tese","A tese"],["como-mostrar","Como mostrar"],["o-que-nao-fazemos","O que não fazemos"]]},
+ {id:"telas",n:"As telas",q:"Como as telas devem ser",tabs:[["para-aprovar","Para aprovar"],["nossas-telas","Hoje e a proposta"],["a-intuicao","A intuição"],["a-regua","A régua"],["por-que-assim","Por que assim"]]},
+ {id:"caminho",n:"O caminho",q:"O que está feito e o que vem",tabs:[["o-norte","O norte"],["feito-e-radar","Feito e radar"]]},
+ {id:"prova",n:"A prova",q:"Quanto vale hoje e o que falta",tabs:[["a-nota","A nota"],["o-que-corrigir","O que corrigir"],["os-riscos","Os riscos"]]}];
+const ORDER=AREAS.flatMap(a=>a.tabs);
+const AREA_DE=id=>AREAS.find(a=>a.tabs.some(t=>t[0]===id))||AREAS[0];
+const TIT={
+ "a-dor":["O gerente de SAP não sabe o que acontece no SAP dele","Cada cartão é uma pergunta que o gerente não consegue responder hoje, e a etiqueta diz se o produto já responde."],
+ "o-produto":["Oito apps, um por pergunta","Clique num app para ver o que ele faz: o que o usuário vê, o que só nós fazemos dentro do SAP, o que já existe e quando entra."],
+ "por-dentro":["Como cada app funciona dentro do SAP","Um cartão por app: o que ele faz por dentro, o que já é possível e o que depende do cliente ou de decisão."],
+ "a-tese":["Governar o ambiente, não só a porta","O risco é o acesso multiplicado pelo estado do ambiente. As quatro lentes dizem o que o produto lê no SAP."],
+ "o-desenho":["Tudo dentro do SAP do cliente; só os agentes rodam fora","Da esquerda para a direita: quem entra no SAP, o que o produto faz lá dentro e os apps que o gerente abre."],
+ "como-mostrar":["Uma vista para cada leitor","Primeiro um exemplo da vista do DPO; depois, todas as vistas e para quem é cada uma."],
+ "a-central":["A Central de agentes: o desenho para construir","As três perguntas primeiro: em que servidor roda, como se cadastra e cria um agente, e onde aparece o resultado. Depois, as sete telas campo a campo, os estados, as tabelas, as interfaces ABAP, os papéis e o que roda por dentro."],
+ "onde-rodam":["O SAP chama para fora; ninguém de fora chama o SAP","O agente junta a prova dentro do SAP e faz uma chamada só à IA. Em cima, a resposta; no meio, o desenho e os sete caminhos com a cor de cada critério; embaixo, o detalhe."],
+ "o-que-nao-fazemos":["O que o mercado faz e nós não","Cada cartão diz quem faz e por que ficamos fora."],
+ "para-aprovar":["As quatro telas, para você aprovar app por app","O documento real: o print de hoje, como está e como vai ser elemento por elemento (com a fonte do dado e o controle UI5), o que entra e o que sai com o motivo, o antes e depois, as perguntas e a caixa de aprovação."],
+ "nossas-telas":["Hoje e a proposta, no mesmo quadro","Escolha a tela e troque entre Hoje (o print real do S/4) e Proposta (a maquete Horizon). Embaixo: o que fica, o que sai e a proposta item a item."],
+ "a-intuicao":["Ver e entender sem texto que explique","O estudo de 27/11: o que faz um app se entender só de olhar, os gestos dos melhores, o porquê com fonte e a régua candidata que a Validação transforma em nota."],
+ "a-regua":["Os princípios com que medimos cada tela","Cada cartão é um princípio da régua. A ficha de 0 a 10 e a evidência de cada um estão nos quadros abaixo. O C0 é eliminatório: a tela não pode empobrecer."],
+ "por-que-assim":["Rica e calma ao mesmo tempo","Em cima, o que a ciência diz; embaixo, os dez gestos que a SAP e os melhores produtos repetem. O detalhe e as fontes estão nos quadros."],
+ "o-norte":["A sequência: o que vem antes do quê, e por quê","Cada passo diz por que está nesta posição, quem faz e a especificação de onde sai. A data é detalhe."],
+ "feito-e-radar":["O que está feito, com a prova, e o que vem","Em cima, onde estamos em três colunas; depois, cada peça por camada (verde é feito com prova) e o radar na ordem do norte."],
+ "a-nota":["A nota do produto, por camada","Cada linha é o que foi construído; cada coluna, uma camada. A cor diz a nota: quanto mais verde, mais perto do 10."],
+ "o-que-corrigir":["O que corrigir, na ordem","Os itens da auditoria de produto. Cada cartão abre o detalhe."],
+ "os-riscos":["O que pode derrubar o produto, e o que fazemos","Cada risco com a força da fonte e a nossa resposta."]};
+const strip=h=>(h||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&");
+const st=v=>{const t=strip(v);const c={"Provado":"s-ok","Parcial":"s-warn","Construído":"s-warn","Desenhado":"s-off","Falta":"s-risk"}[t]||"s-off";return `<span class="pill ${c}">${t}</span>`};
+document.getElementById("ver").textContent="O mapa · "+DATA.ver;
+document.getElementById("areas").innerHTML=AREAS.map(a=>`<a href="#${a.tabs[0][0]}" data-area="${a.id}"><b>${a.n}</b><small>${a.q}</small></a>`).join("");
+const NOTA=(DATA.nota||"").split(" · ");
+function head(id){const a=AREA_DE(id);if(a.id==="inicio")return "";const [h,c]=TIT[id]||[S[id]?S[id].t:"",""];
+ return `<div class="ahead"><div><span class="eyebrow">${a.n}</span><h1 style="font-size:clamp(24px,3vw,32px)">${a.q}</h1></div></div>
+ <nav class="tabs2" aria-label="As abas de ${a.n}">${a.tabs.map(([t,n])=>`<a href="#${t}" ${t===id?'aria-current="page"':""}>${n}</a>`).join("")}</nav>
+ <div class="tabh"><div><h2>${h}</h2>${c?`<p class="how">${c}</p>`:""}</div></div>`}
+function pager(id){const a=AREA_DE(id),i=a.tabs.findIndex(t=>t[0]===id);const p=a.tabs[i-1],n=a.tabs[i+1];if(a.id==="inicio")return "";
+ return `<nav class="pager" aria-label="Navegar entre as abas">${p?`<a href="#${p[0]}">← ${p[1]}</a>`:"<span></span>"}${n?`<a href="#${n[0]}">${n[1]} →</a>`:""}</nav>`}
+const prose=h=>h?`<div class="prose block">${h.replace(/<table>/g,'<div class="tablewrap"><table>').replace(/<\/table>/g,'</table></div>')}</div>`:"";
+
+const V={};
+V["a-dor"]=s=>`${prose(s.antes)}<div class="qs block">${s.rows.map(r=>`<article class="q"><h3>${r["A pergunta"]}</h3><div class="hoje"><span class="lab">Hoje</span><p>${r["Hoje, sem o produto"]}</p></div><div><span class="lab">O que responde</span><p>${r["O que responde"]}</p></div><div>${st(r["Estado"])}</div></article>`).join("")}</div>${prose(s.depois)}`;
+
+const DIAG=`<svg viewBox="0 0 960 420" role="img" aria-label="Quem entra no SAP, a porta, as regras, o registro, o Raio-X e os quatro apps">
+<defs>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd" d="M1 1L9 5L1 9z"/></marker>
+<marker id="ax" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd-x" d="M1 1L9 5L1 9z"/></marker>
+<marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="hd-d" d="M1 1L9 5L1 9z"/></marker>
+</defs>
+<text class="th" x="20" y="24">QUEM ENTRA</text>
+<rect class="bx-d" x="20" y="40" width="180" height="58" rx="8"/><text class="t" x="110" y="64" text-anchor="middle">Os nossos agentes</text><text class="ts" x="110" y="83" text-anchor="middle">no nosso servidor</text>
+<rect class="bx" x="20" y="112" width="180" height="58" rx="8"/><text class="t" x="110" y="136" text-anchor="middle">IA pela porta</text><text class="ts" x="110" y="155" text-anchor="middle">Claude, Copilot, Joule</text>
+<rect class="bx-x" x="20" y="232" width="180" height="58" rx="8"/><text class="t" x="110" y="256" text-anchor="middle">IA por fora</text><text class="ts" x="110" y="275" text-anchor="middle">RFC, OData, Eclipse</text>
+<rect class="bx" x="20" y="318" width="180" height="58" rx="8"/><text class="t" x="110" y="342" text-anchor="middle">Pessoa e robô</text><text class="ts" x="110" y="361" text-anchor="middle">SAP GUI, script de tela</text>
+<rect class="sap" x="240" y="14" width="460" height="392" rx="12"/><text class="ta" x="258" y="36">O SAP DO CLIENTE</text>
+<rect class="bx-a" x="270" y="50" width="170" height="120" rx="8"/><text class="t" x="355" y="96" text-anchor="middle">A porta MCP</text><text class="ts" x="355" y="116" text-anchor="middle">confere antes de ler</text><text class="lt" x="355" y="138" text-anchor="middle">/sap/bc/zaig/mcp</text>
+<rect class="bx-a" x="500" y="50" width="175" height="120" rx="8"/><text class="t" x="587" y="96" text-anchor="middle">As regras</text><text class="ts" x="587" y="116" text-anchor="middle">um catálogo só: P, L e F</text><text class="ts" x="587" y="134" text-anchor="middle">por categoria e função</text>
+<rect class="bx" x="270" y="204" width="405" height="52" rx="8"/><text class="t" x="472" y="226" text-anchor="middle">O registro</text><text class="ts" x="472" y="244" text-anchor="middle">cada chamada: a IA, a pessoa, o alvo e a regra</text>
+<rect class="bx" x="270" y="296" width="405" height="80" rx="8"/><text class="t" x="472" y="326" text-anchor="middle">O Raio-X, de hora em hora</text><text class="ts" x="472" y="346" text-anchor="middle">lê o log do SAP (SM20, STAD, usuários)</text><text class="ts" x="472" y="363" text-anchor="middle">e acha quem entra por fora da porta</text>
+<text class="th" x="745" y="24">O LAUNCHPAD</text>
+<rect class="bx" x="745" y="44" width="195" height="52" rx="8"/><text class="t" x="842" y="66" text-anchor="middle">Painel</text><text class="ts" x="842" y="84" text-anchor="middle">está tudo bem?</text>
+<rect class="bx" x="745" y="114" width="195" height="52" rx="8"/><text class="t" x="842" y="136" text-anchor="middle">Regras</text><text class="ts" x="842" y="154" text-anchor="middle">o que vale?</text>
+<rect class="bx" x="745" y="184" width="195" height="52" rx="8"/><text class="t" x="842" y="206" text-anchor="middle">IAs e agentes</text><text class="ts" x="842" y="224" text-anchor="middle">quem entra?</text>
+<rect class="bx" x="745" y="254" width="195" height="52" rx="8"/><text class="t" x="842" y="276" text-anchor="middle">Investigação</text><text class="ts" x="842" y="294" text-anchor="middle">o que essa IA fez?</text>
+<path class="ln-d" d="M200 69H268" marker-end="url(#ad)"/>
+<path class="ln" d="M200 141H268" marker-end="url(#a)"/>
+<path class="ln-x" d="M200 261C236 261 236 322 268 322" marker-end="url(#ax)"/><text class="lt-x" x="206" y="226">o log vê</text>
+<path class="ln" d="M200 347H268" marker-end="url(#a)"/>
+<path class="ln" d="M442 110H498" marker-end="url(#a)" marker-start="url(#a)"/>
+<path class="ln" d="M355 170V202" marker-end="url(#a)"/>
+<path class="ln" d="M472 296V258" marker-end="url(#a)"/><text class="lt" x="480" y="282">F01: entrou por fora</text>
+<path class="ln" d="M675 230H718"/>
+<path class="ln" d="M718 70V280"/>
+<path class="ln" d="M718 70H743" marker-end="url(#a)"/><path class="ln" d="M718 140H743" marker-end="url(#a)"/><path class="ln" d="M718 210H743" marker-end="url(#a)"/><path class="ln" d="M718 280H743" marker-end="url(#a)"/>
+</svg>`;
+V["o-desenho"]=s=>`${prose(s.antes)}<div class="diag block">${DIAG}</div><div class="pieces block">${s.rows.map(r=>`<article class="piece"><div class="top"><h3>${r["Peça"]}</h3>${st(r["Estado"])}</div><span class="where">${r["Onde roda"]}</span><p>${r["O que faz"]}</p></article>`).join("")}</div>${prose(s.depois)}`;
+
+const vcls=v=>{v=strip(v);return v==="Base"?"base":v==="Feito"?"feito":v.startsWith("Agora, se")?"agora-se":v.startsWith("Agora")?"agora":v==="Depois"?"depois":"fora"};
+const vale=v=>v>=5?["Vale muito","s-accent"]:v===4?["Vale bem","s-accent"]:v===3?["Vale médio","s-off"]:["Vale pouco","s-off"];
+const cxv=r=>strip(r["Complexidade"]);
+const cxp=r=>{const c=cxv(r);if(!c||c==="—")return "";const k={"Baixa":"s-ok","Média":"s-warn","Alta":"s-risk"}[c]||"s-off";return `<span class="pill ${k}">Complexidade ${c.toLowerCase()}</span>`};
+const util=x=>{const t=strip(x);return t&&t!=="Não se aplica"&&t!=="—"};
+function linha(r,n){const v=+strip(r["Valor"]),[vt,vc]=vale(v),se=vcls(r["Veredito"])==="agora-se";
+ return `<article class="rc"><span class="rn">${n}</span><div class="rb"><h3>${strip(r["Nome"])}${se?` <span class="pill s-warn">depende de uma decisão</span>`:""}</h3><p class="rw">${r["Por quê"]}</p><p class="rd">${r["O que é"]}</p>${util(r["Só nós"])?`<p class="only"><b>Só nós:</b> ${r["Só nós"]}</p>`:""}${util(r["Quem já vende"])?`<p class="rd"><b>Quem já vende parecido:</b> ${r["Quem já vende"]}</p>`:""}</div><div class="rm">${util(r["Para quem"])?`<span class="pill s-off">Para ${strip(r["Para quem"])}</span>`:""}<span class="pill ${vc}">${vt}</span>${cxp(r)}</div></article>`}
+function cartao(r,c){const v=+strip(r["Valor"]),[vt,vc]=vale(v);
+ return `<article class="cc cc-${c}"><h3>${strip(r["Nome"])}</h3><div class="cm">${c!=="fora"?`<span class="pill ${vc}">${vt}</span>`:""}${cxp(r)}</div><p>${r["Por quê"]}</p>${c==="fora"&&util(r["Quem já vende"])?`<p><b>Quem já faz:</b> ${r["Quem já vende"]}</p>`:""}</article>`}
+V["as-frentes"]=s=>{
+ const R=s.rows,ba=R.filter(r=>vcls(r["Veredito"])==="base"),ag=R.filter(r=>vcls(r["Veredito"]).startsWith("agora")),fe=R.filter(r=>vcls(r["Veredito"])==="feito"),de=R.filter(r=>vcls(r["Veredito"])==="depois"),fo=R.filter(r=>vcls(r["Veredito"])==="fora");
+ const box=(n,t,d,c,href)=>`<button type="button" class="sb sb-${c}" data-go="${href}"><b>${n}</b><span>${t}</span><small>${d}</small></button>`;
+ return `<div class="sum sum5 block">${box(ba.length,"a base para vender","primeiro","base","g-base")}${box(ag.length,"frentes até 31/12","na ordem","agora","g-agora")}${box(fe.length,"já feito","em 25/11","feito","g-feito")}${box(de.length,"depois do piloto","com uso real","depois","g-depois")}${box(fo.length,"fora do produto","não fazemos","fora","g-fora")}</div>
+ ${prose(s.antes)}
+ <section class="block" id="g-base"><div class="gh"><h2>A base para vender</h2><span>${ba.length}</span></div><p class="hint">O próprio produto: sem isso não há o que instalar num cliente.</p>${ba.map((r,i)=>linha(r,i+1)).join("")}</section>
+ <section class="block" id="g-agora"><div class="gh"><h2>As frentes até 31/12, nesta ordem</h2><span>${ag.length} frentes</span></div><p class="hint">Cada uma diz para quem é, quanto vale, a complexidade e o que só nós vemos de dentro do SAP.</p>${ag.map((r,i)=>linha(r,i+1)).join("")}</section>
+ <section class="block" id="g-feito"><div class="gh"><h2>Já feito</h2><span>${fe.length}</span></div><div class="cards">${fe.map(r=>cartao(r,"feito")).join("")}</div></section>
+ <section class="block" id="g-depois"><div class="gh"><h2>Depois do piloto</h2><span>${de.length} frentes</span></div><p class="hint">Têm valor, mas rendem mais com o cliente usando o produto.</p><div class="cards">${de.map(r=>cartao(r,"depois")).join("")}</div></section>
+ <section class="block" id="g-fora"><div class="gh"><h2>Fora do produto</h2><span>${fo.length}</span></div><p class="hint">O que o mercado faz e nós decidimos não fazer, e por quê.</p><div class="cards">${fo.map(r=>cartao(r,"fora")).join("")}</div></section>
+ ${prose(s.depois)}`};
+
+V["a-tese"]=s=>`<div class="formula block" aria-label="O acesso multiplicado pelo estado do ambiente">
+  <div class="fx"><span class="lab">Quem fez</span><b>O acesso</b><small>a IA, a pessoa, o robô, por qual caminho</small></div>
+  <span class="op">×</span>
+  <div class="fx"><span class="lab">Em que estado estava</span><b>O ambiente</b><small>dado real no QAS, produção aberta, log desligado</small></div>
+  <span class="op">=</span>
+  <div class="fx fx-r"><span class="lab">O achado que só nós temos</span><b>Uma frase que o DPO entende</b><small>"a IA leu 4.000 CPFs reais no QAS copiado de PRD em março, sem mascaramento, com o log de leitura desligado"</small></div>
+ </div>
+ <p class="hint">Exemplo ilustrativo. Cada pedaço da frase é lido no próprio SAP.</p>
+ <div class="lenses block">${s.rows.map(r=>`<article class="lens"><span class="lab">A lente</span><h3>${strip(r["Lente"])}</h3><p class="q2">${r["A pergunta"]}</p><p><b>O que lê no SAP:</b> ${r["O que lê no SAP"]}</p><p class="rd"><b>Quem já olha:</b> ${r["Quem já olha"]}</p></article>`).join("")}</div>
+ <div class="forca block"><span class="pill s-ok">Fato</span><span>texto de lei ou fato documentado</span><span class="pill s-warn">Interpretação</span><span>leitura jurídica, sem decisão da ANPD</span><span class="pill s-off">A provar no SAP</span><span>o sinal ainda tem de ser lido no S/4</span></div>
+ ${prose(s.antes)}${prose(s.depois)}`;
+
+const MX=[["Art. 6º, III · necessidade",["ok","Sem dado pessoal"],["risk","3.412 CPFs reais iguais a PRD"],["ok","Dado de produção"]],
+ ["Art. 46 · segurança",["warn","SAP_ALL para 14 consultores"],["risk","Log de leitura desligado"],["ok","Log de leitura ligado"]],
+ ["Art. 33 · transferência",["off","Sem destino para fora"],["warn","2 chamadas a modelo nos EUA"],["warn","1 destino RFC com senha para fora"]],
+ ["Art. 48 · incidente",["ok","Nada aberto"],["ok","Nada aberto"],["ok","Nada aberto"]],
+ ["ISO 27001 A.8.33 · dado de teste",["ok","Dado de teste"],["risk","Cópia de PRD em 12/03, sem mascarar"],["off","Não se aplica"]]];
+V["como-mostrar"]=s=>`${prose(s.antes)}
+ <section class="block"><div class="gh"><h2>A lei por ambiente</h2><span>exemplo ilustrativo, não é dado de cliente</span></div>
+ <div class="mxw"><table class="mx"><thead><tr><th>A obrigação</th><th>DEV</th><th>QAS</th><th>PRD</th></tr></thead><tbody>${MX.map(l=>`<tr><th scope="row">${l[0]}</th>${l.slice(1).map(([c,t])=>`<td class="c-${c}">${t}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <p class="hint">De relance: o problema raramente está em PRD. Cada célula abriria a prova, a data da leitura e quem corrige.</p></section>
+ <section class="block"><div class="gh"><h2>As vistas, uma para cada leitor</h2><span>${s.rows.length}</span></div><div class="cards">${s.rows.map(r=>`<article class="cc"><h3>${strip(r["Vista"])}</h3><div class="cm"><span class="pill s-accent">Para ${strip(r["Para quem"])}</span></div><p>${r["O que mostra"]}</p></article>`).join("")}</div></section>
+ ${prose(s.depois)}`;
+
+V["os-riscos"]=s=>`${prose(s.antes)}<div class="risks block">${s.rows.map(r=>`<article class="risk"><div class="top"><h3>${strip(r["Risco"])}</h3><span class="pill ${/Interpreta/.test(strip(r["Força"]))?"s-warn":"s-ok"}">${strip(r["Força"])}</span></div><div class="rk"><div><span class="lab">O que é</span><p>${r["O que é"]}</p></div><div><span class="lab">O que fazemos</span><p>${r["O que fazemos"]}</p></div></div></article>`).join("")}</div>${prose(s.depois)}`;
+
+
+const hojeP=v=>{const t=strip(v);const c={"Já temos":"s-ok","Parcial":"s-warn","Novo":"s-off"}[t]||"s-off";return `<span class="pill ${c}">${t==="Novo"?"Novo":t}</span>`};
+const ONDAS=[["Hoje","Já existe hoje"],["1","Onda 1: o piloto"],["2","Onda 2"],["3","Onda 3"]];
+function feat(r){return `<article class="ft"><div class="ftb"><h4>${strip(r["Funcionalidade"])}</h4><p>${r["O que o usuário vê e faz"]}</p>${util(r["Só nós, dentro do SAP"])?`<p class="only"><b>Só nós:</b> ${r["Só nós, dentro do SAP"]}</p>`:""}</div><div class="ftm">${hojeP(r["Hoje"])}${cxp(r)}</div></article>`}
+function appDet(nome){const s=S["o-produto"],F=(s.tabs[2]||{rows:[]}).rows.filter(r=>strip(r["App"])===nome),A=s.rows.find(r=>strip(r["App"])===nome);if(!A)return "";
+ return `<div class="ad"><div class="gh"><h2>${nome}: ${strip(A["A pergunta"])}</h2><span>${F.length} funcionalidades</span></div><p class="hint"><b>Para quem:</b> ${strip(A["Para quem"])}. <b>O que muda:</b> ${strip(A["O que muda em relação a hoje"])}.</p>
+ ${ONDAS.map(([o,n])=>{const rs=F.filter(r=>strip(r["Onda"])===o);return rs.length?`<section class="oc"><h3 class="ot ot-${o}">${n} <small>${rs.length}</small></h3>${rs.map(feat).join("")}</section>`:""}).join("")}</div>`}
+let APPSEL=null;
+V["o-produto"]=s=>{const F=(s.tabs[2]||{rows:[]}).rows,voc=(s.tabs[1]||{rows:[]}).rows;if(!APPSEL)APPSEL=strip(s.rows[0]["App"]);
+ const cnt=(n,f)=>F.filter(r=>strip(r["App"])===n&&f(r)).length;
+ return `${prose(s.antes)}<div class="apps block">${s.rows.map(r=>{const n=strip(r["App"]);return `<button type="button" class="appc ${n===APPSEL?"on":""}" data-app="${n}" aria-pressed="${n===APPSEL}"><span class="lab">${n}</span><b>${strip(r["A pergunta"])}</b><small>${strip(r["Para quem"])}</small><span class="ac"><span>${cnt(n,()=>true)} funcionalidades</span><span class="ok">${cnt(n,x=>strip(x["Onda"])==="Hoje")} hoje</span><span class="ac1">${cnt(n,x=>strip(x["Onda"])==="1")} no piloto</span></span></button>`}).join("")}</div>
+ <div id="appdet" class="block">${appDet(APPSEL)}</div>
+ <section class="block"><div class="gh"><h2>O vocabulário, igual em todos os apps</h2><span>${voc.length} objetos</span></div><p class="hint">As palavras que o comprador do GRC da SAP já conhece, com os estados que aparecem na tela.</p><div class="cards">${voc.map(r=>`<article class="cc"><h3>${strip(r["Objeto"])}</h3><p style="color:var(--ink)">${r["Em uma frase"]}</p><p><b>No GRC:</b> ${r["Como o comprador do GRC chama"]}</p><div class="cm">${strip(r["Estados que aparecem na tela"]).split(/,\s*|;\s*/).filter(Boolean).map(x=>`<span class="pill s-off">${x}</span>`).join("")}</div></article>`).join("")}</div></section>
+ ${prose(s.depois)}`};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-app]");if(!b)return;APPSEL=b.dataset.app;document.querySelectorAll("[data-app]").forEach(x=>{const on=x.dataset.app===APPSEL;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});const d=document.getElementById("appdet");if(d){d.innerHTML=appDet(APPSEL);d.scrollIntoView({behavior:"smooth",block:"start"})}});
+
+const tsp=(t,x,y,max,fs,cor,peso)=>{const ws=String(t).replace(/<[^>]+>/g,"").replace(/[.:]$/,"").split(" ");const ls=[];let l="";ws.forEach(w=>{if((l+" "+w).trim().length>max&&l){ls.push(l);l=w}else l=(l+" "+w).trim()});ls.push(l);return `<text x="${x}" y="${y-(ls.length-1)*fs*0.6}" text-anchor="middle" font-size="${fs}" font-weight="${peso||400}" fill="${cor||"var(--ink)"}">${ls.map((q,i)=>`<tspan x="${x}" dy="${i?fs*1.2:0}">${q}</tspan>`).join("")}</text>`};
+const MK=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs>`;
+function svgPecas(ps){const t=ps.map(p=>String(p.t).replace(/<[^>]+>/g,"").split(":"));const bx=(x,i,dest)=>`<rect x="${x}" y="70" width="230" height="96" rx="12" fill="${dest?"var(--accent-soft,rgba(80,160,255,.12))":"var(--surface)"}" stroke="${dest?"var(--accent)":"var(--line)"}" stroke-width="${dest?2:1}"/>${tsp(t[i][0],x+115,108,26,15,"var(--ink)",700)}${tsp((t[i][1]||"").trim(),x+115,142,30,12,"var(--muted)")}`;
+ return `<figure class="fig95"><svg viewBox="0 0 1000 230" role="img" aria-label="As quatro peças da Central de agentes">${MK("ahP")}
+ <rect x="10" y="24" width="980" height="196" rx="16" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 4"/>${tsp(t[3]?t[3][0]:"",500,48,80,14,"var(--accent)",700)}${tsp(t[3]&&t[3][1]?t[3][1].trim():"",500,200,90,12,"var(--accent)")}
+ ${bx(40,1)}<line x1="270" y1="118" x2="380" y2="118" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ahP)"/><text x="325" y="108" text-anchor="middle" font-size="12" fill="var(--muted)">o dossiê</text>
+ ${bx(385,2,true)}<line x1="615" y1="118" x2="725" y2="118" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ahP)"/><text x="670" y="108" text-anchor="middle" font-size="12" fill="var(--muted)">uma chamada</text>
+ ${bx(730,0)}</svg><figcaption class="hint">A ficha (no meio) junta as leituras e a conexão de IA. Tudo passa pela governança, a mesma que controla as IAs do cliente.</figcaption></figure>`}
+function svgFluxo(ps,sai){const n=ps.length,w=1000/n;return `<figure class="fig95"><svg viewBox="0 0 1000 190" role="img" aria-label="Como um caso vira parecer">${MK("ahF")}
+ <rect x="4" y="30" width="${w*(sai-1)-4}" height="120" rx="12" fill="none" stroke="var(--accent)" stroke-width="1.4"/><rect x="${w*sai+4}" y="30" width="${w*(n-sai)-8}" height="120" rx="12" fill="none" stroke="var(--accent)" stroke-width="1.4"/>
+ <text x="14" y="22" font-size="12" font-weight="700" fill="var(--accent)">Dentro do SAP do cliente</text><text x="${w*(sai-0.5)}" y="22" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">sai do SAP</text>
+ ${ps.map((p,i)=>{const x=i*w+w/2,out=i===sai-1;return `<circle cx="${x}" cy="70" r="17" fill="${out?"var(--surface)":"var(--accent)"}" stroke="var(--accent)" stroke-width="2"/><text x="${x}" y="75" text-anchor="middle" font-size="14" font-weight="700" fill="${out?"var(--accent)":"var(--bg,#fff)"}">${p.n}</text>${tsp(p.t,x,118,14,13,"var(--ink)",700)}${i<n-1?`<line x1="${x+20}" y1="70" x2="${x+w-22}" y2="70" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ahF)"/>`:""}`}).join("")}
+ </svg><figcaption class="hint">Só o passo ${sai} sai do SAP: uma chamada à IA, pela conexão da ficha. Os outros acontecem dentro do SAP do cliente.</figcaption></figure>`}
+function svgCtx(ps){const t=ps.map(p=>String(p.t).replace(/<[^>]+>/g,"").split(":"));const cor=["var(--muted)","var(--accent)","var(--ok,#3fb950)","var(--accent)"];
+ return `<figure class="fig95"><svg viewBox="0 0 1000 250" role="img" aria-label="Os quatro blocos do que vai à IA">${MK("ahC")}
+ ${t.map((q,i)=>`<rect x="40" y="${20+i*55}" width="600" height="46" rx="8" fill="var(--surface)" stroke="${cor[i]}" stroke-width="1.6"/><rect x="40" y="${20+i*55}" width="8" height="46" rx="3" fill="${cor[i]}"/><text x="64" y="${49+i*55}" font-size="15" font-weight="700" fill="var(--ink)">${i+1}. ${q[0]}</text><text x="625" y="${49+i*55}" text-anchor="end" font-size="12" fill="var(--muted)">${(q[1]||"").trim().replace(/[.]$/,"")}</text>`).join("")}
+ <line x1="650" y1="128" x2="790" y2="128" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ahC)"/><text x="720" y="118" text-anchor="middle" font-size="12" fill="var(--muted)">uma chamada</text>
+ <rect x="800" y="90" width="170" height="76" rx="12" fill="var(--surface)" stroke="var(--line)"/><text x="885" y="124" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">A IA</text><text x="885" y="146" text-anchor="middle" font-size="12" fill="var(--muted)">devolve o parecer</text></svg>
+ <figcaption class="hint">O sistema é igual para todos os agentes; o pedido e o formato vêm da ficha; o dossiê vem das leituras, com uma etiqueta por linha para a IA citar.</figcaption></figure>`}
+function svgConstr(ps){const n=ps.length,w=1000/n;return `<figure class="fig95"><svg viewBox="0 0 1000 200" role="img" aria-label="Como se constrói um agente">${MK("ahK")}
+ ${ps.map((p,i)=>{const x=i*w+w/2;return `<rect x="${x-w/2+10}" y="40" width="${w-20}" height="90" rx="12" fill="var(--surface)" stroke="${i===n-2?"var(--accent)":"var(--line)"}" stroke-width="${i===n-2?2:1}"/><text x="${x}" y="64" text-anchor="middle" font-size="13" font-weight="700" fill="var(--accent)">${p.n}</text>${tsp(p.t,x,96,22,13,"var(--ink)",700)}${i<n-1?`<line x1="${x+w/2-10}" y1="85" x2="${x+w/2+8}" y2="85" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#ahK)"/>`:""}`}).join("")}
+ <path d="M ${(n-1)*w+w/2} 130 Q ${(n-1)*w+w/2} 175 ${(n-1.5)*w} 175 Q ${(n-2)*w+w/2} 175 ${(n-2)*w+w/2} 134" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#ahK)"/><text x="${(n-1.5)*w}" y="194" text-anchor="middle" font-size="12" fill="var(--accent)">a nota caiu: testa de novo</text></svg>
+ <figcaption class="hint">Os passos 1 e 2 acontecem no laboratório e na fábrica; os passos 3 a 5, no DEV, no QAS e na produção do cliente, por transporte.</figcaption></figure>`}
+function svgRoda(){
+ const B=(x,y,w,h,t1,t2,t3,cor)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="var(--surface)" stroke="${cor||"var(--line)"}" stroke-width="${cor?2:1}"/><text x="${x+14}" y="${y+26}" font-size="15" font-weight="700" fill="var(--ink)">${t1}</text><text x="${x+14}" y="${y+47}" font-size="13" fill="var(--muted)">${t2}</text>${t3?`<text x="${x+14}" y="${y+65}" font-size="13" fill="var(--muted)">${t3}</text>`:""}`;
+ const N=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="13" fill="var(--accent)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${n}</text>`;
+ const L=(x1,y1,x2,y2,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="1.8" ${d?'stroke-dasharray="6 4"':""} marker-end="url(#ahR)"/>`;
+ return `<figure class="fig95 roda"><svg viewBox="0 0 1000 560" role="img" aria-label="Onde cada coisa roda: tudo no SAP do cliente; só o dossiê sai, para a IA, e o parecer volta">
+ <defs><marker id="ahR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>
+ <rect x="10" y="10" width="590" height="470" rx="16" fill="rgba(80,160,255,.06)" stroke="var(--accent)" stroke-width="2.2"/>
+ <text x="30" y="42" font-size="18" font-weight="700" fill="var(--accent)">O SAP do cliente</text><text x="30" y="64" font-size="13" fill="var(--muted)">o S/4HANA dele, no servidor dele: tudo isto roda aqui dentro</text>
+ ${B(30,85,250,80,"O job do agente (SM36)","step user ZAIG_AG_ACESSOS (tipo B),","papel só de leitura")}${N(268,85,1)}
+ ${B(330,85,250,80,"O motor ZAIG_AG_MOTOR","roda as leituras da ficha","e monta o dossiê")}${N(568,85,2)}
+ ${L(280,125,326,125)}
+ ${B(330,215,250,70,"As tabelas do SAP","usuários, papéis, ordens, código")}
+ ${L(455,165,455,211)}<text x="462" y="194" font-size="12" fill="var(--muted)">lê</text>
+ ${B(30,215,250,70,"As tabelas ZAIG_AG_*","ficha, fila, dossiê, parecer")}
+ ${L(380,166,250,211)}<text x="214" y="182" font-size="12" fill="var(--muted)">grava o parecer</text>
+ ${B(30,345,550,80,"O app no Launchpad do SAP (Fiori)","a ficha de cada agente e o parecer de cada caso,","com o botão concordo / discordo")}${N(568,345,5)}
+ ${L(155,285,155,341)}
+ <rect x="625" y="10" width="34" height="470" rx="6" fill="var(--line)"/><text transform="translate(648,245) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">o proxy / firewall do cliente</text>
+ <rect x="690" y="70" width="295" height="120" rx="14" fill="var(--surface)" stroke="var(--warn,#d29922)" stroke-width="2.2"/>
+ <text x="706" y="100" font-size="17" font-weight="700" fill="var(--ink)">A IA (fora do SAP)</text><text x="706" y="124" font-size="13" fill="var(--muted)">a Anthropic, na internet,</text><text x="706" y="144" font-size="13" fill="var(--muted)">ou o SAP AI Core, no BTP do cliente:</text><text x="706" y="164" font-size="13" fill="var(--muted)">o cliente escolhe</text>
+ ${L(580,112,686,112)}<text x="604" y="104" font-size="12" font-weight="700" fill="var(--ink)"></text>
+ ${N(612,112,3)}<text x="700" y="216" font-size="13" font-weight="700" fill="var(--ink)">3 · vai: o dossiê do caso</text><text x="700" y="236" font-size="13" fill="var(--muted)">destino SM59 ZAIG_IA_*, HTTPS de saída</text>
+ ${L(686,150,584,150)}${N(612,150,4)}<text x="700" y="262" font-size="13" font-weight="700" fill="var(--ink)">4 · volta: o parecer</text><text x="700" y="282" font-size="13" fill="var(--muted)">sem VPN, sem entrada no SAP</text>
+ <rect x="690" y="345" width="295" height="80" rx="14" fill="var(--surface)" stroke="var(--line)"/>
+ <text x="706" y="375" font-size="17" font-weight="700" fill="var(--ink)">A pessoa</text><text x="706" y="397" font-size="13" fill="var(--muted)">o analista de segurança, no navegador,</text><text x="706" y="415" font-size="13" fill="var(--muted)">abre o Launchpad do SAP</text>
+ ${L(686,385,584,385)}
+ <text x="10" y="515" font-size="14" font-weight="700" fill="var(--ink)">Nada roda num servidor da RIEVO nem na máquina de alguém.</text>
+ <text x="10" y="540" font-size="14" fill="var(--muted)">A única coisa que sai do SAP é o dossiê do caso (passo 3), para a IA que o cliente escolheu; o parecer volta (passo 4) e fica no SAP.</text>
+ </svg></figure>`}
+/* ---- A Central de agentes 3.0: as maquetes das telas e os desenhos (AGENTES_A_CENTRAL 3.0) ---- */
+const FM=n=>`<span class="mk">${n}</span>`;
+const FX=(leg,corpo,tab)=>`<figure class="fx"><div class="fx-win"><div class="fx-shell"><b class="fx-logo">SAP</b><span class="fx-app">IA &amp; Agentes ▾</span><span class="fx-search">Tudo ▾ &nbsp; Procurar</span><span class="fx-ic">?</span><span class="fx-ic">🔔</span><span class="fx-av">MS</span></div>
+<div class="fx-ph"><div class="fx-pt">IA &amp; Agentes <span style="font-weight:400;color:#556b82;font-size:14px">· O que existe e quem entra?</span></div><div class="fx-tabs">${["IAs de fora","Agentes do produto","Pareceres","Conexões","Registro"].map(t=>`<span class="${t===tab?"on":""}">${t}${t==="Pareceres"?' <i class="fx-cnt">12</i>':""}</span>`).join("")}</div></div>
+<div class="fx-body">${corpo}</div></div><figcaption>${leg}</figcaption></figure>`;
+const FB=(t,k)=>`<span class="fx-badge ${k||""}">${t}</span>`;
+const FBT=(t,k)=>`<span class="fx-btn ${k||""}">${t}</span>`;
+const TELAS={};
+
+TELAS.lista=()=>FX("Tela 1 · a lista dos agentes (dados de exemplo)",`
+<div class="fx-row sb"><div class="fx-kpis">${FM(1)}
+ <div class="fx-kpi"><b>4 de 6</b><span>agentes ligados</span></div>
+ <div class="fx-kpi warn"><b>12</b><span>pareceres para avaliar</span></div>
+ <div class="fx-kpi ok"><b>87%</b><span>acerto em 30 dias · meta 80%</span></div>
+ <div class="fx-kpi"><b>US$ 41</b><span>custo do mês · teto US$ 300</span></div></div>
+ <div>${FM(2)}${FBT("+ Novo agente","pri")}</div></div>
+<div class="fx-cards">
+ <div class="fx-card"><div class="fx-ct">Revisor de acessos</div><div>${FM(3)}${FB("Ligado","ok")}</div>
+  <div class="fx-sm">${FM(4)}versão 0003 · Anthropic · claude-opus-5-5</div>
+  <div class="fx-nums">${FM(5)}<span><b>2</b> na fila</span><span><b>31</b> pareceres</span><span><b>90%</b> acerto</span><span><b>US$ 18</b> no mês</span></div>
+  <div class="fx-ok">✓ Pronto: chave, usuário, papel, job e conexão</div></div>
+ <div class="fx-card"><div class="fx-ct">Investigador</div><div>${FB("Em observação · dia 9 de 14","info")}</div>
+  <div class="fx-sm">versão 0002 · SAP AI Core · claude-sonnet-5-5</div>
+  <div class="fx-nums"><span><b>0</b> na fila</span><span><b>14</b> pareceres</span><span><b>US$ 9</b> no mês</span></div>
+  <div class="fx-sm">6 de 10 comparações · é problema 4 de 4 · não é problema 1 de 2. Os pareceres só vão ao dono até ligar.</div></div>
+ <div class="fx-card"><div class="fx-ct">Revisor de mudança</div><div>${FB("Desligado","off")}</div>
+  <div class="fx-sm">versão 0001 · Anthropic · claude-opus-5-5</div>
+  <div class="fx-falta">${FM(6)}<b>Falta para funcionar</b><br>⊘ O dono neste sistema › <u>escolher</u><br>⊘ O usuário ZAG_MUDANCA no PRD › <u>pedir ao Basis</u><br>⊘ O job ZAIG_AG_MUDANCA › <u>ver o pedido</u></div></div>
+</div>`,"Agentes do produto");
+
+TELAS.novo=()=>FX("Tela 2 · Novo agente, passo 4 de 7. 1 os passos · 2 as leituras do catálogo que servem ao gatilho escolhido · 3 o parâmetro da leitura · 4 o teto do dossiê · 5 o dossiê de um caso de verdade, sem chamar a IA",`
+<div class="fx-steps">${FM(1)}${["Ponto de partida","Quem é","Quando entra","O que lê","O que responde","Qual IA","Acesso e revisão"].map((t,i)=>`<span class="${i<3?"done":i==3?"on":""}"><i>${i<3?"✓":i+1}</i>${t}</span>`).join("")}</div>
+<div class="fx-cols"><div>
+<div class="fx-h">O que o Revisor de acessos lê</div>
+<div class="fx-sm">Gatilho: <b>Caso novo no Raio-X</b>, regras de acesso ACS-01 a ACS-12 · o Caso traz o sujeito, as regras e os achados. Estas são as leituras do catálogo para esse tipo de caso. A ordem é a das etiquetas: arraste para mudar.</div>
+<table class="fx-t">${FM(2)}<tr><th></th><th>Etiqueta</th><th>Leitura</th><th>Tabelas</th><th>Dado</th><th>Parâmetro</th></tr>
+<tr><td>☑</td><td>L1</td><td>Papéis do usuário</td><td>AGR_USERS, AGR_TEXTS</td><td>Acesso</td><td>—</td></tr>
+<tr><td>☑</td><td>L2</td><td>Uso em N dias</td><td>Estatística de uso (SWNC)</td><td>Uso</td><td>${FM(3)}<span class="fx-in">90</span> dias</td></tr>
+<tr><td>☑</td><td>L3</td><td>Transações que o papel libera</td><td>AGR_1251</td><td>Configuração</td><td>—</td></tr>
+<tr><td>☑</td><td>L4</td><td>O papel menor que cobre o uso</td><td>AGR_1251, AGR_DEFINE</td><td>Configuração</td><td>—</td></tr>
+<tr class="dim"><td>☐</td><td></td><td>Dados do funcionário</td><td>PA0001</td><td>${FB("Pessoal","risk")}</td><td>mascara nome e CPF</td></tr></table>
+<div class="fx-row">${FM(4)}<span class="fx-lb">Teto do dossiê</span><span class="fx-in">8.000</span> tokens <span class="fx-sm">· passou, o motor corta as últimas leituras e avisa no dossiê</span></div>
+</div><div class="fx-side">${FM(5)}${FBT("Ver o dossiê com um caso de verdade")}
+<div class="fx-sm">Caso CASO-0412 do DEV · 1.874 tokens · sem chamar a IA</div>
+<pre class="fx-pre">CASO-0412 · regra ACS-04 · usuário U1 · ALTA
+L1 AGR_USERS U1: Z_COMPRAS_COMPRADOR (03/2024),
+   Z_FIN_PAGADOR (11/2025), Z_FIN_CONSULTA
+L2 Uso em 90 dias: ME21N 412x, MK01 37x,
+   FBL1N 9x, F110 0x, FB60 0x
+L3 AGR_1251 Z_FIN_PAGADOR libera: F110, FB60, FBZ2
+L4 AGR_1251 com MK01 e sem F110/FB60:
+   Z_COMPRAS_CADASTRO</pre>
+<div class="fx-sm">Máscaras aplicadas: o nome JSILVA virou U1 (pseudônimo).</div></div></div>
+<div class="fx-foot">${FBT("Cancelar")}${FBT("Voltar")}${FBT("Próximo: o que responde","pri")}</div>`,"Agentes do produto");
+
+TELAS.ficha=()=>FX("Tela 3 · a ficha do agente (no DEV; no PRD somem Editar e Publicar)",`
+<div class="fx-oh"><div>${FM(1)}<span class="fx-big">Revisor de acessos</span> ${FB("Ligado","ok")}<div class="fx-sm">ACESSOS · versão ativa 0003 · Dono neste sistema: MSOUZA · avalia quem decide Caso · Anthropic › claude-opus-5-5 · esforço médio</div></div>
+<div>${FM(2)}${FBT("Desligar")}${FBT("Rodar agora com um caso")}${FBT("Editar")}${FBT("Publicar a versão","pri")}</div></div>
+<div class="fx-kpis">${FM(3)}<div class="fx-kpi"><b>31</b><span>casos em 30 dias</span></div><div class="fx-kpi ok"><b>92%</b><span>é problema · 22 de 24 · meta 80%</span></div><div class="fx-kpi ok"><b>83%</b><span>não é problema · 5 de 6</span></div><div class="fx-kpi"><b>US$ 18</b><span>no mês · teto do dia US$ 5</span></div><div class="fx-kpi"><b>6,2 s</b><span>tempo médio por caso</span></div></div>
+<div class="fx-tabs2">${FM(4)}${["Visão geral","Configuração","Teste","Execuções","Versões","Acesso"].map((t,i)=>`<span class="${i?"":"on"}">${t}</span>`).join("")}</div>
+<div class="fx-cols"><div><div class="fx-h">${FM(5)}Pareceres por dia</div>
+<div class="fx-bars">${[2,1,0,3,1,2,0,1,2,4,1,0,2,1,3,2,1,0,1,2,1,0,2,1,0,1,2,1,0,1].map((v,i)=>`<i style="height:${v*14+2}px" class="${i%9==4?"d":""}"></i>`).join("")}</div>
+<div class="fx-sm"><span class="lg ok"></span>bateu <span class="lg d"></span>não bateu <span class="lg n"></span>sem comparação</div></div>
+<div class="fx-side"><div class="fx-h">${FM(6)}O que mudou na versão 0003</div><div class="fx-sm">21/11 · ordem S4HK914390 · MSOUZA</div>
+<ul class="fx-ul"><li>Gravidade mínima: Média → <b>Alta</b></li><li>Entrou a leitura L4 "o papel menor que cobre o uso"</li><li>Pergunta: + "diga o papel menor"</li></ul></div></div>`,"Agentes do produto");
+
+TELAS.trilha=()=>FX("Tela 4 · a trilha de uma execução: o que o auditor abre para refazer o caminho",`
+<div class="fx-oh"><div>${FM(1)}<span class="fx-big">Execução 000981</span> ${FB("Parecer pronto","ok")}<div class="fx-sm">Caso CASO-0412 · Revisor de acessos, versão 0003 · usuário do job ZAG_ACESSOS · 30/11 02:15:11 · 5,62 s · 2.112 tokens de entrada, 402 de saída · US$ 0,04</div></div>
+<div>${FM(3)}${FBT("Ver o dossiê exato")}${FM(4)}${FBT("Ver a resposta crua")}${FM(5)}${FBT("Rodar de novo com esta versão")}</div></div>
+<table class="fx-t">${FM(2)}<tr><th>Hora</th><th>Passo</th><th>O que aconteceu</th><th>ms</th></tr>
+<tr><td>02:15:02.410</td><td>Gatilho</td><td>Achou o CASO-0412 (alta, ACS-04 no corte) e pôs na fila</td><td>38</td></tr>
+<tr><td>02:15:11.020</td><td>Fila</td><td>Pegou o CASO-0412 e travou (ENQUEUE)</td><td>4</td></tr>
+<tr><td>02:15:11.041</td><td>L1</td><td>Papéis do usuário · AGR_USERS · 3 linhas</td><td>12</td></tr>
+<tr><td>02:15:11.088</td><td>L2</td><td>Uso em 90 dias · SWNC · 5 linhas</td><td>640</td></tr>
+<tr><td>02:15:11.702</td><td>L3</td><td>Transações do papel · AGR_1251 · 3 linhas</td><td>30</td></tr>
+<tr><td>02:15:11.735</td><td>L4</td><td>O papel menor · AGR_1251 · 1 linha</td><td>41</td></tr>
+<tr><td>02:15:11.780</td><td>Pseudônimo</td><td>1 nome trocado (JSILVA → U1)</td><td>1</td></tr>
+<tr><td>02:15:11.781</td><td>Dossiê</td><td>Gravado antes de enviar · 1.874 tokens · SHA-256 9f3a…c21e</td><td>9</td></tr>
+<tr><td>02:15:11.790</td><td>Chamada</td><td>ZAIG_IA_ANTHROPIC · HTTP 200 · stop_reason end_turn</td><td>4.820</td></tr>
+<tr><td>02:15:16.610</td><td>Validação</td><td>Esquema ok · 3 fatos · 0 etiqueta inventada</td><td>30</td></tr>
+<tr><td>02:15:16.640</td><td>Gravação</td><td>Parecer PAR-000981 · U1 volta a JSILVA · aviso enviado (ALTA)</td><td>22</td></tr></table>`,"Agentes do produto");
+
+TELAS.pareceres=()=>FX("Tela 5 · a caixa de pareceres: onde o resultado chega para quem trabalha com ele",`
+<div class="fx-cols lm"><div class="fx-list">
+<div class="fx-chips">${FM(1)}<span class="on">Para eu avaliar 12</span><span>Críticos 1</span><span>Em observação 14</span><span>Todos</span></div>
+${FM(2)}
+<div class="fx-li on">${FB("ALTA","risk")} <b>Tirar o papel</b><div class="fx-sm">CASO-0412 · JSILVA · Revisor de acessos · há 7 h</div></div>
+<div class="fx-li">${FB("CRÍTICA","risk")} <b>Desvio de controle</b><div class="fx-sm">CASO-0981 · ZAIG_IA_COPILOT · Investigador · há 9 h</div></div>
+<div class="fx-li">${FB("MÉDIA","warn")} <b>Mudança maior que o chamado</b><div class="fx-sm">CASO-0533 · DEVK912345 · Revisor de mudança · ontem</div></div>
+<div class="fx-li">${FB("ALTA","risk")} <b>Investigar</b><div class="fx-sm">CASO-0415 · ATORRES · Revisor de acessos · ontem</div></div></div>
+<div class="fx-det">${FM(3)}<div class="fx-sm">Revisor de acessos · versão 0003 · 30/11 02:15 · <u>ver a trilha</u></div>
+<div class="fx-big">Tirar o papel ${FB("ALTA","risk")}</div>
+<p><b>Por quê:</b> JSILVA recebeu Z_FIN_PAGADOR em 11/2025 e não pagou nada em 90 dias; o conflito vem só desse papel.</p>
+<p><b>Ação sugerida:</b> tirar Z_FIN_PAGADOR de JSILVA. Para criar fornecedor, Z_COMPRAS_CADASTRO cobre o MK01 sem pagamento.</p>
+<div class="fx-h">${FM(4)}Os fatos</div>
+<ul class="fx-ul"><li>Recebeu o papel de pagador em 11/2025 <span class="fx-tag">L1</span></li>
+<li>Zero F110 e zero FB60 em 90 dias <span class="fx-tag on">L2</span><span class="fx-tag">L3</span><div class="fx-pop">L2 · Estatística de uso (SWNC), 90 dias: ME21N 412x, MK01 37x, FBL1N 9x, F110 0x, FB60 0x</div></li>
+<li>Z_COMPRAS_CADASTRO cobre o MK01 sem pagamento <span class="fx-tag">L4</span></li></ul>
+<div class="fx-foot l">${FM(5)}${FBT("👍 Concordo","pri")}${FBT("👎 Discordo")}<span class="fx-sp"></span>${FM(6)}${FBT("Abrir o Caso no Raio-X")}${FBT("Copiar o pedido")}</div>
+<div class="fx-sm">O agente não muda nada no SAP: no Caso, o “Virar pendência” já vem com esta ação, e tirar o papel é com você.</div></div></div>`,"Pareceres");
+
+TELAS.aviso=()=>`<figure class="fx"><div class="fx-win"><div class="fx-shell"><b class="fx-logo">SAP</b><span class="fx-app">Página inicial ▾</span><span class="fx-search">Tudo ▾ &nbsp; Procurar</span><span class="fx-ic">?</span><span class="fx-ic on">🔔<i class="fx-dot">2</i></span><span class="fx-av">MS</span></div>
+<div class="fx-body"><div class="fx-notif">${FM(1)}<div class="fx-h">Notificações</div>
+<div class="fx-li"><b>Crítica · Investigador · CASO-0981</b><div class="fx-sm">Veredito: desvio de controle. Abra o parecer para os fatos.</div><div class="fx-sm">há 9 h · ${FM(2)}<u>Abrir</u></div></div>
+<div class="fx-li"><b>Alta · Revisor de acessos · CASO-0412</b><div class="fx-sm">Veredito: tirar o papel.</div><div class="fx-sm">há 7 h · <u>Abrir</u></div></div>
+<div class="fx-li"><b>Em observação · Revisor de mudança</b><div class="fx-sm">4 pareceres novos · é problema 5 de 6 · não é problema 2 de 3. Só para o dono.</div><div class="fx-sm">hoje 08:00 · <u>Abrir a caixa</u></div></div>
+<div class="fx-sm">O aviso não traz dado do caso: só a gravidade, o agente, o caso e o veredito.</div></div></div></div><figcaption>Tela 7 · o aviso no sininho do Launchpad</figcaption></figure>`;
+
+/* ---- os desenhos ---- */
+const SB=(x,y,w,h,t,l,o)=>{o=o||{};return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r||8}" fill="${o.f||"var(--surface)"}" stroke="${o.s||"var(--line)"}" stroke-width="${o.sw||1.2}" ${o.d?'stroke-dasharray="6 4"':""}/>`+(t?`<text x="${x+12}" y="${y+22}" font-size="${o.fs||14}" font-weight="700" fill="${o.tc||"var(--ink)"}">${t}</text>`:"")+(l||[]).map((s,i)=>`<text x="${x+12}" y="${y+41+i*17}" font-size="12.5" fill="var(--muted)">${s}</text>`).join("")};
+const SA=(x1,y1,x2,y2,id,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--ink)" stroke-width="1.6" ${d?'stroke-dasharray="5 4"':""} marker-end="url(#${id})"/>`;
+const SN=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="11" fill="var(--risk)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">${n}</text>`;
+const ST=(x,y,t,o)=>`<text x="${x}" y="${y}" font-size="${(o&&o.fs)||12}" ${(o&&o.a)?`text-anchor="${o.a}"`:""} font-weight="${(o&&o.b)?700:400}" fill="${(o&&o.c)||"var(--muted)"}">${t}</text>`;
+const MKA=id=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--ink)"/></marker></defs>`;
+
+TELAS.implantacao=()=>`<figure class="fig95"><svg viewBox="0 0 1100 610" role="img" aria-label="Os servidores: tudo no servidor do S/4 do cliente; só a chamada à IA sai pelo proxy">${MKA("ahI")}
+${SB(10,10,800,560,"O data center do cliente (ou o RISE): o S/4 que ele já tem",["nada novo para instalar: o produto chega por uma ordem de transporte, o pacote ZAIG"],{f:"rgba(11,106,162,.05)",s:"var(--accent)",sw:2,r:14,fs:16,tc:"var(--accent)"})}
+${SB(30,90,150,90,"O navegador",["da pessoa, no Launchpad"])}
+${SB(30,240,150,70,"Web Dispatcher",["o do cliente"])}
+${SB(220,90,570,340,"O servidor de aplicação do S/4 (a instância)",[],{s:"var(--ink)",sw:1.4})}
+${ST(560,112,"3 · a única saída: o dossiê do caso, em HTTPS",{b:1,c:"var(--ink)"})}
+${SB(240,128,530,56,"ICM",["recebe o HTTP da tela (entrada) e faz a chamada à IA (saída)"])}
+${SB(240,204,250,130,"Processo de diálogo (DIA)",["IA &amp; Agentes V2 e Raio-X V2:","as rotas v2/agentes/*","(ZCL_AIG_AG2) e o Caso no","OData V4 ZUI_AIG_OBJETOS_O4"])}
+${SB(510,204,260,210,"Processos de fundo (BTC)",["grupo de servidores ZAIG (SM61)","o job ZAIG_AG_INVEST (SM36)","step user ZAG_INVEST (tipo B)","→ o programa ZAIG_AG2_MOTOR","→ o destino SM59 ZAIG_IA_ANTHROPIC","de 15 em 15 min: compara, o","gatilho põe na fila, o motor roda","um job por agente; 5 a 30 s por caso"],{d:1})}
+${SB(220,450,570,100,"O banco do S/4 (HANA)",["as tabelas ZAIG_AG_* (ficha, fila, dossiê, execução, parecer) e o Caso (ZAIG_CASO)","as tabelas do SAP que as leituras leem: AGR_USERS, AGR_1251, E070…","o Security Audit Log filtra os usuários ZAG_*"])}
+${SA(105,180,105,236,"ahI")}${SA(180,270,236,170,"ahI")}${SN(206,222,1)}
+${SA(365,184,365,200,"ahI")}${SA(640,204,640,188,"ahI")}
+${SA(365,334,365,446,"ahI")}${SA(640,414,640,446,"ahI")}${SN(660,432,2)}
+${SB(840,10,60,560,"",[],{f:"var(--line)",s:"var(--line)",r:6})}<text transform="translate(876,290) rotate(-90)" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">o proxy do cliente (no RISE, o da SAP)</text>
+${SA(770,156,836,156,"ahI")}${SN(803,140,3)}
+${SA(900,156,936,115,"ahI")}${SA(900,156,936,300,"ahI")}
+${SB(940,60,150,110,"A Anthropic",["api.anthropic.com","/v1/messages","(a conta do cliente)"],{s:"var(--warn)",sw:2})}
+${SB(940,250,150,110,"Ou o SAP AI Core",["no BTP do cliente,","pelo cenário ISLM","ZAIG_PARECER"],{s:"var(--warn)",sw:2})}
+${ST(940,400,"fora do S/4: só a IA",{b:1,c:"var(--ink)"})}${ST(940,418,"ela não entra no SAP:")}${ST(940,434,"não tem usuário,")}${ST(940,450,"não usa MCP,")}${ST(940,466,"não escolhe o que ler")}
+${ST(10,592,"1 · a pessoa abre o app: o navegador → o Web Dispatcher → o ICM → o processo de diálogo.   2 · o job do agente roda num processo de fundo e lê o banco.   3 · a única saída: o ICM chama a IA pelo proxy.",{c:"var(--ink)"})}
+</svg></figure>`;
+
+TELAS.caminho=()=>{const col=(x,t,s)=>SB(x,10,255,400,t,[s],{f:"rgba(11,106,162,.04)",s:"var(--accent)",r:12,fs:15,tc:"var(--accent)"});
+const st=(x,y,n,t,l)=>SB(x+12,y,231,96,"",[],{})+SN(x+30,y+20,n)+ST(x+48,y+25,t,{b:1,c:"var(--ink)",fs:13.5})+l.map((s,i)=>ST(x+24,y+48+i*17,s)).join("");
+return `<figure class="fig95"><svg viewBox="0 0 1080 470" role="img" aria-label="Do rascunho até ligar em produção, em seis passos">${MKA("ahC")}
+${col(10,"DEV · mandante de customizing","o administrador (ZAIG_GOV_CONFIGURA)")}${col(280,"QAS","o Basis")}${col(550,"PRD","o Basis e o dono do agente")}${col(820,"PRD, depois de 14 dias","o dono do agente")}
+${st(10,60,1,"Cria pelo assistente",["7 passos · versão 0001 em R","grava na ordem de customizing"])}
+${st(10,170,2,"Testa com um caso",["o dossiê, o parecer e o custo","lado a lado"])}
+${st(10,280,3,"Publica a versão",["as 7 regras · versão em P","o papel proposto vai ao Basis"])}
+${st(280,60,4,"Prepara o sistema",["cria o usuário ZAG_&lt;ID&gt; (tipo B),","o papel e o job; testa a conexão;","roda um Caso técnico"])}
+${st(550,60,5,"A ordem chega: nasce desligado",["o Basis cria o usuário, o papel e o job;","o administrador escolhe o dono; a bancada:","até 10 Casos já fechados no Raio-X"])}
+${st(820,60,6,"Observação, depois Ligar",["14 dias com os Casos reais, sem aviso;","o motor compara cada Caso fechado;","10 comparações e na meta → Ligar"])}
+${SA(255,330,288,330,"ahC")}${ST(256,322,"ordem")}${SA(525,395,558,395,"ahC")}${ST(522,387,"ordem")}${SA(795,110,828,110,"ahC")}
+${SB(550,190,500,110,"Em PRD só se muda",["o estado (desligar, observar, ligar) e o dono","o teto do dia; a avaliação dos pareceres","a ficha não se edita: o SCC4 fecha o customizing (T000-CCCORACTIV = 2)"],{f:"var(--warn-soft)",s:"var(--warn)"})}
+${ST(10,450,"Mudar o agente depois é sempre uma versão nova no DEV, pelo mesmo caminho. Cada parecer guarda a versão da ficha que o gerou.",{c:"var(--ink)",fs:13})}
+</svg></figure>`};
+
+TELAS.sequencia=()=>{const L=[["O job e o motor","processo de fundo",90],["As leituras","ZCL_AIG_LEIT_*",270],["O banco","ZAIG_AG_* e o SAP",440],["A saída","SM59 → proxy",610],["A IA","Anthropic ou AI Core",780],["A pessoa","Raio-X V2",960]];
+const m=(y,a,b,t,h,d)=>{const xa=L[a][2],xb=L[b][2];return SA(xa,y,xb+(xb>xa?-4:4),y,"ahS",d)+ST((xa+xb)/2,y-6,t,{a:"middle",c:"var(--ink)",fs:12})+(h?ST(8,y+4,h,{fs:11.5,b:1}):"")};
+return `<figure class="fig95"><svg viewBox="0 0 1060 560" role="img" aria-label="Uma execução, mensagem a mensagem">${MKA("ahS")}
+${L.map(([t,s,x])=>SB(x-78,8,156,50,"",[])+ST(x,30,t,{a:"middle",b:1,c:"var(--ink)",fs:13})+ST(x,48,s,{a:"middle",fs:11.5})+`<line x1="${x}" y1="58" x2="${x}" y2="540" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="4 4"/>`).join("")}
+${m(90,0,2,"compara · o gatilho põe os Casos novos na fila · pega e trava","02:15:02.410")}
+${m(130,0,1,"L1..L4: ler( caso )","02:15:11.041")}${m(160,1,2,"SELECT com o usuário do job (AUTHORITY-CHECK)")}${m(190,1,0,"as linhas, já mascaradas","",1)}
+${ST(100,236,"pseudônimo · etiquetas · corte no teto",{fs:12,c:"var(--ink)"})}
+${m(270,0,2,"grava o dossiê exato + SHA-256, ANTES de enviar","02:15:11.781")}
+${m(310,0,3,"ZIF_AIG_IA~conversar( esquema )","02:15:11.790")}${m(340,3,4,"POST /v1/messages (o dossiê + o esquema)")}${m(375,4,3,"o JSON do parecer · tokens · end_turn","02:15:16.605",1)}${m(405,3,0,"a resposta","",1)}
+${ST(100,436,"valida: o esquema e as etiquetas",{fs:12,c:"var(--ink)"})}
+${m(470,0,2,"grava o parecer, a execução e os passos · o caso vai a P","02:15:16.640")}
+${m(505,0,5,"o aviso no sininho (gravidade ≥ a da ficha)","")}${m(535,5,2,"09:10 · fecha o Caso → o motor compara: bateu?","09:10",1)}
+</svg></figure>`};
+
+TELAS.estados=()=>{const b=(x,y,t,s,k)=>SB(x,y,170,62,t,[s],{s:k||"var(--line)",sw:k?2:1.2});
+return `<figure class="fig95"><svg viewBox="0 0 1000 250" role="img" aria-label="Os estados do agente em cada sistema">${MKA("ahE")}
+${b(10,90,"D · desligado","a fila espera")}${b(270,90,"O · em observação","só ao dono; compara","var(--accent)")}${b(530,90,"L · ligado","parecer com aviso","var(--ok)")}
+${b(790,20,"T · parado por teto","volta à meia-noite","var(--warn)")}${b(790,160,"V · vencido","só com versão nova","var(--risk)")}
+${SA(180,112,266,112,"ahE")}${ST(195,104,"o dono")}${SA(440,112,526,112,"ahE")}${ST(450,104,"acerto na meta")}
+${SA(526,140,184,140,"ahE",1)}${ST(330,160,"desligar (o dono, a qualquer hora)")}
+${SA(700,105,786,60,"ahE")}${SA(786,70,700,115,"ahE",1)}${SA(700,135,786,185,"ahE")}
+<path d="M95,200 L95,225 L610,225 L610,156" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahE)"/>${ST(250,243,"ligar direto, sem observação: pede a confirmação, que fica registrada")}
+</svg></figure>`};
+
+/* ---- 3.1: os sete buracos fechados ---- */
+TELAS.fila=()=>`<figure class="fig95"><svg viewBox="0 0 1080 440" role="img" aria-label="Quem põe o caso na fila: o gatilho no job do agente, ou o botão da pessoa">${MKA("ahF")}
+${SB(10,20,240,80,"A porta, na hora",["a chamada da IA vira achado","ZCL_AIG_OBJETOS=>avaliar_caso"])}
+${SB(10,130,240,80,"A coleta do Raio-X",["de hora em hora","o job ZAIG_RX_COLETA"])}
+${ST(10,236,"o produto acha, sem IA e sem agente",{b:1,c:"var(--ink)"})}
+${SB(300,60,220,120,"O Caso",["ZAIG_CASO: o sujeito, a gravidade","ZAIG_CASO_ACH → as regras","que o abriram","(o Raio-X V2 já mostra)"],{s:"var(--accent)",sw:2})}
+${SA(250,60,296,100,"ahF")}${SA(250,170,296,140,"ahF")}${SN(273,120,1)}
+${SB(560,10,510,300,"O job ZAIG_AG_<ID> · de 15 em 15 minutos · usuário ZAG_<ID>",[],{f:"rgba(11,106,162,.05)",s:"var(--accent)",sw:2,r:12,tc:"var(--accent)"}).replace(/<ID>/g,"&lt;ID&gt;")}
+${SB(580,46,300,62,"1 · Compara",["o parecer cujo Caso já fechou → BATEU"])}
+${SB(580,120,300,74,"2 · O gatilho: achar( desde )",["lê o Caso com o usuário do agente;","passou no corte: N; não passou: X"],{s:"var(--ink)",sw:1.6})}
+${SB(580,206,300,90,"3 · O motor",["pega os N e trava;","as leituras → o dossiê → a IA","→ o parecer"])}
+${SB(905,110,150,130,"ZAIG_AG_FILA",["N · espera","X · fora do corte","P · parecer pronto","E · erro"],{f:"var(--warn-soft)",s:"var(--warn)"})}
+${SA(520,120,576,150,"ahF")}${SN(548,140,2)}
+${SA(880,150,901,150,"ahF")}${SA(901,215,884,235,"ahF")}
+${SB(10,330,510,90,"A pessoa, no Caso, no Raio-X V2: “Pedir ao agente”",["processo de diálogo, com o usuário dela e o ZAIG_GOV = CASO;","grava na fila com ORIGEM = BOTAO, mesmo fora do corte,","e dispara o evento ZAIG_AG_NOVO: o job roda na hora"])}
+<path d="M520,360 L980,360 L980,244" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#ahF)"/>${ST(800,352,"a linha na fila")}${SN(560,360,3)}
+<path d="M520,395 L760,395 L760,314" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahF)"/>${ST(600,412,"o evento ZAIG_AG_NOVO")}
+${ST(10,436,"Ninguém fora do agente escreve na fila dele: o produto abre o Caso, e o gatilho do agente, com o usuário do agente, põe o Caso na fila. A única outra entrada é o botão da pessoa.",{c:"var(--ink)",fs:12.5})}
+</svg></figure>`;
+
+TELAS.onde=()=>{const c=(x,y,t,l,k)=>SB(x,y,320,96,t,l,{s:k||"var(--line)",sw:k?2:1.2});
+return `<figure class="fig95"><svg viewBox="0 0 1080 330" role="img" aria-label="Onde o parecer aparece: quatro lugares, em apps que já existem">${MKA("ahO")}
+${c(10,10,"1 · No Caso · Raio-X V2 (tela 6)",["a seção “Parecer do agente”, ao lado do","“É esperado” e do “Virar pendência”","só com o agente ligado"],"var(--accent)")}
+${c(10,150,"2 · A caixa · IA & Agentes V2 (tela 5)",["a aba Pareceres, sempre; a agenda só aqui","o filtro “Em observação”: só o dono"])}
+${c(750,10,"3 · O sininho do Launchpad (tela 7)",["ligado: da gravidade da ficha para cima","em observação: o resumo do dia, ao dono"])}
+${c(750,150,"4 · A trilha · a ficha › Execuções (tela 4)",["sempre: o dossiê exato e a resposta crua","o dono e o auditor (DOSS)"])}
+${SB(410,80,260,100,"O parecer",["ZAIG_AG_RELAT","o veredito, o porquê, os fatos","e a ação sugerida"],{f:"var(--warn-soft)",s:"var(--warn)",sw:2,fs:15})}
+${SA(410,110,334,70,"ahO")}${SA(410,150,334,190,"ahO")}${SA(670,110,746,70,"ahO")}${SA(670,150,746,190,"ahO")}
+${SB(10,262,1060,56,"Nenhum app novo",["o conflito de acesso e a ordem que muda além do chamado viram Casos do Raio-X sobre o sujeito, abertos pelas regras de acesso e de mudança; o agente nunca muda nada no SAP"],{s:"var(--line)",f:"var(--surface)"})}
+</svg></figure>`};
+
+TELAS.bancada=()=>FX("A bancada, na ficha › aba Teste (dados de exemplo): só Casos fechados por pessoa, na tela, e o acerto por grupo. 1 o acerto de cada grupo · 2 de onde vêm os Casos · 3 quem fechou e como · 4 o veredito do agente · 5 bateu",`
+<div class="fx-oh"><div><span class="fx-big">Investigador</span> ${FB("Desligado","off")}<div class="fx-sm">INVEST · versão 0001 publicada · bancada de 05/12 10:40 · 10 Casos</div></div><div>${FBT("Trocar um Caso")}${FBT("Rodar a bancada","pri")}</div></div>
+<div class="fx-tabs2">${["Visão geral","Configuração","Teste","Execuções","Versões","Acesso"].map(t=>`<span class="${t==="Teste"?"on":""}">${t}</span>`).join("")}</div>
+<div class="fx-kpis">${FM(1)}<div class="fx-kpi ok"><b>5 de 5</b><span>é problema · 100% · meta 80%</span></div><div class="fx-kpi warn"><b>3 de 4</b><span>não é problema · 75% · meta 80%</span></div><div class="fx-kpi"><b>1</b><span>falta dado · conta à parte</span></div><div class="fx-kpi"><b>US$ 0,34</b><span>custo da bancada</span></div></div>
+<div class="fx-falta"><b>Abaixo da meta em “não é problema”.</b> Somado daria 89% e pareceria pronto; por grupo, o agente ainda chama de problema o uso combinado.</div>
+<div class="fx-sm" style="margin-top:8px">${FM(2)}Os 10 Casos mais novos fechados <b>pela tela</b> nos últimos 90 dias, com ao menos 3 de cada grupo. 9 fechados por programa ficaram de fora.</div>
+<table class="fx-t"><tr><th>Caso</th><th>${FM(3)}Quem fechou</th><th>Fechamento</th><th>Grupo</th><th>${FM(4)}Veredito do agente</th><th>Grupo</th><th>${FM(5)}Bateu</th></tr>
+<tr><td>CASO-1012</td><td>pela tela · CSEGURANCA</td><td>P · virou pendência</td><td>é problema</td><td>DESVIO</td><td>é problema</td><td>${FB("sim","ok")}</td></tr>
+<tr><td>CASO-1010</td><td>pela tela · CSEGURANCA</td><td>T · tratado</td><td>é problema</td><td>BLOQUEAR</td><td>é problema</td><td>${FB("sim","ok")}</td></tr>
+<tr><td>CASO-1008</td><td>pela tela · MSOUZA</td><td>E · é esperado</td><td>não é problema</td><td>ESPERADO</td><td>não é problema</td><td>${FB("sim","ok")}</td></tr>
+<tr><td>CASO-1007</td><td>pela tela · MSOUZA</td><td>E · é esperado</td><td>não é problema</td><td>DESVIO</td><td>é problema</td><td>${FB("não","risk")}</td></tr>
+<tr><td>CASO-1005</td><td>pela tela · CSEGURANCA</td><td>P · virou pendência</td><td>é problema</td><td>INVESTIGAR</td><td>falta dado</td><td>${FB("à parte")}</td></tr>
+<tr class="dim"><td colspan="7">… mais 5 Casos pela tela, todos “sim” · fora da bancada: 9 Casos fechados por programa (ORIGEM_FECHA = P)</td></tr></table>
+<div class="fx-sm">Bateu = o grupo do veredito é o grupo do fechamento. E e F são “não é problema”; T, P e S são “é problema”. A bancada não avisa ninguém (tipo B na execução).</div>`,"Agentes do produto");
+
+TELAS.observacao=()=>`<figure class="fig95"><svg viewBox="0 0 1080 470" role="img" aria-label="A observação: o parecer vai só ao dono, e o motor compara cada Caso que a pessoa fecha">${MKA("ahB")}
+${SB(10,20,240,86,"O parecer, em observação",["não aparece no Caso","não avisa ninguém","OBSERVACAO = X"])}
+${SB(290,20,250,86,"A fila de observação do dono",["caixa › “Em observação”","resumo no sininho às 08:00"],{s:"var(--accent)",sw:2})}
+${SB(580,20,230,86,"A pessoa fecha o Caso",["pela tela do Raio-X V2: E, F, T,","P ou S, sem ver o parecer;","por programa não conta"])}
+${SB(850,20,220,86,"O motor compara",["na rodada seguinte, por grupo:","o grupo do fechamento","contra o do veredito → BATEU"],{f:"var(--warn-soft)",s:"var(--warn)",sw:2})}
+${SA(250,62,286,62,"ahB")}${SA(810,62,846,62,"ahB")}
+<path d="M415,106 L415,130 L960,130 L960,110" fill="none" stroke="var(--ink)" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#ahB)"/>${ST(430,148,"ou o Concordo/Discordo do dono, enquanto o Caso está aberto (se depois fechar diferente, vale o fechamento)")}
+<line x1="40" y1="210" x2="1050" y2="210" stroke="var(--ink)" stroke-width="2"/>
+${[[60,"dia 0","Pôr em observação"],[380,"dia 14","conta as comparações"],[640,"dia 28","conta de novo"],[900,"dia 42","última conta"]].map(([x,d,t])=>`<circle cx="${x}" cy="210" r="7" fill="var(--accent)"/>`+ST(x,192,d,{a:"middle",b:1,c:"var(--ink)",fs:13})+ST(x,234,t,{a:"middle",fs:12})).join("")}
+${[110,150,200,240,300,330,420,470,520,580,700,760,830].map(x=>`<circle cx="${x}" cy="210" r="3.5" fill="var(--warn)"/>`).join("")}${ST(40,262,"cada ponto: um Caso fechado, uma comparação",{fs:11.5})}
+${SB(260,280,250,62,"3+ por grupo, os dois na meta",["→ “Pronto para ligar”: o dono liga"],{s:"var(--ok)",sw:2})}
+${SB(260,352,250,62,"um grupo abaixo da meta",["→ o dono desliga ou faz versão nova"],{s:"var(--warn)",sw:2})}
+${SB(530,280,220,62,"falta o mínimo",["→ prorroga 14 dias e diz o que falta"],{s:"var(--accent)",sw:2})}
+${SB(770,280,300,90,"ainda sem o mínimo no dia 42",["→ volta a D: “sem casos para medir”;","o dono decide: ligar sem a medição","(confirmação registrada) ou deixar"],{s:"var(--risk)",sw:2})}
+${SA(380,246,380,276,"ahB")}${SA(640,246,640,276,"ahB")}${SA(900,246,900,276,"ahB")}
+${ST(10,450,"A medição não depende de alguém lembrar de clicar: quem fecha o Caso no Raio-X já está decidindo, e o motor guarda a comparação em ZAIG_AG_RELAT-BATEU.",{c:"var(--ink)",fs:12.5})}
+</svg></figure>`;
+
+TELAS.transporte=()=>{const sis=(x,t,dono,est,teto)=>SB(x,10,340,360,t,[],{f:"rgba(11,106,162,.04)",s:"var(--accent)",r:12,fs:15,tc:"var(--accent)"})
++SB(x+14,46,312,120,"A ficha (C), a mesma nos três",["ZAIG_AG_FICHA e as filhas:","o gatilho, o corte, as leituras,","a pergunta, os vereditos, a IA"],{s:"var(--accent)",sw:1.6})
++SB(x+14,184,312,104,"ZAIG_AG_LIGA (A), só deste sistema",[`o dono: ${dono}`,`o estado: ${est}`,`o teto do dia: ${teto}`],{f:"var(--warn-soft)",s:"var(--warn)",sw:1.6})
++SB(x+14,300,312,56,"Criados aqui pelo Basis",["o usuário ZAG_INVEST, o papel e o job"],{d:1});
+return `<figure class="fig95"><svg viewBox="0 0 1080 420" role="img" aria-label="O que vai na ordem e o que é de cada sistema">${MKA("ahT")}
+${sis(10,"DEV · mandante de customizing","MSOUZA","O, em observação","US$ 2")}${sis(370,"QAS","BASIS01","D, desligado","US$ 1")}${sis(730,"PRD","CSEGURANCA","L, ligado","US$ 5")}
+${SA(326,106,380,106,"ahT")}${SA(686,106,740,106,"ahT")}
+${ST(10,396,"A ordem leva só a ficha. O dono, o estado e o teto nunca viajam: o usuário do DEV não existe no PRD, e o PRD não aceita customizing (SCC4).",{c:"var(--ink)",fs:12.5})}
+${ST(10,414,"Avaliar o parecer não está na ficha: avalia quem pode decidir Caso (ZAIG_GOV = CASO), em cada sistema pelos papéis de lá.",{fs:12})}
+</svg></figure>`};
+
+TELAS.reuso=()=>{const col=(x,t,k,l)=>SB(x,10,340,420,t,[],{f:"rgba(0,0,0,.02)",s:k,sw:2,r:12,fs:15,tc:k})+l.map(([a,b],i)=>SB(x+12,48+i*62,316,54,a,[b],{})).join("");
+return `<figure class="fig95"><svg viewBox="0 0 1080 450" role="img" aria-label="O que já existe e o desenho usa, o que nasce ao lado e o que para no merge">${MKA("ahR")}
+${col(10,"Já existe, e o desenho usa","var(--ok)",[["IA & Agentes V2 · ZAIG_IAS_V2","+ as abas Agentes do produto e Pareceres"],["Raio-X V2 e o Caso · ZAIG_CASO","+ a seção e a entidade Parecer"],["ZAIG_GOV · ZCL_AIG_GOV=>pode","+ AGEN, AGLI, DOSS e CHAV"],["ZAIG_GOV_OLHA, _INVESTIGA, _CONFIGURA","o _CONFIGURA ganha AGEN, AGLI e DOSS"],["ZIF_AIG_IA · ANTHROPIC · SAPHUB","+ o iv_esquema; o destino SM59"],["ZAIG_AG_FILA, _EXEC, _PASSO, _RELAT","+ os campos novos, por append"]])}
+${col(370,"Nasce ao lado","var(--accent)",[["ZAIG_AG_FICHA e as filhas (C)","a ficha com versão, na ordem"],["ZAIG_AG_LIGA (A)","o estado, o dono e o teto por sistema"],["ZAIG_AG_DOSSIE, ZAIG_AG_TESTE","o dossiê exato e a bancada"],["ZCL_AIG_AG2_MOTOR · ZAIG_AG2_MOTOR","o motor de uma chamada por Caso"],["ZCL_AIG_AG2","as rotas v2/agentes/*"],["ZCL_AIG_GAT_* e ZCL_AIG_LEIT_*","os 2 gatilhos e as leituras"]])}
+${col(730,"Para, e sai no merge (V1)","var(--muted)",[["ZAIG_AG_CAD","a lista da V1, sem versão"],["ZCL_AIG_AG_MOTOR · ZAIG_AG_MOTOR","o motor do laço; o job sai já"],["ZCL_AIG_AG_INVESTIGADOR","a IA escolhia as ferramentas"],["ZIF_AIG_AGENTE","uma classe por agente"],["Saem da 3.0","Z_AIG_AG, Z_AIG_ADMIN e outros 3 papéis"],["Saem da 3.0","ZUI_AIG_CENTRAL e ZIF_AIG_IA~completar"]])}
+</svg></figure>`};
+
+TELAS.migracao=()=>{const st=(x,y,n,t,l,q,k)=>SB(x,y,200,118,"",[],{s:k||"var(--line)",sw:k?2:1.2})+SN(x+20,y+20,n)+ST(x+38,y+25,t,{b:1,c:"var(--ink)",fs:13})+l.map((s,i)=>ST(x+12,y+48+i*16,s,{fs:11.8})).join("")+ST(x+12,y+108,q,{b:1,fs:11.5,c:"var(--accent)"});
+return `<figure class="fig95"><svg viewBox="0 0 1080 400" role="img" aria-label="A migração do que roda hoje, em dez passos">${MKA("ahM")}
+${SB(10,8,1060,48,"Hoje, no S/4 da RIEVO (29/11, 21:49)",["171 itens na fila em N · 0 execuções · 0 chave · o job ZAIG_AG_MOTOR a cada 5 minutos, sem fazer nada"],{f:"var(--warn-soft)",s:"var(--warn)"})}
+${st(10,76,1,"Desligar o V1",["ZAIG_AG_CAD-LIGADO = vazio","no INVESTIGADOR"],"o DEV","var(--risk)")}
+${st(225,76,2,"Tirar o job",["ZAIG_AG_MOTOR, na SM37","o programa fica"],"o DEV","var(--risk)")}
+${st(440,76,3,"Fechar a fila V1",["os 171 em N vão a X,","com o motivo; nada se apaga"],"o DEV","var(--risk)")}
+${st(655,76,4,"Construir",["as seções 7.0 a 7.7,","na ordem; a V1 segue no ar"],"o DEV")}
+${st(870,76,5,"A ficha INVEST",["as leituras fixas no lugar","das ferramentas; publicar"],"o administrador")}
+${st(10,240,6,"Usuário e job",["ZAG_INVEST, o papel","ZAIG_AG_INVEST e o job"],"o Basis")}
+${st(225,240,7,"A chave",["no cofre (ZAIG_AG_CONTA)","ou a conexão pelo ISLM"],"o Renato","var(--warn)")}
+${st(440,240,8,"A bancada",["os 9 Casos fechados","(1 E, 8 P)"],"o dono")}
+${st(655,240,9,"Observar e ligar",["14 dias; a rodada do","atacante abre Casos"],"o dono","var(--ok)")}
+${st(870,240,10,"O merge",["saem o motor V1, o","Investigador e a ZAIG_AG_CAD"],"o DEV")}
+${[210,425,640,855].map(x=>SA(x,135,x+12,135,"ahM")).join("")}${[210,425,640,855].map(x=>SA(x,299,x+12,299,"ahM")).join("")}
+<path d="M970,194 L970,214 L110,214 L110,236" fill="none" stroke="var(--ink)" stroke-width="1.4" marker-end="url(#ahM)"/>
+${ST(10,385,"Os passos 1 a 3 (em vermelho) são reversíveis e podem rodar já: ligar de novo, reagendar, voltar os X a N.",{c:"var(--ink)",fs:12.5})}
+</svg></figure>`};
+
+TELAS.objeto=()=>`<figure class="fx"><div class="fx-win"><div class="fx-shell"><b class="fx-logo">SAP</b><span class="fx-app">Raio-X ▾</span><span class="fx-search">Tudo ▾ &nbsp; Procurar</span><span class="fx-ic">?</span><span class="fx-ic">🔔</span><span class="fx-av">MS</span></div>
+<div class="fx-body"><div class="fx-oh"><div>${FM(1)}<span class="fx-big">ZAIG_IA_COPILOT</span> ${FB("Crítico","risk")}<div class="fx-sm">CASO-0981 · aberto às 23:12 na porta · subiu a crítico às 00:00 · regras: recusa repetida, leitura por fora da porta</div>
+<div class="fx-chips" style="margin-top:6px"><span>👤 sem pessoa</span><span>→ 🤖 Copilot</span><span>→ pediu KNA1 3× (barrado)</span><span class="on">→ leu por RFC, fora da porta</span></div></div>
+<div>${FM(3)}${FBT("É esperado")}${FBT("Virar pendência","pri")}</div></div>
+<div class="fx-sec"><div class="fx-h">${FM(2)}Parecer do agente · Investigador, versão 0001 · 00:16 · <u>ver a trilha</u></div>
+<div class="fx-big s">Desvio de controle ${FB("CRÍTICA","risk")}</div>
+<p>A IA tentou pela porta, foi recusada e contornou pelo RFC com um papel que libera S_RFC amplo. É desvio de controle, não erro.</p>
+<p><b>Ação sugerida:</b> bloquear o usuário na Central e tirar o S_RFC do papel Z_INTEG_GERAL. <span class="fx-sm">(o “Virar pendência” já vem com este texto)</span></p>
+<ul class="fx-ul"><li>Três recusas na porta em 2 minutos <span class="fx-tag">L2</span></li><li>4.800 linhas da KNA1 pelo RFC_READ_TABLE <span class="fx-tag">L1</span></li><li>O papel Z_INTEG_GERAL libera S_RFC * <span class="fx-tag">L5</span></li></ul>
+<div>${FBT("👍 Concordo")}${FBT("👎 Discordo")}${FBT("Ver os fatos e o dossiê")}</div></div>
+<div class="fx-sec dim">${FM(4)}<b>Num Caso ainda sem parecer:</b> “Na fila do Investigador (3º)”, “Fora do corte: gravidade média”, “Parado por teto até 00:00”, ou ${FBT("Pedir ao agente")}</div>
+</div></div><figcaption>Tela 6 · o parecer dentro do Caso, no Raio-X V2: 1 o Caso, como já é · 2 a seção nova · 3 as decisões do Caso, que já existem · 4 o Caso sem parecer</figcaption></figure>`;
+
+TELAS.mercado=()=>"";
+const telaIns=h=>h.replace(/<!-- (?:tela|desenho|mercado):?(\w*) -->/g,(m,n)=>{const f=TELAS[n||"mercado"];return f?f():""});
+V["a-central"]=s=>`${fontes(s)}
+ <div class="ctoc">${s.cen.map(c=>`<a href="#" data-cen="${c.id}">${c.t}</a>`).join("")}</div>
+ ${s.cen.map(c=>`<section class="block cen" id="${c.id}"><h3 class="gtit">${c.t}</h3><div class="prose">${telaIns(c.h)}</div></section>`).join("")}`;
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cen]");if(!a)return;e.preventDefault();const el=document.getElementById(a.dataset.cen);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+function svgOnde(){const bx=(x,w,t1,t2,c)=>`<g><rect x="${x}" y="70" width="${w}" height="64" rx="10" fill="${c||"var(--surface)"}" stroke="var(--line)"/><text x="${x+w/2}" y="97" text-anchor="middle" font-weight="700" font-size="14" fill="var(--ink)">${t1}</text><text x="${x+w/2}" y="117" text-anchor="middle" font-size="12" fill="var(--muted)">${t2}</text></g>`,ar=(x1,x2)=>`<line x1="${x1}" y1="102" x2="${x2}" y2="102" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ahO)"/>`;
+ return `<figure class="fig95"><svg viewBox="0 0 1000 200" role="img" aria-label="O parecer em dois tempos: dentro do SAP, o job acha o caso, o corte escolhe, o ABAP junta o dossiê; uma chamada sai à IA; o parecer volta ao monitor"><defs><marker id="ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--muted)"/></marker></defs>
+ <rect x="8" y="28" width="760" height="150" rx="14" fill="none" stroke="var(--accent)" stroke-width="1.6"/><text x="24" y="52" font-size="13" font-weight="700" fill="var(--accent)">Dentro do SAP do cliente</text>
+ ${bx(24,130,"1. O job","acha o caso")}${ar(154,176)}${bx(178,130,"2. O corte","só o grave")}${ar(308,330)}${bx(332,150,"3. O dossiê","leituras fixas")}${ar(482,504)}${bx(506,130,"5. O parecer","no monitor","var(--surface)")}
+ <path d="M 412 134 Q 412 170 600 170 L 770 170" fill="none" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4"/>
+ ${bx(830,150,"4. A IA","uma chamada só")}<line x1="770" y1="170" x2="905" y2="170" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 4"/><line x1="905" y1="170" x2="905" y2="138" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#ahO)"/>
+ <line x1="830" y1="90" x2="640" y2="90" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#ahO)"/><text x="735" y="82" text-anchor="middle" font-size="12" fill="var(--muted)">o parecer volta</text>
+ <text x="905" y="58" text-anchor="middle" font-size="12" fill="var(--muted)">Anthropic ou AI Core</text><text x="790" y="192" font-size="12" fill="var(--accent)">só saída, sem VPN</text></svg>
+ <figcaption class="hint">A IA não escolhe nenhuma leitura: só lê o dossiê e escreve o parecer. Por isso não precisa de entrada no SAP nem esbarra na política de API da SAP.</figcaption></figure>`}
+V["onde-rodam"]=s=>`${fontes(s)}
+ <div class="ncards block">${s.resp.map(c=>NC(c,true)).join("")}</div>
+ <h3 class="gtit">Onde cada coisa roda</h3>${svgRoda()}
+ <div class="ncards">${s.passos.map(c=>NC(c,true)).join("")}</div>
+ <h3 class="gtit">Os sete caminhos, lado a lado</h3><p class="hint">Verde é OK, laranja é lacuna, vermelho bloqueia.</p>
+ <div class="tablewrap"><table class="heat rg9"><thead><tr>${s.cam_h.map(h=>`<th style="text-align:left">${h}</th>`).join("")}</tr></thead><tbody>${s.cam.map(r=>`<tr>${s.cam_h.map((h,i)=>i===0?`<th scope="row" style="text-align:left">${r[h]}</th>`:`<td class="${i===s.cam_h.length-1?"":vrg(r[h])}">${r[h]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <h3 class="gtit">Os seis agentes nesse desenho</h3>
+ <div class="tablewrap"><table><thead><tr>${s.ag_h.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${s.ag.map(r=>`<tr>${s.ag_h.map(h=>`<td>${r[h]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+ <div class="block">${s.html}</div>`;
+V["o-que-nao-fazemos"]=s=>`${prose(s.antes)}<div class="cards block">${s.rows.map(r=>`<article class="cc cc-fora"><h3>${strip(r["O que"])}</h3><p><b>Quem faz:</b> ${r["Quem faz"]}</p><p style="color:var(--ink)">${r["Por que não"]}</p></article>`).join("")}</div>${prose(s.depois)}`;
+
+V["por-dentro"]=s=>`${prose(s.antes)}<div class="pdg block">${s.rows.map(r=>`<article class="pd"><h3>${strip(r["App"])}</h3><p class="pdf">${r["Por dentro, em uma frase"]}</p><div class="pdr ok"><span class="lab">Possível agora</span><p>${r["Possível agora"]}</p></div><div class="pdr dep"><span class="lab">Depende</span><p>${r["Depende"]}</p></div><p class="pdl">${r["Documento"]}</p></article>`).join("")}</div>${prose(s.depois)}`;
+V["onde-estamos"]=s=>{const ks=[["Provado","O que tem prova no repositório"],["Construído","Existe, sem prova completa"],["Desenhado","Só no papel"]];
+ return `${prose(s.antes)}<div class="cols block">${ks.map(([k,d])=>{const rs=s.rows.filter(r=>strip(r["Estado"])===k);return `<section class="col" id="col-${k}"><header>${st(k)}<b>${rs.length}</b></header><p class="lab" style="margin:0 0 4px">${d}</p>${rs.map(r=>`<div class="item"><h4>${r["O quê"]}</h4><p>${r["A prova ou o que falta"]}</p></div>`).join("")}</section>`}).join("")}</div>${prose(s.depois)}`};
+
+V["o-norte"]=s=>{const f=s.rows[0];const P=S["o-produto"],F=(P.tabs[2]||{rows:[]}).rows,AP=P.rows.map(r=>strip(r["App"]));
+ const onda=o=>`<section class="wave wave-${o}"><h3>${o==="1"?"Onda 1: o piloto":"Onda "+o}</h3>${AP.map(a=>{const rs=F.filter(r=>strip(r["App"])===a&&strip(r["Onda"])===o);return rs.length?`<div class="wa"><span class="lab">${a}</span><ul>${rs.map(r=>`<li>${strip(r["Funcionalidade"])}</li>`).join("")}</ul></div>`:""}).join("")}</section>`;
+ return `${prose(s.antes)}<div class="next-card block"><span class="eyebrow">O próximo passo${f["Item"]?" · "+strip(f["Item"]):""}</span><h3>${f["A entrega"]}</h3><p>${f["Por que nesta posição"]||f["O que destrava"]}</p></div>
+ <div class="steps block">${s.rows.map(r=>{return `<div class="step"><div class="o">${strip(r["Ordem"])}<small>${r["Semana"]?strip(r["Semana"]):""}</small></div><div><h3>${r["A entrega"]}</h3><p>${r["Por que nesta posição"]||r["O que destrava"]}</p></div><div class="meta">${r["Item"]?`<span class="mono">${strip(r["Item"])}</span>`:""}${util(r["EF"])?`<span class="ef">EF: ${r["EF"]}</span>`:""}<span class="pill ${/Renato/.test(strip(r["Quem age"]))?"s-warn":"s-accent"}">${strip(r["Quem age"])}</span>${cxp(r)}</div></div>`}).join("")}</div>${prose(s.depois)}`};
+
+V["a-lista-de-depois"]=s=>`${prose(s.antes)}<div class="later block">${s.rows.map(r=>`<article><h3>${r["A frente"]}</h3><span class="qq">${r["A pergunta"]}</span><p>${r["Por que depois"]}</p><p><span class="lab" style="display:inline">Quem já vende</span> ${r["Quem já vende"]}</p></article>`).join("")}</div>${prose(s.depois)}`;
+
+const fontes=s=>s&&s.fonte?`<p class="src">Fonte: ${s.fonte.map(f=>`<a href="${f.url}" target="_blank" rel="noopener">${f.nome}</a>${f.ver?` (${f.ver})`:""}`).join(" · ")}. A aba é gerada desses arquivos.</p>`:"";
+const NC=(c,abre)=>`<article class="nc"><span class="nn">${c.n}</span><h3>${c.t}</h3>${c.x?(abre?`<div class="nx">${c.x}</div>`:`<details><summary>Ver o detalhe</summary><div class="nx2">${c.x}</div></details>`):""}</article>`;
+const num=v=>parseFloat(strip(v).replace(",","."));
+const hn=v=>{const n=num(v);return isNaN(n)?"h0":n<4?"h1":n<5.5?"h2":n<7?"h3":"h4"};
+const hs=v=>{const t=strip(v).trim();if(!t||t==="—")return "";if(t.startsWith("✅"))return "h4";if(t.startsWith("🟡")||t.startsWith("⏳"))return "h2";if(t.startsWith("❌"))return "h1";if(t.startsWith("⬜"))return "h0";return ""};
+const ICO={produto:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+ telas:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>',
+ caminho:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg>',
+ prova:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>'};
+
+S.inicio={};
+V.inicio=()=>{
+ const N=S["a-nota"],h=N.head,tot=N.rows.find(r=>/Média da camada/.test(strip(r[h[0]])))||{},cam=h.slice(1,h.length-2);
+ const media=strip(tot["Média"]),v2=strip(tot["Na v2"]);
+ const oe=S["onde-estamos"].rows,c=k=>oe.filter(x=>strip(x["Estado"])===k).length;
+ const no=S["o-norte"].rows,f=no[0],curto=r=>strip(r["A entrega"]).split(":")[0];
+ const P=S["o-produto"],F=(P.tabs[2]||{rows:[]}).rows,T=S["nossas-telas"],C=S["o-que-corrigir"];
+ const ac=(a,ic,t,p,k)=>`<a class="acard" href="#${a}"><span class="ic">${ICO[ic]}</span><h3>${t}</h3><p>${p}</p><span class="k">${k}</span></a>`;
+ return `<div class="ahead"><div><span class="eyebrow">Início · ${DATA.ver}</span><h1 style="font-size:clamp(26px,3.4vw,38px)">Onde estamos e o que vem</h1><p class="how">O resumo do projeto numa tela. Cada bloco leva à área com o detalhe.</p></div></div>
+ <div class="hero block">
+  <a class="tile" href="#a-nota" style="text-decoration:none;color:var(--ink)"><span class="lab">A nota do produto</span><span class="big">${media}<small> de 10</small></span><span class="trend">▲ era ${v2} na auditoria anterior</span>
+   <div class="lbars">${cam.map(k=>{const v=num(tot[k]);return `<div class="lbar"><span>${k}</span><span class="tr"><i class="${hn(tot[k])}" style="width:${(v||0)*10}%;background:currentColor"></i></span><b>${strip(tot[k])}</b></div>`}).join("")}</div></a>
+  <div class="tile" style="border-color:var(--accent);background:var(--accent-soft)"><span class="lab" style="color:var(--accent)">O próximo passo${f["Item"]?" · "+strip(f["Item"]):""}</span><h3>${curto(f)}</h3><p>${strip(f["A entrega"]).split(":").slice(1).join(":").trim()}</p><div class="cm"><span class="pill ${/Renato/.test(strip(f["Quem age"]))?"s-warn":"s-accent"}">Quem age: ${strip(f["Quem age"])}</span>${cxp(f)}</div><a class="go" href="#o-norte">Ver a sequência inteira →</a></div>
+  <div class="tile"><span class="lab">Onde estamos</span><div class="cnt3">
+   <a href="#feito-e-radar" data-col="col-Provado"><span class="pill s-ok">Provado</span><span>com prova no S/4</span><b>${c("Provado")}</b></a>
+   <a href="#feito-e-radar" data-col="col-Construído"><span class="pill s-warn">Construído</span><span>existe, sem prova</span><b>${c("Construído")}</b></a>
+   <a href="#feito-e-radar" data-col="col-Desenhado"><span class="pill s-off">No papel</span><span>só desenhado</span><b>${c("Desenhado")}</b></a></div></div>
+ </div>
+ <section class="tile block"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="lab">O norte: os ${no.length} passos, na ordem</span><a class="go" href="#o-norte">Por que nesta ordem →</a></div>
+  <div class="tl">${no.map((r,i)=>`<div class="st2 ${i===0?"on":""}"><span class="dt"></span><b>${curto(r)}</b><span>${i===0?"agora · ":""}${strip(r["Quem age"])}</span></div>`).join("")}</div></section>
+ <section class="tile block"><span class="lab">Os agentes de IA · em estudo, nada construído ainda</span><div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:8px"><a class="go" href="#a-central">A Central de agentes: o desenho (o agente é uma ficha) →</a><a class="go" href="#onde-rodam">Onde rodam os agentes: a rede e a chamada só de saída →</a></div></section>
+ <div class="acards block">
+  ${ac("o-produto","produto","O produto",`${P.rows.length} apps, um por pergunta do gerente`,`${F.length} funcionalidades · ${F.filter(x=>strip(x["Onda"])==="Hoje").length} já existem`)}
+  ${ac("nossas-telas","telas","As telas",`Hoje e a proposta das ${T.telas.length} telas, a régua e o porquê`,`limpeza de hoje: ${T.conjunto} de 10`)}
+  ${ac("feito-e-radar","caminho","O caminho",`O norte e cada peça por camada`,`${c("Provado")} provadas · ${no.length} passos`)}
+  ${ac("a-nota","prova","A prova",`A nota por camada e o que corrigir`,`${media} de 10 · ${C.cards.length} itens a corrigir`)}
+ </div>`};
+
+V["nossas-telas"]=s=>`${fontes(s)}<div class="tsel block" role="group" aria-label="Escolha a tela">${s.telas.map(t=>`<button type="button" data-tela="${t.key}" aria-pressed="${t.key===TELA}"><b>${t.nome}</b><small>hoje: ${t.hoje}${t.nota?` · <span class="tbadge ${hn(t.nota)}">limpeza ${t.nota} de 10</span>`:""}</small></button>`).join("")}</div><div id="teladet">${telaDet(s)}</div>${quadroAntes("Como ler a proposta",s.antes)}`;
+const quadroAntes=(t,h)=>h?`<details class="dd"><summary>${t}</summary><div class="prose">${h}</div></details>`:"";
+let TELA="torre",MODO="prop";
+function telaDet(s){const t=s.telas.find(x=>x.key===TELA)||s.telas[0];
+ const frame=MODO==="hoje"?`<div class="h-frame">${t.imgs.map(i=>`<img src="${i}" alt="${t.hoje} hoje, print do S/4">`).join("")}</div>`:t.maq;
+ return `<div class="segl"><div class="seg" role="group" aria-label="Hoje ou proposta"><button type="button" data-modo="hoje" aria-pressed="${MODO==="hoje"}">Hoje</button><button type="button" data-modo="prop" aria-pressed="${MODO==="prop"}">Proposta</button></div><span class="hint" style="margin:0">${MODO==="hoje"?`O print real: S/4 da RIEVO, 26/11, 1366 × 768.${t.pesa?" O que mais pesa: "+strip(t.pesa):""}`:"A maquete no tema Horizon. O selo roxo marca o que é novo."}</span></div>
+ ${frame}
+ <div class="fsn"><div><span class="pill s-ok">Fica</span><ul>${t.fica.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><span class="pill s-warn">Sai ou muda</span><ul>${t.sai.map(x=>`<li>${x}</li>`).join("")}</ul></div><div><span class="pill s-accent">A proposta, item a item</span><div class="prose">${t.prop}</div></div></div>
+ <details class="dd"><summary>As referências desta tela (os pares e a SAP)</summary><div class="prose">${t.refs}</div></details>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tela],[data-modo]");if(!b)return;if(b.dataset.tela)TELA=b.dataset.tela;if(b.dataset.modo)MODO=b.dataset.modo;
+ document.querySelectorAll("[data-tela]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.tela===TELA));const d=document.getElementById("teladet");if(d)d.innerHTML=telaDet(S["nossas-telas"])});
+
+const hi=v=>{const n=num(v);return isNaN(n)?"h0":n>=8?"h4":n>=6?"h2":"h1"};
+const okc=v=>/^\s*(<strong>|<b>)?Confirma/.test(v)?"h4":/^\s*(<strong>|<b>)?(Não|Refuta)/.test(v)?"h1":"h2";
+V["a-intuicao"]=s=>`${fontes(s)}<div class="prose block">${s.intro}</div>
+ ${s.notas3&&s.notas3.length?`<section class="block"><span class="eyebrow">As notas da Validação, 27/11 · <a href="${s.itu_fonte.url}" target="_blank" rel="noopener">${s.itu_fonte.nome}</a> ${s.itu_fonte.ver}</span><div class="n3g">${s.notas3.map(n=>`<article class="n3c"><h4>${n.app}</h4><div class="n3r"><div class="n9 ${hi(n.int)}"><b>${n.int}</b><span>intuição${n.int_era?`<br>era ${n.int_era}`:""}</span></div><div class="n9 ${hn(n.ux)}"><b>${n.ux}</b><span>UX${n.ux_era?`<br>era ${n.ux_era}`:""}</span></div><div class="n9 ${hn(n.fundo)}"><b>${n.fundo}</b><span>fundo${n.fundo_era?`<br>era ${n.fundo_era}`:""}</span></div></div><p class="hint">${num(n.int)>=8?"Passa no limiar 8":"Abaixo do limiar 8: não vai ao merge"}</p></article>`).join("")}</div>${s.leitura32?`<div class="prose">${s.leitura32}</div>`:""}</section>`:""}
+ ${s.crit3&&s.crit3.length?`<section class="block"><h3 class="gtit">A intuição critério a critério</h3><p class="hint">Verde vale 2, laranja 1 e vermelho 0; I1, I2 e I3 pesam 2. Passe o mouse ou abra a célula para ver o que pesou.</p><div class="tablewrap"><table class="heat rg9 c3"><thead><tr><th style="text-align:left">App</th>${s.crit3_head.slice(1,-1).map(h=>`<th>${h}</th>`).join("")}<th>${s.crit3_head.slice(-1)[0]}</th></tr></thead><tbody>${s.crit3.map(r=>`<tr><td><b>${r.app}</b></td>${r.cel.map(c=>`<td class="${c.n==="2"?"h4":c.n==="1"?"h2":c.n==="0"?"h1":"h0"}"><details><summary>${c.n||"—"}</summary><span class="hint">${c.x}</span></details></td>`).join("")}<td><b>${r.pontos}</b></td></tr>`).join("")}</tbody></table></div><details class="dd"><summary>A régua e os pesos</summary><div class="prose">${s.regua3}</div></details></section>`:""}
+ ${s.sobe3&&s.sobe3.length?`<section class="block"><h3 class="gtit">${(s.tit3["3.4"]||"O que mais sobe a nota").replace(/^3\.4\s*/,"")}</h3><div class="ncards">${s.sobe3.map(c=>NC(c,true)).join("")}</div></section>`:""}
+ ${s.pro_resp?`<section class="block pro"><span class="eyebrow">O estudo profundo da Validação · <a href="${s.pro_fonte.url}" target="_blank" rel="noopener">${s.pro_fonte.nome}</a> ${s.pro_fonte.ver}</span><h3 class="gtit" style="margin-top:4px">${s.pro_t}</h3><div class="prose ver9">${s.pro_resp}</div>
+ ${s.pro_oito.length?`<h4 class="gtit" style="font-size:16px;margin-top:16px">As oito coisas que mais sobem a intuição</h4><div class="ncards">${s.pro_oito.map(c=>`<article class="nc"><span class="nn">${c.n}</span><h3>${c.f}</h3><div class="nx hint">${c.e}</div></article>`).join("")}</div>`:""}
+ ${s.pro_muda.length?`<h4 class="gtit" style="font-size:16px;margin-top:16px">O que muda na régua: de I1–I9 para I1–I12</h4><p class="hint">A régua ampliada ainda não vale para as notas acima: a Validação a aplica depois que o Renato ler o estudo.</p><div class="tablewrap"><table class="heat rg9"><thead><tr>${s.pro_muda_h.map(h=>`<th style="text-align:left">${h}</th>`).join("")}</tr></thead><tbody>${s.pro_muda.map(r=>`<tr>${s.pro_muda_h.map((h,i)=>`<td class="${i===0?(/Confirma/.test(r[h])?"h4":/Ajusta/.test(r[h])?"h2":/Amplia/.test(r[h])?"h3":"h0"):""}">${r[h]}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`:""}
+ ${s.pro_marcas?`<details class="dd"><summary>As marcas de evidência ([E], [Esp], [For], [Usu])</summary><div class="prose">${s.pro_marcas}</div></details>`:""}${s.pro_html}</section>`:""}
+ <h3 class="gtit">O estudo 1.0 (o primeiro, do Roadmap)</h3>
+ <div class="ncards block">${s.achados.map(c=>NC(c,true)).join("")}</div>${s.conseq?`<div class="prose ver9 block">${s.conseq}</div>`:""}
+ <section class="block"><h3 class="gtit">Os gestos dos apps que se entendem só de olhar</h3><div class="gst">${s.gestos.map(g=>`<article class="gs"><span class="nn">${strip(g[s.gestos_head[0]])}</span><h4>${g[s.gestos_head[1]]}</h4><p class="hint">${g[s.gestos_head[2]]}</p></article>`).join("")}</div>${s.g_resto?`<div class="prose hint">${s.g_resto}</div>`:""}</section>
+ <section class="block"><h3 class="gtit">A régua candidata, medível num print</h3><div class="prose">${s.r5_antes}</div><div class="tablewrap"><table class="heat rg9 ri"><thead><tr>${s.regua_head.slice(0,6).map((h,i)=>`<th style="text-align:${i<3?"left":"center"}">${h}</th>`).join("")}</tr></thead><tbody>${s.regua.map(r=>`<tr>${s.regua_head.slice(0,6).map((h,i)=>`<td class="${i===3?"h4":i===4?"h2":i===5?"h1":""}">${i===0?`<b>${r[h]}</b>`:r[h]}</td>`).join("")}</tr>`).join("")}</tbody></table></div><div class="prose">${s.r5_depois}</div></section>
+ <section class="block"><h3 class="gtit">A hipótese da Validação, contra o estudo</h3><div class="tablewrap"><table class="heat rg9"><thead><tr>${s.hip_head.map(h=>`<th style="text-align:left">${h}</th>`).join("")}</tr></thead><tbody>${s.hipoteses.map(r=>`<tr>${s.hip_head.map((h,i)=>`<td class="${i===1?okc(r[h]):""}">${r[h]}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>
+ <section class="block"><h3 class="gtit">Por que se entendem</h3><div class="ncards">${s.porques.map(c=>NC(c,false)).join("")}</div></section>
+ <div class="block">${s.html}</div>`;
+V["a-regua"]=s=>`${fontes(s)}<div class="ncards block">${s.cards.map(c=>NC(c,true)).join("")}</div><div class="block">${s.html}</div>`;
+
+V["por-que-assim"]=s=>`${fontes(s)}
+ <h3 class="gtit">O que a ciência diz</h3><div class="ncards">${s.ciencia.map(c=>NC(c,true)).join("")}</div>
+ <h3 class="gtit">Os dez gestos de quem é rico sem poluir</h3><div class="gests">${s.gestos.map(g=>`<article class="gest"><span class="gn">${strip(g["#"])}</span><h3>${g["O gesto"]}</h3><p><b>Quem faz:</b> ${g["Quem faz (vi a captura)"]||""}</p><p class="tira"><b>Tira:</b> ${g["O que tira de excesso sem tirar riqueza"]||""}</p><div class="cm"><span class="pill s-accent">${strip(g["Princípio da régua"]||"")}</span></div></article>`).join("")}</div>
+ <div class="block">${s.html}</div>`;
+
+const heatMatriz=(head,rows,first)=>`<div class="tablewrap"><table class="heat mx2"><thead><tr><th style="text-align:left">${head[0]}</th>${head.slice(1,-1).map(h=>`<th>${h}</th>`).join("")}<th style="text-align:left">${head[head.length-1]}</th></tr></thead><tbody>${rows.map(r=>`<tr><th scope="row">${r[head[0]]}</th>${head.slice(1,-1).map(h=>`<td class="${hs(r[h])}">${strip(r[h])||""}</td>`).join("")}<td class="fl">${r[head[head.length-1]]==="—"?"":r[head[head.length-1]]}</td></tr>`).join("")}</tbody></table></div>`;
+V["feito-e-radar"]=s=>{const O=S["onde-estamos"],ks=[["Provado","Com prova no S/4"],["Construído","Existe, sem prova completa"],["Desenhado","Só no papel"]];
+ const rh=s.radar_head,radar=s.radar.map(r=>{const o={};o[rh[0]]=r[rh[0]];rh.slice(2,6).forEach(h=>o[h]=r[h]);o["Onde está"]=r["Onde está"];return o});
+ return `${fontes({fonte:[...s.fonte,{url:"https://github.com/renatotiezzi/SAP-GIT/blob/main/RIEVO/AI%20Governance%20for%20SAP/docs/ROADMAP.md",nome:"docs/ROADMAP.md",ver:DATA.ver}]})}
+ <div class="cols block">${ks.map(([k,d])=>{const rs=O.rows.filter(r=>strip(r["Estado"])===k);return `<section class="col" id="col-${k}"><header>${st(k)}<b>${rs.length}</b></header><p class="lab" style="margin:0 0 4px">${d}</p>${rs.map(r=>`<details class="item"><summary><b style="font-weight:600;font-size:14px">${strip(r["O quê"])}</b></summary><p>${r["A prova ou o que falta"]}</p></details>`).join("")}</section>`}).join("")}</div>
+ <h3 class="gtit">Cada peça, por camada</h3>
+ <div class="hleg"><span><i class="h4"></i>feito, com prova</span><span><i class="h2"></i>parcial ou preso (⏳ espera o Speed Up)</span><span><i class="h0"></i>não começou</span><span>vazio: não se aplica</span></div>
+ ${s.grupos.map(g=>`<h4 class="gtit" style="font-size:16px;margin-top:16px">${g.t}</h4>${heatMatriz(g.head,g.rows)}`).join("")}
+ <h3 class="gtit">O radar, na ordem do norte</h3>${heatMatriz([rh[0],...rh.slice(2,6),"Onde está"],radar)}
+ <details class="dd"><summary>A leitura e a legenda</summary><div class="prose">${s.leitura}${s.legenda}</div></details>`};
+
+V["a-nota"]=s=>{const h=s.head;return `${fontes(s)}
+ <div class="hero block" style="grid-template-columns:minmax(0,260px) minmax(0,1fr)"><div class="tile"><span class="lab">A nota</span><span class="big">${strip(s.titulo).split(" (")[0].replace(" de 10","")}<small> de 10</small></span><p class="how" style="margin:0">${strip(s.titulo).split(" (")[1]?"("+strip(s.titulo).split(" (")[1]:""}</p></div>
+ <div class="tile"><span class="lab">Como ler</span><p>Só conta o que a revisora viu passar no S/4. A última coluna é a nota da auditoria anterior, para ver o que subiu.</p><div class="hleg"><span><i class="h1"></i>abaixo de 4</span><span><i class="h2"></i>4 a 5,4</span><span><i class="h3"></i>5,5 a 6,9</span><span><i class="h4"></i>7 ou mais</span><span><i class="h0"></i>— não se aplica</span></div></div></div>
+ <div class="tablewrap block"><table class="heat"><thead><tr>${h.map((x,i)=>`<th${i===0?' style="text-align:left"':""}>${x}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>{const tot=/Média da camada/.test(strip(r[h[0]]));return `<tr class="${tot?"tot":""}"><th scope="row">${strip(r[h[0]])}</th>${h.slice(1).map((x,i)=>`<td class="${i===h.length-2?"":hn(r[x])}">${strip(r[x])}</td>`).join("")}</tr>`}).join("")}</tbody></table></div>
+ <details class="dd"><summary>O que subiu, com a prova</summary><div class="prose">${s.html}</div></details>`};
+
+V["o-que-corrigir"]=s=>`${fontes(s)}<div class="ncards block">${s.cards.map(c=>NC(c,false)).join("")}</div>${quadroAntes("Como a lista foi feita",s.antes)}`;
+
+let APRK="torre",APRM="v2";
+const aprStatus=a=>a.estado?[a.estado,/Intuição/.test(a.estado)?(num((a.estado.match(/Intuição ([\d,]+)/)||[])[1])>=8?"s-ok":"s-warn"):/Produto/.test(a.estado)?"s-warn":/falta/.test(a.estado)?"s-accent":"s-ok"]:a.aprov["Aprovo"]?["Aprovado","s-ok"]:a.aprov["Aprovo com ajuste"]?["Aprovado com ajuste","s-accent"]:a.aprov["Não aprovo"]?["Não aprovado","s-risk"]:["Aguarda a sua aprovação","s-warn"];
+function aprDet(s){const i=Math.max(0,s.apps.findIndex(a=>a.key===APRK)),a=s.apps[i],T=S["nossas-telas"].telas.find(t=>t.key===a.key),[stt,stc]=aprStatus(a);
+ const P=k=>a.partes.find(p=>p.t.startsWith(`${i+1}.${k}`))||{t:"",h:""};
+ const sec=(p,cls)=>p.h?`<section class="aprs ${cls||""}"><h3 class="gtit">${p.t.replace(/^\d+\.\d+\s*/,"")}</h3><div class="prose apr">${p.h}</div></section>`:"";
+ const box=(k,on)=>`<span class="abox ${on?"on":""}">${on?"☑":"☐"} ${k}</span>`;
+ return `<div class="aprh"><div><span class="eyebrow">App ${i+1} de ${s.apps.length}</span><h2 style="margin:2px 0 0;font-size:26px">${a.titulo.replace(/^\d+\.\s*/,"")}</h2></div><span class="pill ${stc}">${stt}</span></div>
+ <div class="segl"><div class="seg" role="group" aria-label="Hoje ou depois"><button type="button" data-aprm="hoje" aria-pressed="${APRM==="hoje"}">Hoje (o print)</button><button type="button" data-aprm="prop" aria-pressed="${APRM==="prop"}">Como vai ser (a maquete)</button><button type="button" data-aprm="v2" aria-pressed="${APRM==="v2"}">V1 × V2 (os prints)</button></div><span class="hint" style="margin:0">${APRM==="hoje"?"O print real: S/4 da RIEVO, 26/11, 1366 × 768.":APRM==="v2"?"A V1 no ar e a V2 construída ao lado, no mesmo S/4: a comparação decide o merge.":"A maquete Horizon da proposta; o selo roxo marca o que é novo."}</span></div>
+ ${APRM==="hoje"?`<div class="h-frame">${a.imgs.map(x=>`<img src="${x}" alt="${a.nome} hoje, print do S/4">`).join("")}</div>`:APRM==="v2"?`<div class="v1v2"><figure><figcaption><span class="pill s-off">V1, no ar</span></figcaption><div class="h-frame">${(a.v1imgs&&a.v1imgs.length?a.v1imgs:a.imgs).map(x=>`<img src="${x}" alt="${a.nome} V1, print do S/4">`).join("")}</div></figure><figure><figcaption><span class="pill s-ok">V2, ao lado${a.conf?` · tela ${a.conf.tela}${a.conf.produto?` · produto ${a.conf.produto}`:""}`:""}</span></figcaption>${a.v2imgs.length?`<div class="h-frame">${a.v2imgs.map(x=>`<img src="${x}" alt="${a.nome} V2, print do S/4">`).join("")}</div>`:`<div class="v2vazio"><b>Em construção.</b> O print da V2 entra aqui, lado a lado com a V1, quando o DEV entregar e a Validação conferir no S/4.</div>`}</figure></div>`:T.maq}
+ ${a.conf?`<section class="aprs conf9"><h3 class="gtit">A conferência da V2</h3><div class="duas9 ${a.conf.n3?"tres9":""}">${a.conf.n3?`<div class="n9 ${hi(a.conf.n3.int)}"><b>${a.conf.n3.int}</b><span>intuição${a.conf.n3.int_era?`<br>era ${a.conf.n3.int_era}`:""}</span></div><div class="n9 ${hn(a.conf.n3.ux)}"><b>${a.conf.n3.ux}</b><span>UX${a.conf.n3.ux_era?`<br>era ${a.conf.n3.ux_era}`:""}</span></div><div class="n9 ${hn(a.conf.n3.fundo)}"><b>${a.conf.n3.fundo}</b><span>fundo${a.conf.n3.fundo_era?`<br>era ${a.conf.n3.fundo_era}`:""}</span></div>`:`<div class="n9 ${hn(a.conf.tela)}"><b>${a.conf.tela}</b><span>a tela</span></div><div class="n9 ${hn(a.conf.produto)}"><b>${a.conf.produto||"—"}</b><span>o produto${a.conf.produto_era?`<br>era ${a.conf.produto_era}`:""}</span></div>`}<div><h4>O que ainda pesa na tela</h4><p>${a.conf.pesa==="—"?"Nada: a tela passou.":a.conf.pesa}</p><p class="hint">${a.conf.n3?`Intuição: a régua I1 a I9 (a aba A intuição; limiar 8). UX: a régua C0 a C17. Fundo: a régua P1 a P9, no fim desta aba.`:`A nota do produto é a de "instala e roda num cliente": a régua P1 a P9, no fim da aba.`}</p></div></div></section>`:""}
+ <div class="prose apr block">${a.intro}</div>
+ ${sec(P("1"))}${sec(P("2"))}
+ <div class="aprduo">${sec(P("3"),"in")}${sec(P("4"),"out")}</div>
+ ${sec(P("5"),"ad")}${sec(P("6"),"dep")}
+ <section class="aprs"><h3 class="gtit">As perguntas que só você responde</h3><div class="ncards">${a.perguntas.length?a.perguntas.map(c=>NC(c,true)).join(""):'<p class="hint">Nenhuma pergunta só deste app.</p>'}</div></section>
+ <section class="aprbox block"><h3 class="gtit" style="margin-top:0">A aprovação: ${a.nome}</h3><div class="aboxes">${box("Aprovo",a.aprov["Aprovo"])}${box("Aprovo com ajuste",a.aprov["Aprovo com ajuste"])}${box("Não aprovo",a.aprov["Não aprovo"])}</div>${a.aprov.ajuste?`<p><b>O ajuste:</b> ${a.aprov.ajuste}</p>`:""}${a.estado?`<div class="prose">${s.aprovado}</div>`:`<p class="hint">Para aprovar, diga na conversa: "aprovo ${a.nome}", "aprovo ${a.nome} com o ajuste…" ou "não aprovo". A Validação marca a caixa no <code>APROVACAO_DAS_QUATRO_TELAS.md</code>, e a página mostra aqui. Cada app se aprova sozinho.</p>`}</section>`}
+V["para-aprovar"]=s=>`${fontes(s)}${s.veredito?`<section class="ver9 block"><span class="eyebrow">O veredito da conferência de 27/11</span><p class="vfr">${s.veredito}</p><div class="vnums">${s.apps.map(a=>`<span><b>${strip(a.nome)}</b> ${a.conf&&a.conf.n3?`<i class="${hi(a.conf.n3.int)}">Intuição ${a.conf.n3.int}</i> <i class="${hn(a.conf.n3.ux)}">UX ${a.conf.n3.ux}</i> <i class="${hn(a.conf.n3.fundo)}">Fundo ${a.conf.n3.fundo}</i>`:`<i class="${hn(a.conf&&a.conf.tela)}">Tela ${a.conf?a.conf.tela:"—"}</i>`} ${a.conf&&a.conf.n3?"":`<i class="${hn(a.conf&&a.conf.produto)}">Produto ${a.conf&&a.conf.produto||"—"}${a.conf&&a.conf.produto_era?` (era ${a.conf.produto_era})`:""}</i>`}</span>`).join("")}</div></section>`:""}${s.decisao?`<section class="decv2 block"><span class="eyebrow">A decisão de 26/11</span><h3>${s.decisao.t.replace("versao","versão").replace("nasce ao lado","nasce ao lado")}</h3><div class="prose">${s.decisao.h}</div>${s.launchpad?`<figure class="lp"><img src="${s.launchpad}" alt="O launchpad com a seção Versão 2"><figcaption class="hint">O launchpad do S/4 com a seção "Versão 2" ao lado da V1.</figcaption></figure>`:""}${s.depois?`<div class="prose hint">${s.depois}</div>`:""}<details class="dd"><summary>Por quê</summary><div class="prose">${s.decisao.pq}</div><p class="hint"><a href="${s.decisao.url}" target="_blank" rel="noopener">${s.decisao.nome}</a></p></details></section>`:""}<div class="prose block">${s.intro}</div>
+ <div class="acards block">${s.apps.map((a,i)=>{const r=s.resumo[i]||{},[stt,stc]=aprStatus(a);return `<button type="button" class="acard aprc" data-apr="${a.key}" aria-pressed="${a.key===APRK}"><span class="lab">${strip(r["App hoje"]||"")} →</span><h3>${strip(r["App depois"]||a.nome)}</h3><p style="color:var(--ink)">${r["A pergunta"]||""}</p><p>${r["Quanto muda"]||""}</p><div class="cm"><span class="pill s-off">${strip(r["Visual ou funcionalidade?"]||"")}</span><span class="pill ${stc}">${stt}</span></div></button>`}).join("")}</div>
+ <details class="dd"><summary>O que é igual nas quatro telas</summary><div class="prose">${s.iguais}</div></details>
+ <div id="aprdet" class="block">${aprDet(s)}</div>
+ ${s.regua&&s.regua.length?`<section class="block"><h3 class="gtit">${s.tit9["9.2"]||"O produto"}</h3><p class="hint">Vermelho bloqueia o produto; laranja é lacuna; verde está pronto. O critério A8 do aceite pede nenhum vermelho na versão que vai para o merge.</p>${reguaHeat(s)}<details class="dd"><summary>A nota de produto e como ela é dada</summary><div class="prose">${s.prod_txt}</div></details></section>`:""}
+ ${s.camadas&&s.camadas.length?`<section class="block c95"><h3 class="gtit">${s.tit9["9.5"]||"Como o produto sobe"}</h3><div class="prose">${s.intro95}</div>${svgCamadas(s.camadas)}<div class="cam3">${s.camadas.map(c=>`<article class="cam cam-${c.tipo}"><h4>${c.nome}</h4><p>${c.oque}</p><p class="viaja"><b>Como viaja:</b> ${c.viaja}</p><details><summary>As ${c.n} tabelas</summary><p class="hint">${c.tabelas}</p></details></article>`).join("")}</div>${s.mandante&&s.mandante.length?`<h4 class="gtit" style="font-size:16px;margin-top:18px">Quando a pessoa muda uma configuração na tela: o que o mandante (SCC4) permite</h4><div class="mand3">${s.mandante.map((m,i)=>`<article class="mand m${i}"><span class="eyebrow">${["Abre a request","Grava direto","Só leitura"][i]||""}</span><h4>${m.m}</h4><p>${m.faz}</p></article>`).join("")}</div>`:""}<div class="prose">${s.resto95}</div>${s.dec95&&s.dec95.frase?`<p class="hint">A decisão de 27/11, nas palavras do Renato: <i>"${s.dec95.frase}"</i> · <a href="${s.dec95.url}" target="_blank" rel="noopener">${s.dec95.nome}</a></p>`:""}</section>`:""}
+ ${s.ordem9&&s.ordem9.length?`<section class="block"><h3 class="gtit">${s.tit9["9.4"]||"A ordem"}</h3>${s.ordem_antes?`<div class="prose">${s.ordem_antes}</div>`:""}<div class="ncards">${s.ordem9.map(c=>NC(c,true)).join("")}</div>${s.ordem_fim?`<div class="prose hint">${s.ordem_fim}</div>`:""}</section>`:""}
+ ${s.radar9?`<details class="dd"><summary>${s.tit9["9.3"]||"O radar"}</summary><div class="prose">${s.radar9}</div></details>`:""}
+ ${s.fontes9?`<details class="dd"><summary>De onde vem a conferência</summary><div class="prose">${s.fontes9}</div></details>`:""}
+ <div class="block">${s.html}</div>`;
+function svgCamadas(cs){
+ const X0=170,W=190,G=50,SYS=["DEV","QAS","PRD"],cx=i=>X0+i*(W+G),RH=78,Y0=40,H=Y0+cs.length*RH,WW=X0+3*W+2*G+10;
+ const lbl={workbench:"request de workbench",customizing:"request de customizing"};
+ const box={workbench:["produto + conteúdo","produto + conteúdo","produto + conteúdo"],customizing:["o cliente configura","recebe","recebe"],fica:["o deste sistema","o deste sistema","o deste sistema"]};
+ let g=SYS.map((n,i)=>`<text x="${cx(i)+W/2}" y="22" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">${n}</text>`).join("");
+ cs.forEach((c,r)=>{const y=Y0+r*RH,hl=c.tipo==="customizing";
+  g+=`<text x="0" y="${y+22}" font-size="13" font-weight="700" fill="currentColor">${c.nome}</text><text x="0" y="${y+40}" font-size="11" fill="currentColor" opacity=".7">${c.n} tabelas</text>`;
+  SYS.forEach((n,i)=>{const t=(box[c.tipo]||box.fica)[i],src=hl&&i===0;
+   g+=`<rect x="${cx(i)}" y="${y}" width="${W}" height="46" rx="8" fill="none" stroke="currentColor" stroke-opacity="${c.tipo==="fica"?.4:.6}" ${c.tipo==="fica"?'stroke-dasharray="4 4"':""} ${src?'style="stroke:var(--accent);stroke-opacity:1;stroke-width:2"':""}/><text x="${cx(i)+W/2}" y="${y+28}" text-anchor="middle" font-size="12" fill="currentColor">${t}</text>`;
+   if(i<2){const x1=cx(i)+W+4,x2=cx(i+1)-6,ym=y+23;
+    if(c.tipo==="fica")g+=`<text x="${(x1+x2)/2}" y="${ym+5}" text-anchor="middle" font-size="15" fill="currentColor" opacity=".55">✕</text>`;
+    else g+=`<line x1="${x1}" y1="${ym}" x2="${x2}" y2="${ym}" stroke="currentColor" stroke-width="1.6" marker-end="url(#ah95)" ${hl?'style="stroke:var(--accent)"':""}/>`}});
+  g+=`<text x="${cx(0)}" y="${y+62}" font-size="11" fill="currentColor" opacity=".8">${c.tipo==="fica"?"não viaja: cada sistema tem o seu":lbl[c.tipo]+", do DEV para o QAS e o PRD"}</text>`});
+ const claim="As três camadas do dado: o de fábrica sobe com o produto por request de workbench, a configuração do cliente nasce no DEV e sobe por request de customizing, e o dado do sistema fica em cada um.";
+ return `<figure class="fig95"><svg viewBox="0 0 ${WW} ${H}" role="img" aria-label="${claim}" style="max-width:100%;height:auto"><defs><marker id="ah95" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>${g}</svg><figcaption class="hint">${claim} Em azul, o que a tela grava na request.</figcaption></figure>`}
+const vrg=v=>/^\s*(<b>|<strong>)?Bloqueia/i.test(v)?"h1":/^\s*(<b>|<strong>)?Lacuna/i.test(v)?"h2":/^\s*(<b>|<strong>)?OK/i.test(v)?"h4":"h0";
+function reguaHeat(s){const h=s.regua_head,AP=h.filter(x=>s.apps.some(a=>x.includes(a.nome)||a.nome.includes(x)||x.includes(a.nome.split(" ")[0])));
+ const cols=AP.length&&h.includes("Veredito")?["Veredito",...AP]:AP.length?AP:["Veredito"];
+ return `<div class="tablewrap"><table class="heat rg9"><thead><tr><th style="text-align:left">#</th><th style="text-align:left">${h[1]}</th>${cols.map(c=>`<th>${c}</th>`).join("")}<th style="text-align:left">${h[2]}</th></tr></thead><tbody>${s.regua.map(r=>`<tr><td><b>${r[h[0]]}</b></td><td class="rq">${r[h[1]]}</td>${cols.map(c=>`<td class="${vrg(r[c]||"")}">${r[c]||""}</td>`).join("")}<td class="rh"><details><summary>Ver</summary>${r[h[2]]}</details></td></tr>`).join("")}</tbody></table></div>${AP.length?"":`<p class="hint">O §9.2 dá um veredito por critério, que vale para as quatro telas; quando a tabela ganhar uma coluna por app, o mapa abre por app.</p>`}`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-apr],[data-aprm]");if(!b)return;if(b.dataset.apr){APRK=b.dataset.apr;document.querySelectorAll("[data-apr]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.apr===APRK))}if(b.dataset.aprm)APRM=b.dataset.aprm;
+ const d=document.getElementById("aprdet");if(d){d.innerHTML=aprDet(S["para-aprovar"]);if(b.dataset.apr)d.scrollIntoView({behavior:"smooth",block:"start"})}});
+
+function show(pedido){let id=typeof pedido==="string"?pedido:(location.hash||"").slice(1);if(!S[id]||!V[id])id="inicio";
+ const a=AREA_DE(id);document.querySelectorAll("#areas a").forEach(x=>{if(x.dataset.area===a.id)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});
+ const v=document.getElementById("view");v.innerHTML=`<div class="view">${head(id)}${V[id](S[id])}${pager(id)}</div>`;window.scrollTo(0,0)}
+addEventListener("hashchange",show);
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){const el=document.getElementById(g.dataset.go);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});return}const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const id=a.getAttribute("href").slice(1);try{history.replaceState(null,"","#"+id)}catch(_){}show(id);if(a.dataset.col){const c=document.getElementById(a.dataset.col);if(c){c.scrollIntoView({block:"start"});c.style.boxShadow="0 0 0 2px var(--accent)"}}});
+show();
+</script>

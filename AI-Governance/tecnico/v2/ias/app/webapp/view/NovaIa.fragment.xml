@@ -1,0 +1,124 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<!-- "Conectar uma IA" (IAs e agentes, 25/11/2026): que IA é, quem responde por ela, o usuário técnico (conferido no SAP:
+	     de pessoa, compartilhado ou inexistente), o acesso, a validade, como ligar o cliente MCP e a revisão.
+	     Grava pelo serviço da Central (RAP), com as mesmas validações. -->
+	<Dialog id="agDlg" title="{i18n>iasConectarIa}" contentWidth="56rem" contentHeight="40rem" resizable="true" draggable="true"
+		verticalScrolling="false" busy="{v>/w/ocupado}" busyIndicatorDelay="0" afterClose=".onNovaIaFechada">
+		<content>
+			<Wizard id="agWiz" showNextButton="true" height="100%" enableBranching="false" finishButtonText="{i18n>dlgConectarIa}" complete=".onWizGravar">
+
+				<WizardStep id="agTipo" title="{i18n>tipoIa}" icon="sap-icon://connected" validated="{v>/w/okTipo}">
+					<VBox class="aigPasso">
+						<Text text="{i18n>tipoIaForaEntra}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<FlexBox wrap="Wrap" class="aigGrade" items="{path: 'v>/tiposIa', templateShareable: false}">
+							<VBox class="aigCartao aigTipo">
+								<customData><core:CustomData key="sel" value="{= ${v>id} === ${v>/w/tipo} ? 'sim' : 'nao'}" writeToDom="true"/></customData>
+								<HBox alignItems="Center">
+									<core:Icon src="{v>icone}" size="1.25rem" color="Default" width="2.5rem" height="2.5rem" class="aigIcoRedondo"/>
+									<Text text="{v>titulo}" class="aigCartaoTitulo sapUiSmallMarginBegin"/>
+								</HBox>
+								<Text text="{v>texto}" class="aigNota sapUiTinyMarginTop"/>
+								<Button text="{= ${v>id} === ${v>/w/tipo} ? ${i18n>modeloEscolhido} : ${i18n>tipoEEsta}}" type="{= ${v>id} === ${v>/w/tipo} ? 'Success' : 'Default'}" press=".onWizTipo" width="100%" class="sapUiSmallMarginTop"/>
+							</VBox>
+						</FlexBox>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="agDono" title="{i18n>donoQuemQuemResponde}" icon="sap-icon://person-placeholder" validated="{v>/w/okDono}">
+					<VBox class="aigPasso">
+						<Text text="{i18n>donoTodaIaTem}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<Label text="{i18n>donoNomeIa}" required="true"/>
+						<Input valueLiveUpdate="true" value="{v>/w/Nome}" liveChange=".onWizConferir" placeholder="{v>/w/exemploNome}"/>
+						<Label text="{i18n>donoIdentificacaoCurtaSem}" required="true" class="sapUiSmallMarginTop"/>
+						<Input valueLiveUpdate="true" value="{v>/w/AgenteId}" liveChange=".onWizIdMuda" maxLength="20" placeholder="{i18n>donoExCopilotVendas}"
+							valueState="{= ${v>/w/idLivre} ? 'None' : 'Error'}" valueStateText="{i18n>donoExisteIaIdentificacao}"/>
+						<Label text="{i18n>donoDono}" required="true" class="sapUiSmallMarginTop"/>
+						<Input valueLiveUpdate="true" value="{v>/w/Dono}" liveChange=".onWizConferir" placeholder="{i18n>donoExMariaSouza}"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="agUsuario" title="{i18n>usuarioUsuarioTecnico}" icon="sap-icon://key" validated="{v>/w/okUsuario}">
+					<VBox class="aigPasso">
+						<Text text="{i18n>usuarioPortaReconheceIa}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<Label text="{i18n>usuarioUsuarioSapTecnico}" required="true"/>
+						<HBox alignItems="Center">
+							<Input valueLiveUpdate="true" value="{v>/w/Usuario}" liveChange=".onWizUsuario" maxLength="12" placeholder="{i18n>usuarioExZaigCopilot}" width="16rem"/>
+							<Button text="{i18n>usuarioConferirSap}" icon="sap-icon://inspect" press=".onWizConferirUsuario" class="sapUiSmallMarginBegin"/>
+						</HBox>
+						<MessageStrip text="{v>/w/usuarioAviso}" type="{v>/w/usuarioAvisoTipo}" visible="{= !!${v>/w/usuarioAviso}}" showIcon="true" class="sapUiSmallMarginTop"/>
+						<VBox class="aigRecomenda sapUiSmallMarginTop">
+							<Label text="{i18n>usuarioUsuarioDela}" design="Bold"/>
+							<Text text="{i18n>usuarioUsuarioPessoaUsuario}" wrapping="true"/>
+						</VBox>
+						<Text text="{i18n>usuarioCriarUsuarioSenha}" class="aigNota sapUiTinyMarginTop" wrapping="true"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="agRegra" title="{i18n>iaAcesso}" icon="sap-icon://shield" validated="{v>/w/okPolitica}">
+					<VBox class="aigPasso">
+						<Text text="{i18n>regraAcessoDizIa}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<VBox class="aigRecomenda sapUiSmallMarginBottom">
+							<Label text="{i18n>regraRecomendacao}" design="Bold"/>
+							<Text text="{i18n>regraComeceConsultaLe}" wrapping="true"/>
+						</VBox>
+						<Label text="{i18n>iaAcesso}" required="true"/>
+						<Select selectedKey="{v>/w/PerfilId}" items="{path: 'v>/politicas', templateShareable: false}" change=".onWizConferir" forceSelection="false" width="100%">
+							<core:Item key="{v>id}" text="{v>nome}"/>
+						</Select>
+						<Label text="{i18n>regraLiberaBarra}" class="sapUiSmallMarginTop"/>
+						<VBox items="{path: 'v>/w/politicaFrases', templateShareable: false}">
+							<Text text="• {v>}" wrapping="true" class="sapUiTinyMarginBottom"/>
+						</VBox>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="agValidade" title="{i18n>iaValidade}" icon="sap-icon://appointment-2" validated="{v>/w/okValidade}">
+					<VBox class="aigPasso">
+						<Text text="{i18n>validadeTodaIaFora}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<Label text="{i18n>validadeValidaAte}" required="true"/>
+						<DatePicker dateValue="{v>/w/ValidoAte}" displayFormat="medium" change=".onWizConferir" width="12rem"/>
+						<HBox class="sapUiTinyMarginTop">
+							<Button text="{i18n>validade30Dias}" type="Transparent" press=".onWizValidade"><customData><core:CustomData key="dias" value="30"/></customData></Button>
+							<Button text="{i18n>validade90Dias}" type="Transparent" press=".onWizValidade"><customData><core:CustomData key="dias" value="90"/></customData></Button>
+							<Button text="{i18n>validadeAteFimAno}" type="Transparent" press=".onWizValidade"><customData><core:CustomData key="dias" value="ano"/></customData></Button>
+						</HBox>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="agConexao" title="{i18n>conexaoComoLigar}" icon="sap-icon://chain-link" validated="true">
+					<VBox class="aigPasso">
+						<Text text="{parts: ['i18n>conexaoDonoFazIsto', 'v>/w/tipoTitulo'], formatter: '.fmt'}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<VBox items="{path: 'v>/w/passos', templateShareable: false}">
+							<HBox alignItems="Start" class="sapUiTinyMarginBottom">
+								<Text text="{v>n}" class="aigFluxoNum"/>
+								<Text text="{v>texto}" wrapping="true" class="sapUiSmallMarginBegin"/>
+							</HBox>
+						</VBox>
+						<Label text="{i18n>conexaoEnderecoPortaMcp}" class="sapUiSmallMarginTop"/>
+						<Text text="{v>/w/Endereco}" wrapping="true" class="sapUiTinyMarginBottom"/>
+						<Label text="{v>/w/arquivoNome}"/>
+						<Text text="{v>/w/McpJson}" class="aigCodigo"/>
+						<Button text="{i18n>conexaoCopiar}" icon="sap-icon://copy" press=".onWizCopiar" class="sapUiTinyMarginTop"/>
+						<Text text="{i18n>conexaoConferirPecaIa}" class="aigNota sapUiSmallMarginTop" wrapping="true"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="agRevisao" title="{i18n>revisaoRevisao}" icon="sap-icon://complete" validated="true">
+					<VBox class="aigPasso">
+						<Text text="{i18n>revisaoConfiraAntesConectar}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<List items="{path: 'v>/w/resumo', templateShareable: false}" showSeparators="Inner">
+							<DisplayListItem label="{v>rotulo}" value="{v>valor}"/>
+						</List>
+						<MessageStrip text="{v>/w/usuarioAviso}" type="Warning" showIcon="true" visible="{= ${v>/w/usuarioAvisoTipo} === 'Warning'}" class="sapUiSmallMarginTop"/>
+					</VBox>
+				</WizardStep>
+			</Wizard>
+		</content>
+		<beginButton>
+			<Button text="{i18n>dlgConectarIa}" type="Emphasized" enabled="{v>/w/podeGravar}" press=".onWizGravar"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>assistenteCancelar}" press=".onWizCancelar"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

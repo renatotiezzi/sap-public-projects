@@ -1,0 +1,9 @@
+@EndUserText.label: 'Investigacoes: servico do app'
+define service ZUI_AIG_INVEST {
+  expose ZC_AIG_INV_SUJ   as Sujeitos;
+  expose ZC_AIG_INV_TRAB  as Trabalhos;
+  expose ZC_AIG_INV_EVID  as Evidencias;
+  expose ZC_AIG_CHAMADA   as Chamadas;
+  expose ZC_AIG_AG_RELAT  as Pareceres;
+  expose ZI_AIG_ATIVIDADE as Atividades;
+}

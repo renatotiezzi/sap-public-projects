@@ -1,0 +1,36 @@
+{
+	"CLAUDE-CODE-TESTE": {
+		"trabalhos": [
+			{ "Id": "T1", "Origem": "REGRA", "TipoTema": "DADOS", "Tema": "Leitura de dados", "Chave": "DADOS", "Chamadas": 12, "Objetos": 0,
+				"RiscoNum": 3, "PorqueRisco": "Fixture: leu tabela sensível", "Resumo": "Fixture", "TicketAchado": "" }
+		],
+		"evidencias": [
+			{ "TrabalhoId": "T1", "Tipo": "TABELA", "Chave": "USR02", "Vezes": 2, "Sensivel": "X", "Origem": "Porta MCP" },
+			{ "TrabalhoId": "T1", "Tipo": "TABELA", "Chave": "VBAK", "Vezes": 10, "Sensivel": "", "Origem": "Porta MCP" }
+		],
+		"dias": {
+			"ok": true, "criado": "2026-11-25T09:00:00Z", "de": "20261119", "ate": "20261125",
+			"tabelas": [{ "nome": "USR02", "texto": "Senhas", "sensivel": true, "porque": "Fixture: senha" }, { "nome": "VBAK", "texto": "Pedido", "sensivel": false }],
+			"dias": [{ "dia": "20261125", "chamadas": 12, "permitidas": 10, "barradas": 2, "fora": 0,
+				"barr": [{ "motivo": "ALVO_FORA_DA_LISTA", "alvo": "USR02", "ferramenta": "sap_ler_tabela" }], "leu": ["VBAK"], "ordens": [], "casos": [] }]
+		}
+	},
+	"COPILOT-VENDAS": {
+		"trabalhos": [
+			{ "Id": "C1", "Origem": "REGRA", "TipoTema": "DADOS", "Tema": "Leitura de dados", "Chave": "DADOS", "Chamadas": 8, "Objetos": 0,
+				"RiscoNum": 2, "PorqueRisco": "Fixture: leitura de venda", "Resumo": "Fixture", "TicketAchado": "" },
+			{ "Id": "C2", "Origem": "REGRA", "TipoTema": "MCP", "Tema": "Porta MCP", "Chave": "MCP", "Chamadas": 8, "Objetos": 0,
+				"RiscoNum": 1, "PorqueRisco": "", "Resumo": "Fixture", "TicketAchado": "" }
+		],
+		"evidencias": [
+			{ "TrabalhoId": "C1", "Tipo": "TABELA", "Chave": "VBAK", "Vezes": 6, "Sensivel": "", "Origem": "Porta MCP" },
+			{ "TrabalhoId": "C1", "Tipo": "TABELA", "Chave": "KNA1", "Vezes": 2, "Sensivel": "", "Origem": "Porta MCP" },
+			{ "TrabalhoId": "C2", "Tipo": "CHAMADA", "Chave": "sap_ler_tabela VBAK", "Vezes": 8, "Origem": "Porta MCP" }
+		],
+		"dias": {
+			"ok": true, "criado": "2026-11-25T09:00:00Z", "de": "20261119", "ate": "20261125",
+			"tabelas": [{ "nome": "VBAK", "texto": "Pedido", "sensivel": false }, { "nome": "KNA1", "texto": "Cliente", "sensivel": false }],
+			"dias": [{ "dia": "20261124", "chamadas": 8, "permitidas": 8, "barradas": 0, "fora": 0, "barr": [], "leu": ["VBAK", "KNA1"], "ordens": [], "casos": [] }]
+		}
+	}
+}

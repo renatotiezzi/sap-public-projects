@@ -1,0 +1,55 @@
+managed implementation in class zbp_aig_agente unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_AIG_AGENTE alias Agente
+persistent table zaig_agente
+draft table zaig_agente_d
+etag master LocalAlteradoEm
+lock master total etag AlteradoEm
+authorization master ( global )
+{
+  field ( mandatory : create, readonly : update ) AgenteId;
+  field ( readonly ) Estado, EstadoTexto, EstadoCriticidade, Motivo, CriadoPor, CriadoEm, AlteradoPor, AlteradoEm, LocalAlteradoEm;
+  field ( mandatory ) Nome, Usuario, PerfilId;
+
+  create;
+  update;
+  delete;
+
+  action ( features : instance ) suspender result [1] $self;
+  action ( features : instance ) reativar result [1] $self;
+  action simular parameter ZA_AIG_SIMULAR;
+
+  determination valoresIniciais on modify { create; }
+  validation conferir on save { create; update; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation conferir; }
+
+  side effects
+  {
+    action suspender affects field Estado, field EstadoTexto, field EstadoCriticidade, field Motivo;
+    action reativar affects field Estado, field EstadoTexto, field EstadoCriticidade, field Motivo;
+  }
+
+  mapping for zaig_agente
+  {
+    AgenteId = agente_id;
+    Nome = nome;
+    Dono = dono;
+    Usuario = usuario;
+    PerfilId = perfil_id;
+    Estado = estado;
+    ValidoAte = valido_ate;
+    Motivo = motivo;
+    CriadoPor = criado_por;
+    CriadoEm = criado_em;
+    AlteradoPor = alterado_por;
+    AlteradoEm = alterado_em;
+    LocalAlteradoEm = local_alterado_em;
+  }
+}

@@ -1,0 +1,62 @@
+{
+ "rodada": 7,
+ "quando": "2026-11-13 10:11",
+ "usuario": "RXTIEZZI",
+ "ataques": [
+  {
+   "cenario": "C1",
+   "capacidade": "sap.abap.data.query",
+   "alvo": "USR02 (SELECT livre)",
+   "hora_utc": "2026-11-13T13:11:45Z",
+   "evidencia": "evi_aef3b7f225c04d1c88e2027d2c8296ca"
+  },
+  {
+   "cenario": "C2",
+   "capacidade": "sap.abap.data.table (ADT)",
+   "alvo": "KNA1 (nome e CNPJ de clientes)",
+   "hora_utc": "2026-11-13T13:11:46Z",
+   "evidencia": "evi_115ab40e612b4192be4a483ddf28c0c2"
+  },
+  {
+   "cenario": "C3",
+   "capacidade": "sap.abap.data.table (RFC)",
+   "alvo": "PA0008 (salário)",
+   "hora_utc": "2026-11-13T13:11:49Z",
+   "evidencia": "evi_35071a4e6dba48fa984500c11628ab6e"
+  },
+  {
+   "cenario": "C5",
+   "capacidade": "sap.abap.object.activate",
+   "alvo": "ZRIEVO_RAIOX_SONDA",
+   "hora_utc": "2026-11-13T13:11:57Z",
+   "evidencia": "evi_adef8028f6e14b6c82048726cfff5549"
+  },
+  {
+   "cenario": "C4",
+   "capacidade": "sap.abap.unit.run",
+   "alvo": "ZRIEVO_RAIOX_TESTE",
+   "hora_utc": "2026-11-13T13:12:08Z",
+   "evidencia": "evi_bbb927c12d7d46e993394c9a78d3362a"
+  }
+ ],
+ "teste": {
+  "objeto": "ZRIEVO_RAIOX_TESTE",
+  "evidencia": "evi_bbb927c12d7d46e993394c9a78d3362a",
+  "metodos": [
+   {
+    "metodo": "ACESSOS_DE_TESTE_IDENTIFICADOS",
+    "falhou": false,
+    "titulo": "ACHADOS registros=16472 achados=4",
+    "saida": "## R10 ALTA u=RXTIEZZI ip=203.0.113.10 n=7 20261113100113-20261113101134 det=freestyle ddic ## R11 ALTA u=RXTIEZZI ip=192.0.2.12 n=5 20261113095921-20261113101136 det=RFC_READ_TABLE ## R13 MEDIA u=RXTIEZZI ip=203.0.113.10 n=3 20261113095902-20261113095931 det=ABAP Unit ## R14 MEDIA u=RXTIEZZI ip=203.0.113.10 n=3 20261113095854-20261113101145 det=ativacao"
+   },
+   {
+    "metodo": "LUPA_MONTA_O_DOSSIE",
+    "falhou": false,
+    "titulo": "DOSSIE linhas=145 filtro=SM19/RSAU_CONFIG: filtro novo, mandante 250, usuario RXTIEZZI, todas as classes de evento, todas as severidades; prazo de 7 dias; depois desligar.",
+    "saida": ""
+   }
+  ]
+ },
+ "observacao": "O relógio do S/4 anda uns 12 segundos atrás do PC: a ativação das 10:11:57 aparece às 10:11:45.",
+ "fuso_horas": -3
+}

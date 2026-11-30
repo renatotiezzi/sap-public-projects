@@ -1,0 +1,42 @@
+@EndUserText.label: 'Central de Agentes: so quem le o SAL ve'
+@MappingRole: true
+define role ZAIG_CENTRAL {
+  grant select on ZC_AIG_FERRAM
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_CHAMADA
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_FORA
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZR_AIG_AGENTE
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZR_AIG_PERFIL
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZR_AIG_PERMIS
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZR_AIG_CONFIG
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZR_AIG_AG_CAD
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_AG_RELAT
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_AG_EXEC
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_AG_PASSO
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_AG_FILA
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_CONFORMIDADE
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_AG_PERIODO
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_AGENTE
+    where inheriting conditions from entity ZR_AIG_AGENTE;
+  grant select on ZC_AIG_PERFIL
+    where inheriting conditions from entity ZR_AIG_PERFIL;
+  grant select on ZC_AIG_PERMIS
+    where inheriting conditions from entity ZR_AIG_PERMIS;
+  grant select on ZC_AIG_CONFIG
+    where inheriting conditions from entity ZR_AIG_CONFIG;
+  grant select on ZC_AIG_AG_CAD
+    where inheriting conditions from entity ZR_AIG_AG_CAD;
+}

@@ -1,0 +1,6 @@
+@EndUserText.label: 'Visao geral de Governanca de IA'
+define service ZUI_AIG_VISAO {
+  expose ZC_AIG_KPI_DIA    as Kpi;
+  expose ZC_AIG_KPI_AGENTE as Agentes;
+  expose ZC_AIG_KPI_SERIE  as Serie;
+}

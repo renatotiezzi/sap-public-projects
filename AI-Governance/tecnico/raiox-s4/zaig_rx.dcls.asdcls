@@ -1,0 +1,16 @@
+@EndUserText.label: 'Raio-X: casos e excecoes, so quem le o SAL'
+@MappingRole: true
+define role ZAIG_RX {
+  grant select on ZAIG_RX_C_CASO
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZR_AIG_RX_EXC
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_RX_EXC
+    where inheriting conditions from entity ZR_AIG_RX_EXC;
+  grant select on ZR_AIG_RX_CFG
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_RX_CFG
+    where inheriting conditions from entity ZR_AIG_RX_CFG;
+  grant select on ZAIG_RX_C_REGISTRO
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+}

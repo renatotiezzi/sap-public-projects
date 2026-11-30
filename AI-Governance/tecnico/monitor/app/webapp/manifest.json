@@ -1,0 +1,42 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "aig.monitor",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "3.0.0" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "crossNavigation": {
+      "inbounds": {
+        "monitor-analyze": {
+          "semanticObject": "AigMonitor",
+          "action": "analyze",
+          "title": "{{appTitle}}",
+          "subTitle": "{{appSubTitle}}",
+          "icon": "sap-icon://inspection",
+          "signature": { "parameters": {}, "additionalParameters": "allowed" }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": { "icon": "sap-icon://inspection" },
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.108.0",
+      "libs": { "sap.m": {}, "sap.f": {}, "sap.ui.core": {}, "sap.ui.layout": {}, "sap.viz": {} }
+    },
+    "contentDensities": { "compact": true, "cozy": true },
+    "models": {
+      "i18n": { "type": "sap.ui.model.resource.ResourceModel", "settings": { "bundleName": "aig.monitor.i18n.i18n" } }
+    },
+    "resources": { "css": [ { "uri": "css/style.css" } ] },
+    "rootView": { "viewName": "aig.monitor.view.Main", "type": "XML", "async": true, "id": "main" }
+  },
+  "sap.fiori": { "registrationIds": [], "archeType": "analytical" }
+}

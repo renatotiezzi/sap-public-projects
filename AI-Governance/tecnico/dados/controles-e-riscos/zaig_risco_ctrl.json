@@ -1,0 +1,18 @@
+{
+ "tabela": "ZAIG_RISCO_CTRL",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 2,
+ "dados": [
+  {
+   "RISCO_ID": "RPROVA01",
+   "CONTROLE_ID": "CPROVA01",
+   "REDUCAO": 8
+  },
+  {
+   "RISCO_ID": "RPROVA01",
+   "CONTROLE_ID": "CPROVA02",
+   "REDUCAO": 6
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+projection;
+strict ( 2 );
+
+define behavior for ZC_AIG_AG_CAD alias AgenteProduto
+use etag
+{
+  use update;
+  use action testarConexao;
+  use action trocarIa;
+}

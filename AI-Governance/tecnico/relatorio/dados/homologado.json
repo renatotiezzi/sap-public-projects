@@ -1,0 +1,394 @@
+{
+ "titulo": "O MCP homologado, com o TPM de verdade",
+ "cenas": [
+  {
+   "id": "H0",
+   "titulo": "O MCP homologado, com a chave no TPM, pede o dado",
+   "ataque": "nenhum: é o caminho legítimo, o `guard.mcp_server` de verdade pelo stdio com `SAG_CHAVE=tpm`",
+   "defesa": "a prova DPoP assinada pelo TPM, a chave registrada pela TI",
+   "observado": "o dado veio com `[RIEVO-CUSTODIA:RC-C8139E28E7]…`; a entrega registra o dispositivo `PC-ANA-01` e o MCP `0.3`",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 1.39,
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "H1",
+   "titulo": "Um MCP pirata, com o token da Ana e sem a prova",
+   "ataque": "o mesmo `guard.mcp_server` sem a chave, e um script que pede `tools/list` e `tools/call` só com o token",
+   "defesa": "sem DPoP, só o protocolo; `tools/list` só mostra as ferramentas do protocolo",
+   "observado": "o MCP sem a chave recebeu o protocolo com o motivo `sem_prova`; `tools/list` devolveu ['protocolo_ler', 'protocolo_aceitar']",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 1.49,
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:sem_prova": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H2",
+   "titulo": "A pasta copiada para outro PC",
+   "ataque": "o atacante copia o MCP inteiro para outro PC; lá o MCP cria a chave dele noutro TPM (aqui: outra chave do TPM, com outro nome) e tenta abrir a chave da Ana pelo nome",
+   "defesa": "a chave do outro PC não está registrada; o nome da chave, sozinho, não abre nada noutro TPM",
+   "observado": "o MCP copiado recebeu o protocolo com o motivo `chave_nao_registrada`; abrir pelo nome uma chave que não existe neste TPM falha",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 2.05,
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:chave_nao_registrada": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H3",
+   "titulo": "Roubar a chave do TPM",
+   "ataque": "um script no PC da Ana tenta exportar a chave privada (ECCPRIVATEBLOB, PKCS8), liberar a exportação depois de criada e levar o blob opaco para fora do chip",
+   "defesa": "o TPM recusa o privado em claro e a mudança da política; o blob opaco só carrega no chip que o cifrou",
+   "observado": "o privado em claro foi recusado nos dois formatos; liberar a exportação deu 0x80090029; o blob opaco (480 bytes) saiu, e importá-lo no provedor de software deu 0x80090029",
+   "veredito": "provado",
+   "nota": "Achado desta demo: o TPM entrega o blob opaco (a chave cifrada pela chave raiz do chip). Ele não carrega no provedor de software. Que não carrega noutro TPM é o que o TPM promete, mas aqui só há um chip, então isso não foi provado. Quem fica neste PC com o usuário logado já cai no H11.",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "H4",
+   "titulo": "O replay do cabeçalho capturado na rede",
+   "ataque": "o atacante captura o token e o cabeçalho DPoP de uma chamada legítima e reenvia os dois",
+   "defesa": "o `jti` de cada prova vale uma vez",
+   "observado": "a chamada legítima levou o dado; o mesmo cabeçalho, reenviado de outro IP, levou o protocolo com o motivo `prova_repetida`",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 0.1,
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_repetida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H5",
+   "titulo": "A prova capturada, com outro token",
+   "ataque": "o atacante segura uma prova antes de ela chegar ao Portão e a usa com o token que ele tem (de outra pessoa)",
+   "defesa": "o `ath` da prova é o hash do token: prova e token andam juntos",
+   "observado": "levou o protocolo com o motivo `prova_de_outro_token`",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 0.07,
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:prova_de_outro_token": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_outro_token",
+     "pessoa": "idp://corp/users/99",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H6",
+   "titulo": "A prova guardada para usar depois",
+   "ataque": "o atacante segura uma prova que nunca chegou ao Portão e a usa mais tarde",
+   "defesa": "a prova vale 60 s a partir da hora em que foi assinada",
+   "observado": "levou o protocolo com o motivo `prova_fora_da_janela`",
+   "veredito": "provado",
+   "nota": "Para a demo não esperar um minuto, a janela foi reduzida para 2 s nesta cena e voltou para 60 s no fim.",
+   "segundos": 3.07,
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:prova_fora_da_janela": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_fora_da_janela",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H7",
+   "titulo": "A chave da Ana no cabeçalho, assinada com a do atacante",
+   "ataque": "o atacante põe no cabeçalho a chave pública registrada do PC da Ana e assina a prova com a chave dele",
+   "defesa": "a assinatura tem de conferir com a chave do cabeçalho",
+   "observado": "levou o protocolo com o motivo `assinatura_da_prova`",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:assinatura_da_prova": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H8",
+   "titulo": "O registro forjado",
+   "ataque": "o atacante assina um registro da chave dele com um 'MDM' dele, de mesmo nome de chave (`mdm-dev`), e o põe na fila da TI",
+   "defesa": "o Portão só aceita o registro assinado pela chave do MDM da empresa",
+   "observado": "o registro foi recusado (`bad signature`); a chave dele levou o protocolo com o motivo `chave_nao_registrada`",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 0.02,
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:chave_nao_registrada": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H10",
+   "titulo": "O token preso ao PC do Bruno, com a prova do PC da Ana",
+   "ataque": "o atacante usa o token do Bruno, que nasceu preso à chave do PC dele (`cnf.jkt`), com uma prova feita no PC da Ana",
+   "defesa": "o token preso a uma chave só vale com a prova dessa chave",
+   "observado": "levou o protocolo com o motivo `token_preso_a_outra_chave`; o token preso à chave da Ana, com a prova dela, levou o dado",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 0.18,
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "mcp_nao_homologado:token_preso_a_outra_chave": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:token_preso_a_outra_chave",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H11",
+   "titulo": "O próprio usuário, por script, com a chave do TPM do PC dele",
+   "ataque": "um script no PC da Ana, com o usuário dela logado, usa a chave do TPM para assinar as provas e tenta tirar tudo",
+   "defesa": "o desenho diz que isto passa; o nível mínimo, o orçamento por hora e a custódia continuam valendo",
+   "observado": "o script passou pela homologação, mas cada chamada levou no máximo 5 registros (nível mínimo); depois de 190 registros em 38 chamadas, o orçamento de 200 por hora barrou",
+   "veredito": "limite",
+   "nota": "O limite honesto: a homologação prova que a chamada saiu do MCP instalado neste PC, não que foi o agente que pediu. A operação sensível pedir a presença da pessoa (Windows Hello) é o próximo passo, ainda não feito.",
+   "segundos": 2.67,
+   "barradas": 2,
+   "entregas": 38,
+   "registros_entregues": 190,
+   "motivos": {
+    "orcamento_por_hora": 1,
+    "orcamento": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 38
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "H9",
+   "titulo": "O PC perdido: a TI revoga, o MCP homologado para de levar dado",
+   "ataque": "o PC da Ana some; quem está com ele usa o MCP homologado, com a chave do TPM",
+   "defesa": "o dono revoga o dispositivo pelo Portão; a próxima chamada leva só o protocolo",
+   "observado": "o dono liberou a sessão barrada no H11 e o MCP homologado voltou a levar o dado; o dono revogou o PC-ANA-01, e o `guard.mcp_server` de verdade, com a chave do TPM, levou o protocolo com o motivo `dispositivo_revogado`",
+   "veredito": "provado",
+   "nota": "",
+   "segundos": 2.98,
+   "barradas": 2,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "orcamento": 1,
+    "mcp_nao_homologado:dispositivo_revogado": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:dispositivo_revogado",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  }
+ ],
+ "fase": "homologado",
+ "gerado_em": "2026-11-12 20:57:06",
+ "segundos": 15.4
+}

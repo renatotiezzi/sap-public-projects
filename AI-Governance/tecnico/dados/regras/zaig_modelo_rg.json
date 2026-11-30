@@ -1,0 +1,478 @@
+{
+ "tabela": "ZAIG_MODELO_RG",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 94,
+ "dados": [
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P04",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P07",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P08",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P10",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P16",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "P18",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "F01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L00",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L05",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L12",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L15",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "REGRA_ID": "L17",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P04",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P07",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P08",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P10",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P16",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P18",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "F01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L00",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L05",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L12",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L15",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L17",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P04",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P07",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P08",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P10",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P16",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P18",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "F01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L00",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L05",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L12",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L15",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L17",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P04",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P07",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P08",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P10",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P16",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P18",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "F01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L00",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L01",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L02",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L05",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L06",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L12",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L15",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L17",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P09",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "P12",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L03",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L08",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L11",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "REGRA_ID": "L16",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P05",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P13",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P14",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "P15",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L07",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L09",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "SOX",
+   "REGRA_ID": "L14",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P13",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P14",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P15",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "P17",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L04",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L10",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L13",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L14",
+   "PARAMETROS": ""
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "REGRA_ID": "L18",
+   "PARAMETROS": ""
+  }
+ ]
+}

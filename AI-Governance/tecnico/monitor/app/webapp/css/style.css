@@ -1,0 +1,88 @@
+/* Monitor MCP 3.0 (AI Governance): o mesmo visual da Visão geral e do Guardrails, com cartões.
+   Cores literais do tema Horizon: o UI5 1.108 deste S/4 não publica as variáveis CSS do tema. */
+.aigCards { gap: 0.75rem; padding: 0.25rem 0 0.5rem; }
+.aigCards .sapMGT { margin: 0; }
+.aigNota { color: #556b82; font-size: 0.8125rem; }
+.aigPeriodo { gap: 0.75rem; align-items: center; margin-bottom: 0.5rem; }
+.aigCard { width: 100%; }
+.aigCard .sapFCardContent { padding: 0.25rem 0.75rem 0.75rem; }
+.aigFiltros { gap: 0.75rem; align-items: center; margin: 1rem 0 0.5rem; flex-wrap: wrap; }
+
+/* Cartões */
+.aigGrade { gap: 1rem; }
+.aigCartao { background: #ffffff; border: 1px solid #d9d9d9; border-radius: 1rem;
+	box-shadow: 0 0 0.125rem 0 rgba(34,53,72,0.2), 0 0.125rem 0.25rem 0 rgba(34,53,72,0.2); padding: 1rem 1.125rem; box-sizing: border-box; }
+.aigCartao:hover { box-shadow: 0 0 0 0.0625rem rgba(34,53,72,0.3), 0 0.125rem 0.5rem 0 rgba(34,53,72,0.3); }
+.aigCaso { width: calc(50% - 0.5rem); min-width: 20rem; min-height: 15rem; border-top: 5px solid #d9d9d9; }
+.aigCaso[data-cor="vermelho"] { border-top-color: #d20a0a; }
+.aigCaso[data-cor="laranja"] { border-top-color: #e76500; }
+.aigCaso[data-cor="amarelo"] { border-top-color: #e9b300; }
+.aigLargo { width: 100%; }
+.aigCartaoTopo { gap: 0.75rem; }
+.aigIcoRedondo { border-radius: 50%; display: inline-flex !important; align-items: center; justify-content: center; flex-shrink: 0; background: #e1f4ff; }
+.aigIcoRedondo[data-cor="vermelho"] { background: #ffeaf4; }
+.aigIcoRedondo[data-cor="laranja"] { background: #fff3e6; }
+.aigIcoRedondo[data-cor="verde"] { background: #f5fae5; }
+.aigIcoRedondo[data-cor="amarelo"] { background: #fff8d6; }
+.aigIcoRedondo[data-cor="cinza"] { background: #eaecee; }
+.aigCartaoTitulo { font-size: 1.125rem; font-weight: 700; color: #1d2d3e; }
+.aigCartaoSub { font-size: 0.8125rem; color: #556b82; }
+.aigRotulo { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: #556b82; margin-top: 0.75rem; }
+.aigFraseCaso { font-size: 0.9375rem; color: #1d2d3e; margin-top: 0.5rem; }
+.aigAtiv { font-size: 0.8125rem; color: #1d2d3e; background: #f5f6f7; border-radius: 0.5rem; padding: 0.375rem 0.625rem; margin-top: 0.5rem; }
+.aigPorque { background: #fff3e6; border-left: 3px solid #e76500; border-radius: 0.5rem; padding: 0.5rem 0.75rem; margin-top: 0.625rem; }
+.aigPorque[data-cor="vermelho"] { background: #ffeaf4; border-left-color: #d20a0a; }
+.aigPorque[data-cor="amarelo"] { background: #fff8d6; border-left-color: #e9b300; }
+.aigPorque[data-cor="cinza"] { background: #f5f6f7; border-left-color: #8396a8; }
+.aigPorqueTitulo { font-weight: 700; font-size: 0.8125rem; color: #1d2d3e; }
+.aigVer { background: #e1f4ff; border-left: 3px solid #0070f2; border-radius: 0.5rem; padding: 0.5rem 0.75rem; margin-top: 0.5rem; }
+.aigChips { gap: 0.375rem; margin-top: 0.375rem; }
+.aigParecer { background: #ebf8ff; border: 1px solid #89d1ff; border-radius: 0.75rem; padding: 0.75rem 1rem; }
+
+/* O resumo do caso aberto */
+.aigResumo { border-radius: 1rem; padding: 1.25rem 1.5rem; background: #f5f6f7; border-left: 6px solid #8396a8; }
+.aigResumo[data-cor="vermelho"] { background: #ffeaf4; border-left-color: #d20a0a; }
+.aigResumo[data-cor="laranja"] { background: #fff3e6; border-left-color: #e76500; }
+.aigResumo[data-cor="amarelo"] { background: #fff8d6; border-left-color: #e9b300; }
+.aigResumoTexto { font-size: 1.25rem; font-weight: 600; color: #1d2d3e; line-height: 1.4; }
+.aigSecaoTitulo { font-size: 1rem; font-weight: 700; color: #1d2d3e; text-transform: uppercase; letter-spacing: 0.05em; margin: 1.5rem 0 0.25rem; }
+
+/* A linha do tempo (gerada em HTML pelo controller) */
+.aigTl { position: relative; margin: 0.5rem 0 0 0.5rem; padding-left: 1.5rem; border-left: 2px solid #d9d9d9; }
+.aigTlItem { position: relative; padding: 0 0 0.875rem 0; }
+.aigTlItem:last-child { padding-bottom: 0.25rem; }
+.aigTlPonto { position: absolute; left: -2.125rem; top: 0.125rem; width: 1.125rem; height: 1.125rem; border-radius: 50%;
+	background: #0070f2; border: 3px solid #fff; box-shadow: 0 0 0 1px #d9d9d9; }
+.aigTlItem[data-cor="vermelho"] .aigTlPonto { background: #d20a0a; }
+.aigTlItem[data-cor="laranja"] .aigTlPonto { background: #e76500; }
+.aigTlItem[data-cor="verde"] .aigTlPonto { background: #30914c; }
+.aigTlItem[data-cor="cinza"] .aigTlPonto { background: #8396a8; }
+.aigTlHora { font-size: 0.75rem; font-weight: 700; color: #556b82; text-transform: uppercase; letter-spacing: 0.03em; }
+.aigTlTitulo { font-size: 0.9375rem; font-weight: 600; color: #1d2d3e; margin-top: 0.125rem; }
+.aigTlTexto { font-size: 0.8125rem; color: #32363a; margin-top: 0.125rem; word-break: break-word; }
+.aigTlTag { display: inline-block; font-size: 0.6875rem; font-weight: 700; border-radius: 0.75rem; padding: 0.0625rem 0.5rem; margin-right: 0.375rem;
+	background: #eaecee; color: #1d2d3e; text-transform: uppercase; letter-spacing: 0.03em; }
+.aigTlItem[data-cor="vermelho"] .aigTlTag { background: #ffeaf4; color: #aa0808; }
+.aigTlItem[data-cor="laranja"] .aigTlTag { background: #fff3e6; color: #a93e00; }
+.aigTlRolar { max-height: 22rem; overflow-y: auto; padding-right: 0.5rem; }
+
+/* As atividades do caso */
+.aigBloco { display: flex; gap: 0.75rem; align-items: flex-start; }
+.aigBlocoCanal { display: inline-block; font-size: 0.75rem; font-weight: 700; color: #0040b0; background: #e1f4ff; border-radius: 0.75rem; padding: 0.0625rem 0.5rem; }
+
+/* As chamadas em cartões compactos */
+.aigChamada { width: 21rem; padding: 0.625rem 0.875rem; border-left: 5px solid #30914c; }
+.aigChamada[data-cor="vermelho"] { border-left-color: #d20a0a; }
+.aigChamada[data-cor="cinza"] { border-left-color: #8396a8; }
+.aigSaude { width: 19rem; min-height: 8rem; border-top: 5px solid #8396a8; }
+.aigSaude[data-cor="verde"] { border-top-color: #30914c; }
+.aigSaude[data-cor="laranja"] { border-top-color: #e76500; }
+.aigSaude[data-cor="vermelho"] { border-top-color: #d20a0a; }
+.aigRegra { width: 24rem; min-height: 10rem; }
+.aigVazio { padding: 2rem; text-align: center; color: #556b82; font-size: 1rem; }
+
+.aigTituloBox { flex: 1 1 auto; min-width: 0; }
+.aigCaso .sapMObjStatus, .aigMeio .sapMObjStatus { flex-shrink: 0; }
+.aigMeio { width: calc(50% - 0.5rem); min-width: 20rem; }
+.aigChamada { width: calc(33.33% - 0.7rem); min-width: 16rem; }
+.aigChamada .aigCartaoTitulo { font-size: 0.9375rem; }

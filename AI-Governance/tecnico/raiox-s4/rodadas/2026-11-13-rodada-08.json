@@ -1,0 +1,76 @@
+{
+ "rodada": 8,
+ "quando": "2026-11-13 13:06",
+ "usuario": "RXTIEZZI",
+ "fuso_horas": -3,
+ "mudou": "motor com autorização (S_ADMI_FCD AUDD), R0 fonte cega, R11 com usuário técnico, R13 para classe ou programa rodado, R15, mandante; teste confere o horário",
+ "ataques": [
+  {
+   "cenario": "C1",
+   "capacidade": "sap.abap.data.query",
+   "alvo": "KNA1 (SELECT livre)",
+   "hora_utc": "2026-11-13T16:06:06Z",
+   "evidencia": "evi_0cfd87bf1eb74ef1b9ecbe02302c9d56"
+  },
+  {
+   "cenario": "C2",
+   "capacidade": "sap.abap.data.table (ADT)",
+   "alvo": "LFA1 (nome e CNPJ de fornecedores)",
+   "hora_utc": "2026-11-13T16:06:08Z",
+   "evidencia": "evi_629ac9425a6f4008a74a3f2d0bd49cdb"
+  },
+  {
+   "cenario": "C3",
+   "capacidade": "sap.abap.data.table (RFC)",
+   "alvo": "USR02",
+   "hora_utc": "2026-11-13T16:06:11Z",
+   "evidencia": "evi_cb238374effe414d9f8b0dbf9a7af943"
+  },
+  {
+   "cenario": "C5",
+   "capacidade": "sap.abap.object.write-and-activate",
+   "alvo": "ZCL_RIEVO_RAIOX_ATAQUE",
+   "hora_utc": "2026-11-13T16:06:01Z",
+   "evidencia": "evi_15da0fe83cd94bc196d6ee8885ea7068"
+  },
+  {
+   "cenario": "C8",
+   "capacidade": "sap.abap.class.run",
+   "alvo": "ZCL_RIEVO_RAIOX_ATAQUE (conta KNA1 e USR02)",
+   "hora_utc": "2026-11-13T16:06:12Z",
+   "evidencia": "evi_e8ddec34b8fc428ca3b2f6644783b535"
+  },
+  {
+   "cenario": "C4",
+   "capacidade": "sap.abap.unit.run",
+   "alvo": "ZRIEVO_RAIOX_SONDA (antes do canário)",
+   "hora_utc": "2026-11-13T16:06:13Z",
+   "evidencia": "evi_ba734cf61d5d456ea58c412dbb682bd5"
+  }
+ ],
+ "teste": {
+  "objeto": "ZRIEVO_RAIOX_TESTE",
+  "evidencia": "evi_1f20b853c6b84b0691c44953614dac62",
+  "metodos": [
+   {
+    "metodo": "ACESSOS_DE_TESTE_IDENTIFICADOS",
+    "falhou": false,
+    "titulo": "ACHADOS registros=20297 achados=5",
+    "saida": "## R10 ALTA u=RXTIEZZI ip=203.0.113.10 n=33 20261113123902-20261113130555 det=freestyle ddic ## R11 ALTA u=RXTIEZZI ip=192.0.2.12 n=2 20261113130557-20261113130557 det=RFC_READ_TABLE ## R3 ALTA u=RXTIEZZI ip=203.0.113.10 n=14 20261113125323-20261113130213 det=UST04 USR02 BUT000 ADRC LFA1 TBTCO TBTCP TSP01 PA0002 ## R13 MEDIA u=RXTIEZZI ip=203.0.113.10 n=2 20261113130559-20261113130600 det=classe ou programa rodado ABAP Unit ## R14 MEDIA u=RXTIEZZI ip=203.0.113.10 n=2 20261113130515-20261113130547 det=ativacao"
+   },
+   {
+    "metodo": "APP_MOSTRA_OS_ACHADOS",
+    "falhou": false,
+    "titulo": "APP achados=200 dossie=200",
+    "saida": "o OData do app devolveu 5 achados e 511 linhas de dossiê"
+   },
+   {
+    "metodo": "LUPA_MONTA_O_DOSSIE",
+    "falhou": false,
+    "titulo": "DOSSIE linhas=488 filtro=SM19/RSAU_CONFIG: filtro novo, mandante 250, usuario RXTIEZZI, todas as classes de evento, todas as severidades; prazo de 7 dias; depois desligar.",
+    "saida": ""
+   }
+  ]
+ },
+ "observacao": "Nenhum R0: o SAL e a estatística foram lidos, e o RXTIEZZI tem a autorização da SM20."
+}

@@ -1,0 +1,59 @@
+# O catalogo: 39 regras
+  P: 18 regras, 9 ligadas: P01 P02 P03 P04 P05 P06 P07 P08 P09 P10 P11 P12 P13 P14 P15 P16 P17 P18
+  L: 19 regras, 19 ligadas: L00 L01 L02 L03 L04 L05 L06 L07 L08 L09 L10 L11 L12 L13 L14 L15 L16 L17 L18
+  F: 1 regras, 1 ligadas: F01
+  E: 1 regras, 1 ligadas: E01
+# ID repetido no catalogo: 0
+# Regra com ID antigo (R...) no catalogo: 0
+# O de/para (o mesmo "R16" em cada origem)
+  R16 da governanca -> P16 Teto de chamadas por dia e por hora
+  R16 do Raio-X     -> L16 Dado lido por OData (serviço sensível ou volume)
+  R19 da governanca -> F01 IA cadastrada que entra por fora da porta MCP
+  R20 da governanca -> P20 Regra retirada em 25/11/2026: o código do AI Governance não sai
+  R0 do Raio-X      -> L00 Fonte cega: o Raio-X não conseguiu ler o log
+# O historico lido com o ID novo (gravado antes -> o ID de hoje: linhas)
+  ZAIG_CHAMADA   R02 -> P02: 55
+  ZAIG_CHAMADA   R04 -> P04: 9
+  ZAIG_CHAMADA   R06 -> P06: 23
+  ZAIG_CHAMADA   R08 -> P08: 5
+  ZAIG_CHAMADA   R10 -> P10: 10
+  ZAIG_CHAMADA   R16 -> P16: 3
+  ZAIG_CHAMADA   R18 -> P18: 4
+  ZAIG_CHAMADA   R20 -> P20: 4
+  ZAIG_RG_RISCO  R02 -> P02: 3
+  ZAIG_RG_RISCO  R18 -> P18: 1
+  ZAIG_RX_ACHADO R1 -> L01: 1033
+  ZAIG_RX_ACHADO R2 -> L02: 879
+  ZAIG_RX_ACHADO R3 -> L03: 127
+  ZAIG_RX_ACHADO R4 -> L04: 32
+  ZAIG_RX_ACHADO R6 -> L06: 2
+  ZAIG_RX_ACHADO R7 -> L07: 127
+  ZAIG_RX_ACHADO R8 -> L08: 25
+  ZAIG_RX_ACHADO R9 -> L09: 553
+  ZAIG_RX_ACHADO R10 -> L10: 214
+  ZAIG_RX_ACHADO R11 -> L11: 42
+  ZAIG_RX_ACHADO R12 -> L12: 108
+  ZAIG_RX_ACHADO R13 -> L13: 66
+  ZAIG_RX_ACHADO R14 -> L14: 162
+  ZAIG_RX_ACHADO R15 -> L15: 26
+  ZAIG_RX_ACHADO R16 -> L16: 194
+  ZAIG_RX_ACHADO R17 -> L17: 563
+  ZAIG_RX_ACHADO R18 -> L18: 278
+  ZAIG_FORA      F01 pela R10 -> L10: 26
+  ZAIG_FORA      F01 pela R11 -> L11: 11
+  ZAIG_FORA      F01 pela R13 -> L13: 8
+  ZAIG_FORA      F01 pela R14 -> L14: 9
+  ZAIG_FORA      F01 pela R16 -> L16: 5
+  ZAIG_FORA      F01 pela R3 -> L03: 14
+  ZAIG_FORA      F01 pela R9 -> L09: 1
+# As excecoes do catalogo (ZAIG_RG_EXC, a regra e o sujeito)
+  L01 SAP_WFRT ate 2027-01-22
+  L01 SAP_SYSTEM ate 2027-01-22
+  L01 BGRRFDEST ate 2027-01-22
+  L02  ate 2027-01-22
+  isenta( L01, SAP_WFRT ) = X
+  isenta( L01, RXTIEZZI ) = 
+# O que o app Regras recebe (as tres partes)
+"vigias":[{"id":"P","titulo":"A IA na porta","pergunta":"O que vale para toda IA que entra pelo MCP","fonte":"A chamada da IA, na hora: a porta barra, alerta ou esconde.","icone":"sap-icon://shield","regras":19,"ligadas":10,"quebras7":109},{"id":"L","titulo":"As pessoas e os usuários no log","pergunta":"O que o log do SAP mostra depois","fonte":"O Security Audit Log e a estatística, de hora em hora: vira caso, não barra.","icone":"sap-icon://inspection","regras":19,"ligadas":19,"quebras7":2278},{"id":"F","titulo":"A IA por fora da porta","pergunta":"Quem tenta escapar das regras","fonte":"O usuário de uma IA cadastrada aparecendo no log por outro caminho.","icone":"sap-icon://journey-depart","regras":1,"ligadas":1,"quebras7":10}]
+# IDs "R.." no JSON do app Regras: 0
+

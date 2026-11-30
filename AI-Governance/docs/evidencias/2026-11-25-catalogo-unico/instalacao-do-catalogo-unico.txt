@@ -1,0 +1,9 @@
+De/para: 39 IDs antigos.
+Catálogo: 38 regras.
+Parâmetros: 24.
+Modelos: 4, com 94 ligações regra a modelo.
+Estado migrado para o ID novo: 19 regras.
+Exceções copiadas para o ID novo: 4.
+Estado na empresa: 19 regras novas; as outras ficaram como a empresa deixou.
+Ligadas agora: 40.
+

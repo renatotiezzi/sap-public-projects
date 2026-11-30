@@ -1,0 +1,70 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Política', typeNamePlural: 'Políticas',
+                title: { type: #STANDARD, value: 'Nome' },
+                description: { type: #STANDARD, value: 'Descricao' } },
+  presentationVariant: [ { sortOrder: [ { by: 'PerfilId', direction: #ASC } ], visualizations: [ { type: #AS_LINEITEM } ] } ],
+  selectionVariant: [ { qualifier: 'Todos', text: 'Políticas' } ]
+}
+annotate entity ZC_AIG_PERFIL with
+{
+  @UI.facet: [
+    { id: 'Frases', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Frases',
+      label: 'A política em frases', position: 10 },
+    { id: 'Gerais', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Gerais',
+      label: 'As regras para o agente inteiro', position: 20 },
+    { id: 'Permissoes', purpose: #STANDARD, type: #LINEITEM_REFERENCE, targetElement: '_Permissoes',
+      label: 'O que libera, ferramenta por ferramenta', position: 30 },
+    { id: 'Agentes', purpose: #STANDARD, type: #LINEITEM_REFERENCE, targetElement: '_Agentes',
+      label: 'Os agentes com esta política', position: 40 },
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Identificação', position: 50 } ]
+  @UI.lineItem: [ { position: 10, importance: #HIGH } ]
+  @UI.identification: [ { position: 10 } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @EndUserText.label: 'Política'
+  PerfilId;
+  @UI.lineItem: [ { position: 20, importance: #HIGH } ]
+  @UI.identification: [ { position: 20 } ]
+  @EndUserText.label: 'Nome'
+  Nome;
+  @UI.identification: [ { position: 30 } ]
+  @UI.multiLineText: true
+  @EndUserText.label: 'Para que serve'
+  Descricao;
+  @UI.lineItem: [ { position: 30, importance: #HIGH } ]
+  @UI.fieldGroup: [ { qualifier: 'Frases', position: 10 } ]
+  @UI.multiLineText: true
+  @EndUserText.label: 'O que a política diz'
+  Regras;
+  @UI.lineItem: [ { position: 40, importance: #LOW } ]
+  @UI.fieldGroup: [ { qualifier: 'Gerais', position: 10 } ]
+  @EndUserText.label: 'Chamadas por dia (0 = sem limite)'
+  LimiteDia;
+  @UI.fieldGroup: [ { qualifier: 'Gerais', position: 20 } ]
+  @EndUserText.label: 'Sistemas permitidos (ex.: DEV,QAS; vazio = todos)'
+  Sistemas;
+  @UI.fieldGroup: [ { qualifier: 'Gerais', position: 30 } ]
+  @EndUserText.label: 'CPF e CNPJ em qualquer campo (M = esconder, B = barrar)'
+  CpfCnpj;
+  @UI.fieldGroup: [ { qualifier: 'Gerais', position: 40 } ]
+  @EndUserText.label: 'Liberada a partir das'
+  HoraDe;
+  @UI.fieldGroup: [ { qualifier: 'Gerais', position: 50 } ]
+  @EndUserText.label: 'Liberada até as'
+  HoraAte;
+  @UI.identification: [ { position: 40 } ]
+  @EndUserText.label: 'Veio com o produto'
+  Predefinido;
+  @UI.hidden: true
+  CriadoPor;
+  @UI.hidden: true
+  CriadoEm;
+  @UI.identification: [ { position: 50 } ]
+  @EndUserText.label: 'Alterada por'
+  AlteradoPor;
+  @UI.identification: [ { position: 60 } ]
+  @EndUserText.label: 'Alterada em'
+  AlteradoEm;
+  @UI.hidden: true
+  LocalAlteradoEm;
+}

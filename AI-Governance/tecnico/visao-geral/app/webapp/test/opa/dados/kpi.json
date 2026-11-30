@@ -1,0 +1,16 @@
+{
+	"_nota": "Dia HOJE e ONTEM viram a data de hoje e de ontem no teste (o Painel abre em 'hoje')",
+	"linhas": [
+		{ "Dia": "HOJE", "Hora": "9", "Tipo": "CHAMADA", "Qtd": 10, "Agente": "CLAUDE-CODE-TESTE", "AgenteNome": "Claude Code de teste", "Cadastrado": "X", "Motivo": "", "Atualizado": "2026-11-25T09:00:00Z" },
+		{ "Dia": "HOJE", "Hora": "9", "Tipo": "BARRADA", "Qtd": 3, "Agente": "CLAUDE-CODE-TESTE", "AgenteNome": "Claude Code de teste", "Cadastrado": "X", "Motivo": "ALVO_FORA_DA_LISTA", "Atualizado": "2026-11-25T09:00:00Z" },
+		{ "Dia": "HOJE", "Hora": "10", "Tipo": "ERRO", "Qtd": 1, "Agente": "COPILOT-VENDAS", "AgenteNome": "Copilot de vendas", "Cadastrado": "X", "Motivo": "", "Atualizado": "2026-11-25T10:00:00Z" },
+		{ "Dia": "HOJE", "Hora": "10", "Tipo": "CASO", "Qtd": 2, "Agente": "FULANO", "AgenteNome": "Fulano", "Cadastrado": "", "Motivo": "ALTA", "Atualizado": "2026-11-25T10:00:00Z" },
+		{ "Dia": "HOJE", "Hora": "11", "Tipo": "CASO", "Qtd": 1, "Agente": "BELTRANO", "AgenteNome": "Beltrano", "Cadastrado": "", "Motivo": "MEDIA", "Atualizado": "2026-11-25T10:00:00Z" },
+		{ "Dia": "ONTEM", "Hora": "9", "Tipo": "CHAMADA", "Qtd": 6, "Agente": "CLAUDE-CODE-TESTE", "AgenteNome": "Claude Code de teste", "Cadastrado": "X", "Motivo": "", "Atualizado": "2026-11-24T09:00:00Z" }
+	],
+	"agentes": [
+		{ "AgenteId": "CLAUDE-CODE-TESTE", "Nome": "Claude Code de teste", "Ativo": "X", "Dono": "RXTIEZZI", "PerfilId": "CONSULTA" },
+		{ "AgenteId": "COPILOT-VENDAS", "Nome": "Copilot de vendas", "Ativo": "X", "Dono": "MARIA", "PerfilId": "VENDAS" }
+	],
+	"esperado": { "chamadas": "14", "ias": "1", "graves": "2" }
+}

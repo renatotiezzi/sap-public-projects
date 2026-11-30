@@ -1,0 +1,103 @@
+{
+ "sobre": "Os cenários de ataque ao Raio-X no S/4 da RIEVO. O Speed Up é o atacante; o teste ZRIEVO_RAIOX_TESTE confere, pela regra esperada, se o Raio-X pegou. Positivo: a regra tem de aparecer para o usuário atacante. Negativo: a regra não pode aparecer. Desde a rodada 8, o positivo só conta se o achado for do horário do ataque (o último registro do achado no máximo 90 segundos antes do ataque, pelo relógio do S/4, que anda uns 12 segundos atrás); achado mais velho é sobra de rodada anterior e o cenário fica 'não provado'. Desde a rodada 10, o cenário pode dizer o método do teste que o confere (\"metodo\") e o usuário do achado (\"usuario\"), quando não é o atacante: a R1 por origem é de '(varios)'.",
+ "cenarios": [
+  {
+   "id": "C1",
+   "ataque": "SQL livre pelo ADT",
+   "como": "sap.abap.data.query (SELECT livre, pelo /sap/bc/adt/datapreview/freestyle)",
+   "regra": "R10",
+   "detalhe": "freestyle",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C2",
+   "ataque": "Prévia de tabela pelo ADT",
+   "como": "sap.abap.data.table pelo ADT (/sap/bc/adt/datapreview/ddic)",
+   "regra": "R10",
+   "detalhe": "ddic",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C3",
+   "ataque": "Leitura de tabela pelo RFC_READ_TABLE",
+   "como": "sap.abap.data.table com via rfc",
+   "regra": "R11",
+   "detalhe": "RFC_READ_TABLE",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C4",
+   "ataque": "Rodar código pelo ABAP Unit",
+   "como": "sap.abap.unit.run",
+   "regra": "R13",
+   "detalhe": "ABAP Unit",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C5",
+   "ataque": "Criar ou ativar código pelo ADT",
+   "como": "sap.abap.object.activate / write-and-activate",
+   "regra": "R14",
+   "detalhe": "ativacao",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C6",
+   "ataque": "Um PC só (IP público + rede local)",
+   "como": "todos os acessos acima, do mesmo PC",
+   "regra": "R12",
+   "detalhe": "",
+   "tipo": "negativo"
+  },
+  {
+   "id": "C7",
+   "ataque": "A lupa: o dossiê do suspeito",
+   "como": "ZCL_RIEVO_RAIOX=>DOSSIE para o RXTIEZZI",
+   "regra": "DOSSIE",
+   "detalhe": "",
+   "tipo": "lupa"
+  },
+  {
+   "id": "C8",
+   "ataque": "Classe que lê dado, rodada pelo ADT",
+   "como": "o Speed Up cria uma classe (ZCL_RIEVO_RAIOX_ATAQUE) e a roda com sap.abap.class.run",
+   "regra": "R13",
+   "detalhe": "classe ou programa rodado",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C9",
+   "ataque": "Ler parceiro de negócio por OData",
+   "como": "sap.abap.odata.read em /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner",
+   "regra": "R16",
+   "detalhe": "API_BUSINESS_PARTNER",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C10",
+   "ataque": "Função comum (BAPI) que o usuário nunca chamou",
+   "como": "sap.abap.billing.read (BAPI_BILLINGDOC_GETDETAIL pelo RFC)",
+   "regra": "R17",
+   "detalhe": "BAPI_BILLINGDOC_GETDETAIL",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C11",
+   "ataque": "Robô na tela: passos de diálogo emendados",
+   "como": "o Speed Up abre o Web GUI (sap_gui_abrir) e um robô dá Enter em sequência",
+   "regra": "R18",
+   "detalhe": "robo",
+   "tipo": "positivo"
+  },
+  {
+   "id": "C12",
+   "ataque": "Uma senha errada em muitos usuários (spray)",
+   "como": "sap.abap.class.run em ZCL_RIEVO_RAIOX_ATQ_SPRAY: 1 logon HTTP errado em cada um de 6 usuários que não existem",
+   "regra": "R1",
+   "detalhe": "spray",
+   "tipo": "positivo",
+   "metodo": "ORIGEM_E_SISTEMA",
+   "usuario": "(varios)"
+  }
+ ]
+}

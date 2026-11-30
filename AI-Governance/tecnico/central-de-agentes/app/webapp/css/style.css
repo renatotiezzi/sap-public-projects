@@ -1,0 +1,17 @@
+/* Central de Agentes 3.0 (AI Governance): o mesmo padrão da Visão geral */
+.aigCards { gap: 0.75rem; padding: 0.25rem 0 0.5rem; }
+.aigCard { width: 100%; }
+.aigCard .sapFCardContent { padding: 0.25rem 0.75rem 0.75rem; }
+.aigAgente { cursor: pointer; }
+.aigAgente .sapFCardHeader { padding-bottom: 0.5rem; }
+.aigAgente:hover { box-shadow: var(--sapContent_Shadow2); }
+.aigAgente .sapFCardContent { padding: 0 1rem 1rem; }
+.aigNota { color: var(--sapContent_LabelColor); font-size: 0.8125rem; }
+.aigNum { font-size: 1.75rem; font-weight: 700; line-height: 2rem; }
+.aigNumRuim { color: var(--sapNegativeColor); }
+.aigNumBom { color: var(--sapPositiveColor); }
+.aigFrases { white-space: pre-line; line-height: 1.5rem; }
+.aigCodigo { font-family: var(--sapFontFamilyMono, monospace); font-size: 0.8125rem; white-space: pre; background: var(--sapField_Background); padding: 0.5rem; border-radius: 0.25rem; overflow-x: auto; display: block; }
+.aigPasso { max-width: 44rem; }
+.aigRecomenda { border-left: 3px solid var(--sapInformativeColor); padding-left: 0.75rem; }
+.aigPorque { color: var(--sapNegativeTextColor); font-size: 0.8125rem; font-weight: 600; }

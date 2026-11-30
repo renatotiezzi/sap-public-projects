@@ -1,0 +1,6 @@
+@EndUserText.label: 'RIEVO Raio-X: so quem le o SAL (SM20)'
+@MappingRole: true
+define role ZI_RIEVO_RAIOX_ACHADOS {
+  grant select on ZI_RIEVO_RAIOX_ACHADOS
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+}

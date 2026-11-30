@@ -1,0 +1,452 @@
+{
+  "_version": "1.59.0",
+  "sap.app": {
+    "id": "aig.monitor",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "3.0.0"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:alp",
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata4/sap/zui_aig_monitor_o4/srvd/sap/zui_aig_monitor/0001/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "monitor-analyze": {
+          "semanticObject": "AigMonitor",
+          "action": "analyze",
+          "title": "{{appTitle}}",
+          "subTitle": "{{appSubTitle}}",
+          "icon": "sap-icon://shield",
+          "signature": {
+            "parameters": {},
+            "additionalParameters": "allowed"
+          }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "sap-icon://shield"
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.114.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.viz": {},
+        "sap.ui.mdc": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "aig.monitor.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      },
+      "@i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "uri": "i18n/i18n.properties"
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "AchadosList",
+          "target": "AchadosList"
+        },
+        {
+          "pattern": "Casos({key}):?query:",
+          "name": "CasosObjectPage",
+          "target": "CasosObjectPage"
+        },
+        {
+          "pattern": "Achados({key}):?query:",
+          "name": "AchadosObjectPage",
+          "target": "AchadosObjectPage"
+        },
+        {
+          "pattern": "Excecoes({key}):?query:",
+          "name": "ExcecoesObjectPage",
+          "target": "ExcecoesObjectPage"
+        },
+        {
+          "pattern": "Configuracao({key}):?query:",
+          "name": "ConfiguracaoObjectPage",
+          "target": "ConfiguracaoObjectPage"
+        },
+        {
+          "pattern": "Pareceres({key}):?query:",
+          "name": "PareceresObjectPage",
+          "target": "PareceresObjectPage"
+        },
+        {
+          "pattern": "Chamadas({key}):?query:",
+          "name": "ChamadasObjectPage",
+          "target": "ChamadasObjectPage"
+        },
+        {
+          "pattern": "ForaDoCaminho({key}):?query:",
+          "name": "ForaObjectPage",
+          "target": "ForaObjectPage"
+        },
+        {
+          "pattern": "Execucoes({key}):?query:",
+          "name": "ExecucoesObjectPage",
+          "target": "ExecucoesObjectPage"
+        },
+        {
+          "pattern": "Fila({key}):?query:",
+          "name": "FilaObjectPage",
+          "target": "FilaObjectPage"
+        },
+        {
+          "pattern": "Passos({key}):?query:",
+          "name": "PassosObjectPage",
+          "target": "PassosObjectPage"
+        },
+        {
+          "pattern": "Pareceres({key})/_Passos({key2}):?query:",
+          "name": "PareceresPassosObjectPage",
+          "target": "PassosObjectPage"
+        },
+        {
+          "pattern": "Execucoes({key})/_Passos({key2}):?query:",
+          "name": "ExecucoesPassosObjectPage",
+          "target": "PassosObjectPage"
+        }
+      ],
+      "targets": {
+        "AchadosList": {
+          "type": "Component",
+          "id": "AchadosList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "variantManagement": "None",
+              "initialLoad": "Enabled",
+              "views": {
+                "showCounts": true,
+                "paths": [
+                  {
+                    "key": "casos",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "pareceres",
+                    "entitySet": "Pareceres",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "estranhos",
+                    "entitySet": "Pareceres",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Estranhos"
+                  },
+                  {
+                    "key": "chamadas",
+                    "entitySet": "Chamadas",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "barradas",
+                    "entitySet": "Chamadas",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Barradas"
+                  },
+                  {
+                    "key": "fora",
+                    "entitySet": "ForaDoCaminho",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "pessoas",
+                    "entitySet": "Achados",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Pessoas"
+                  },
+                  {
+                    "key": "tecnicos",
+                    "entitySet": "Achados",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Tecnicos"
+                  },
+                  {
+                    "key": "inexistente",
+                    "entitySet": "Achados",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#SemCad"
+                  },
+                  {
+                    "key": "rede",
+                    "entitySet": "Achados",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Rede"
+                  },
+                  {
+                    "key": "sap",
+                    "entitySet": "Achados",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Sap"
+                  },
+                  {
+                    "key": "aceitos",
+                    "entitySet": "Achados",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Aceitos"
+                  },
+                  {
+                    "key": "execucoes",
+                    "entitySet": "Execucoes",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "fila",
+                    "entitySet": "Fila",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "excecoes",
+                    "entitySet": "Excecoes",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "saude",
+                    "entitySet": "Saude",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "registro",
+                    "entitySet": "Registro",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  },
+                  {
+                    "key": "configuracao",
+                    "entitySet": "Configuracao",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionVariant#Todos"
+                  }
+                ]
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": true
+                  }
+                }
+              },
+              "navigation": {
+                "Casos": {
+                  "detail": {
+                    "route": "CasosObjectPage"
+                  }
+                },
+                "Achados": {
+                  "detail": {
+                    "route": "AchadosObjectPage"
+                  }
+                },
+                "Excecoes": {
+                  "detail": {
+                    "route": "ExcecoesObjectPage"
+                  }
+                },
+                "Configuracao": {
+                  "detail": {
+                    "route": "ConfiguracaoObjectPage"
+                  }
+                },
+                "Pareceres": {
+                  "detail": {
+                    "route": "PareceresObjectPage"
+                  }
+                },
+                "Chamadas": {
+                  "detail": {
+                    "route": "ChamadasObjectPage"
+                  }
+                },
+                "ForaDoCaminho": {
+                  "detail": {
+                    "route": "ForaObjectPage"
+                  }
+                },
+                "Execucoes": {
+                  "detail": {
+                    "route": "ExecucoesObjectPage"
+                  }
+                },
+                "Fila": {
+                  "detail": {
+                    "route": "FilaObjectPage"
+                  }
+                }
+              },
+              "entitySet": "Casos"
+            }
+          }
+        },
+        "AchadosObjectPage": {
+          "type": "Component",
+          "id": "AchadosObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Achados",
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "CasosObjectPage": {
+          "type": "Component",
+          "id": "CasosObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Casos",
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "ExcecoesObjectPage": {
+          "type": "Component",
+          "id": "ExcecoesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Excecoes",
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "ConfiguracaoObjectPage": {
+          "type": "Component",
+          "id": "ConfiguracaoObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Configuracao",
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "PareceresObjectPage": {
+          "type": "Component",
+          "id": "PareceresObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Pareceres",
+              "editableHeaderContent": false,
+              "navigation": {
+                "_Passos": {
+                  "detail": {
+                    "route": "PareceresPassosObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ChamadasObjectPage": {
+          "type": "Component",
+          "id": "ChamadasObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Chamadas",
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "ForaObjectPage": {
+          "type": "Component",
+          "id": "ForaObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "ForaDoCaminho",
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "ExecucoesObjectPage": {
+          "type": "Component",
+          "id": "ExecucoesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Execucoes",
+              "editableHeaderContent": false,
+              "navigation": {
+                "_Passos": {
+                  "detail": {
+                    "route": "ExecucoesPassosObjectPage"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "FilaObjectPage": {
+          "type": "Component",
+          "id": "FilaObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Fila",
+              "editableHeaderContent": false
+            }
+          }
+        },
+        "PassosObjectPage": {
+          "type": "Component",
+          "id": "PassosObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "entitySet": "Passos",
+              "editableHeaderContent": false
+            }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": {
+    "registrationIds": [],
+    "archeType": "analytical"
+  }
+}

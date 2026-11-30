@@ -1,0 +1,327 @@
+<mvc:View controllerName="aig.central.agentes.controller.Main"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns="sap.m"
+	xmlns:f="sap.f" xmlns:card="sap.f.cards" xmlns:l="sap.ui.layout"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" displayBlock="true" height="100%">
+	<NavContainer id="nav" height="100%">
+
+		<!-- ===================== A lista: um cartão por agente ===================== -->
+		<f:DynamicPage id="lista" headerExpanded="true" showFooter="false" busy="{v>/carregando}" busyIndicatorDelay="0">
+			<f:title>
+				<f:DynamicPageTitle>
+					<f:heading><Title text="{i18n>cabCentralAgentes}" wrapping="true"/></f:heading>
+					<f:expandedContent>
+						<Label text="{i18n>cabIaEntraSap}" wrapping="true"/>
+					</f:expandedContent>
+					<f:actions>
+						<Button icon="sap-icon://add" text="{i18n>cabNovoAgenteGuiado}" type="Emphasized" press=".onNovo"/>
+						<Button icon="sap-icon://refresh" text="{i18n>cabAtualizar}" type="Transparent" press=".carregar"/>
+					</f:actions>
+				</f:DynamicPageTitle>
+			</f:title>
+			<f:header>
+				<f:DynamicPageHeader pinnable="true">
+					<VBox>
+						<FlexBox wrap="Wrap" class="aigCards">
+							<GenericTile header="{i18n>cabAgentesAtivos}" subheader="{i18n>cabIasForaProduto}" frameType="OneByOne" press=".onFiltroCard">
+								<customData><core:CustomData key="filtro" value="ativos"/></customData>
+								<TileContent footer="{v>/resumo/rodapeAtivos}">
+									<NumericContent value="{v>/resumo/ativos}" valueColor="Good" icon="sap-icon://person-placeholder" withMargin="false"/>
+								</TileContent>
+							</GenericTile>
+							<GenericTile header="{i18n>cabForaPolitica}" subheader="{i18n>cabUltimos7Dias}" frameType="OneByOne" press=".onFiltroCard">
+								<customData><core:CustomData key="filtro" value="fora"/></customData>
+								<TileContent footer="{v>/resumo/rodapeFora}">
+									<NumericContent value="{v>/resumo/fora}" valueColor="{= ${v>/resumo/fora} > 0 ? 'Error' : 'Good'}" icon="sap-icon://alert" withMargin="false"/>
+								</TileContent>
+							</GenericTile>
+							<GenericTile header="{i18n>cabChamadas7Dias}" subheader="{i18n>cabPortaMcp}" frameType="OneByOne" press=".onFiltroCard">
+								<customData><core:CustomData key="filtro" value="todos"/></customData>
+								<TileContent footer="{v>/resumo/rodapeChamadas}">
+									<NumericContent value="{v>/resumo/chamadas}" valueColor="Neutral" withMargin="false"/>
+								</TileContent>
+							</GenericTile>
+							<GenericTile header="{i18n>cabVencem30Dias}" subheader="{i18n>cabRenovarDesligar}" frameType="OneByOne" press=".onFiltroCard">
+								<customData><core:CustomData key="filtro" value="vencendo"/></customData>
+								<TileContent footer="{v>/resumo/rodapeVencem}">
+									<NumericContent value="{v>/resumo/vencem}" valueColor="{= ${v>/resumo/vencem} > 0 ? 'Critical' : 'Good'}" icon="sap-icon://appointment-2" withMargin="false"/>
+								</TileContent>
+							</GenericTile>
+							<GenericTile header="{i18n>cabAgentesProduto}" subheader="{i18n>cabNossosIa}" frameType="OneByOne" press=".onFiltroCard">
+								<customData><core:CustomData key="filtro" value="produto"/></customData>
+								<TileContent footer="{v>/resumo/rodapeProduto}">
+									<NumericContent value="{v>/resumo/produto}" valueColor="Neutral" icon="sap-icon://robot" withMargin="false"/>
+								</TileContent>
+							</GenericTile>
+						</FlexBox>
+						<HBox wrap="Wrap" alignItems="Center">
+							<SegmentedButton selectedKey="{v>/filtro}" selectionChange=".aplicarFiltro" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+								<items>
+									<SegmentedButtonItem key="todos" text="{i18n>cabTodos}"/>
+									<SegmentedButtonItem key="fora" text="{i18n>cabForaPolitica}"/>
+									<SegmentedButtonItem key="externos" text="{i18n>cabIasFora}"/>
+									<SegmentedButtonItem key="produto" text="{i18n>cabAgentesProduto}"/>
+									<SegmentedButtonItem key="vencendo" text="{i18n>cabVencendo}"/>
+								</items>
+							</SegmentedButton>
+							<SearchField value="{v>/busca}" liveChange=".aplicarFiltro" width="18rem" placeholder="{i18n>cabBuscarNomeDono}" class="sapUiTinyMarginBottom"/>
+						</HBox>
+					</VBox>
+				</f:DynamicPageHeader>
+			</f:header>
+			<f:content>
+				<VBox>
+					<MessageStrip text="{i18n>listaNenhumAgenteNeste}" visible="{= ${v>/cartoes}.length === 0 &amp;&amp; !${v>/carregando}}" showIcon="true" class="sapUiSmallMarginBottom"/>
+					<FlexBox wrap="Wrap" class="aigCards" items="{v>/cartoes}">
+						<f:Card class="aigAgente" width="22rem" height="21rem">
+							<f:customData><core:CustomData key="id" value="{v>Id}"/></f:customData>
+							<f:header>
+								<card:Header title="{v>Nome}" subtitle="{v>Subtitulo}" iconSrc="{v>Icone}" press=".onAbrirCartao">
+									<card:customData><core:CustomData key="id" value="{v>Id}"/></card:customData>
+								</card:Header>
+							</f:header>
+							<f:content>
+								<VBox>
+									<HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiTinyMarginBottom">
+										<ObjectStatus text="{v>EstadoTexto}" state="{v>EstadoCor}" icon="{v>EstadoIcone}" inverted="true"/>
+										<ObjectStatus text="{v>ConformidadeTexto}" state="{v>ConformidadeCor}" icon="{v>ConformidadeIcone}"/>
+									</HBox>
+									<Text text="{v>Porque}" visible="{= !!${v>Porque}}" class="aigPorque" wrapping="true" maxLines="4"/>
+									<Text text="{v>Linha1}" class="aigNota" wrapping="true" maxLines="2"/>
+									<Text text="{v>Linha2}" class="aigNota" wrapping="true"/>
+									<HBox class="sapUiSmallMarginTop" alignItems="End">
+										<VBox class="sapUiMediumMarginEnd">
+											<Text text="{v>Chamadas7}" class="aigNum"/>
+											<Text text="{i18n>listaChamadas7Dias}" class="aigNota"/>
+										</VBox>
+										<VBox>
+											<Text text="{= String(${v>Violacoes7}) }" class="{= ${v>Violacoes7} > 0 ? 'aigNum aigNumRuim' : 'aigNum aigNumBom'}"/>
+											<Text text="{i18n>listaBarradas7Dias}" class="aigNota"/>
+										</VBox>
+									</HBox>
+									<HBox justifyContent="End" class="sapUiTinyMarginTop">
+										<Button text="{i18n>listaAbrirFicha}" icon="sap-icon://detail-view" type="Transparent" press=".onAbrirCartao">
+											<customData><core:CustomData key="id" value="{v>Id}"/></customData>
+										</Button>
+									</HBox>
+								</VBox>
+							</f:content>
+						</f:Card>
+					</FlexBox>
+				</VBox>
+			</f:content>
+		</f:DynamicPage>
+
+		<!-- ===================== A ficha 360 de um agente ===================== -->
+		<f:DynamicPage id="ficha" headerExpanded="true" showFooter="false" busy="{v>/fichaCarregando}" busyIndicatorDelay="0">
+			<f:title>
+				<f:DynamicPageTitle>
+					<f:navigationActions>
+						<Button icon="sap-icon://decline" type="Transparent" tooltip="{i18n>fichaCabVoltarLista}" press=".onVoltar"/>
+					</f:navigationActions>
+					<f:breadcrumbs>
+						<Breadcrumbs><Link text="{i18n>cabCentralAgentes}" press=".onVoltar"/></Breadcrumbs>
+					</f:breadcrumbs>
+					<f:heading><Title text="{v>/f/Nome}" wrapping="true"/></f:heading>
+					<f:expandedContent>
+						<HBox wrap="Wrap" alignItems="Center">
+							<ObjectStatus text="{v>/f/EstadoTexto}" state="{v>/f/EstadoCor}" icon="{v>/f/EstadoIcone}" inverted="true" class="sapUiSmallMarginEnd"/>
+							<ObjectStatus text="{v>/f/ConformidadeTexto}" state="{v>/f/ConformidadeCor}" icon="{v>/f/ConformidadeIcone}" class="sapUiSmallMarginEnd"/>
+							<Label text="{v>/f/Subtitulo}"/>
+						</HBox>
+					</f:expandedContent>
+					<f:actions>
+						<Button text="{i18n>fichaCabEditar}" icon="sap-icon://edit" visible="{v>/f/Externo}" press=".onEditar"/>
+						<Button text="{i18n>fichaCabSuspender}" icon="sap-icon://stop" type="Reject" visible="{= ${v>/f/Externo} &amp;&amp; ${v>/f/Estado} === 'A'}" press=".onSuspender"/>
+						<Button text="{i18n>fichaCabReativar}" icon="sap-icon://restart" type="Accept" visible="{= ${v>/f/Externo} &amp;&amp; ${v>/f/Estado} === 'S'}" press=".onReativar"/>
+						<Button text="{i18n>fichaCabTrocarIa}" icon="sap-icon://switch-views" visible="{= !${v>/f/Externo}}" press=".onTrocarIa"/>
+						<Button text="{i18n>fichaCabTestarConexao}" icon="sap-icon://connected" visible="{= !${v>/f/Externo}}" press=".onTestar"/>
+					</f:actions>
+				</f:DynamicPageTitle>
+			</f:title>
+			<f:header>
+				<f:DynamicPageHeader pinnable="true">
+					<FlexBox wrap="Wrap" class="aigCards">
+						<GenericTile header="{i18n>fichaCabChamadas}" subheader="{i18n>fichaCabUltimos7Dias}" frameType="OneByOne">
+							<TileContent footer="{v>/f/rodape30}"><NumericContent value="{v>/f/Chamadas7}" valueColor="Neutral" withMargin="false"/></TileContent>
+						</GenericTile>
+						<GenericTile header="{i18n>fichaCabBarradas}" subheader="{i18n>fichaCabUltimos7Dias}" frameType="OneByOne">
+							<TileContent footer="{v>/f/rodapeBarr30}"><NumericContent value="{v>/f/Violacoes7}" valueColor="{= ${v>/f/Violacoes7} > 0 ? 'Error' : 'Good'}" withMargin="false"/></TileContent>
+						</GenericTile>
+						<GenericTile header="{i18n>fichaCabDiasForaPolitica}" subheader="{i18n>fichaCabUltimos30Dias}" frameType="OneByOne">
+							<TileContent footer="{v>/f/rodapeDias}"><NumericContent value="{v>/f/DiasFora30}" valueColor="{= ${v>/f/DiasFora30} > 0 ? 'Error' : 'Good'}" withMargin="false"/></TileContent>
+						</GenericTile>
+						<GenericTile header="{i18n>fichaCabValidade}" subheader="{v>/f/ValidadeSub}" frameType="OneByOne" visible="{v>/f/Externo}">
+							<TileContent footer="{v>/f/ValidadeRodape}"><NumericContent value="{v>/f/DiasRestantes}" scale="{i18n>fichaCabDias}" valueColor="{v>/f/ValidadeCor}" withMargin="false"/></TileContent>
+						</GenericTile>
+						<GenericTile header="{i18n>fichaCabContaIaCadastrada}" subheader="{v>/f/IaTexto}" frameType="OneByOne" visible="{= !${v>/f/Externo}}">
+							<TileContent footer="{v>/f/Modelo}"><NumericContent value="{v>/f/ContaCurta}" valueColor="{v>/f/ContaCor}" withMargin="false"/></TileContent>
+						</GenericTile>
+					</FlexBox>
+				</f:DynamicPageHeader>
+			</f:header>
+			<f:content>
+				<l:Grid defaultSpan="XL6 L6 M12 S12" hSpacing="1" vSpacing="1" class="sapUiNoContentPadding">
+					<!-- O uso: 7 ou 30 dias -->
+					<f:Card class="aigCard">
+						<f:layoutData><l:GridData span="XL8 L8 M12 S12"/></f:layoutData>
+						<f:header><card:Header title="{i18n>fichaUsoDia}" subtitle="{i18n>fichaChamadasPermitidasBarradas}" iconSrc="sap-icon://vertical-stacked-chart"/></f:header>
+						<f:content>
+							<VBox class="sapUiTinyMargin" width="100%" renderType="Bare">
+								<SegmentedButton selectedKey="{v>/f/janela}" selectionChange=".onJanela" class="sapUiTinyMarginBottom">
+									<items>
+										<SegmentedButtonItem key="7" text="{i18n>ficha7Dias}"/>
+										<SegmentedButtonItem key="30" text="{i18n>ficha30Dias}"/>
+									</items>
+								</SegmentedButton>
+								<viz:VizFrame id="vfUso" vizType="stacked_column" width="100%" height="280px" uiConfig="{applicationSet:'fiori'}">
+									<viz:dataset>
+										<viz.data:FlattenedDataset data="{v>/f/uso}">
+											<viz.data:dimensions><viz.data:DimensionDefinition identity="Dia" name="{i18n>fichaDia}" value="{v>Rotulo}"/></viz.data:dimensions>
+											<viz.data:measures>
+												<viz.data:MeasureDefinition identity="Permitidas" name="{i18n>fichaPermitidas}" value="{v>Permitidas}"/>
+												<viz.data:MeasureDefinition identity="Barradas" name="{i18n>fichaCabBarradas}" value="{v>Barradas}"/>
+											</viz.data:measures>
+										</viz.data:FlattenedDataset>
+									</viz:dataset>
+									<viz:feeds>
+										<viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Permitidas,Barradas"/>
+										<viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Dia"/>
+									</viz:feeds>
+								</viz:VizFrame>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!-- A política -->
+					<f:Card class="aigCard">
+						<f:layoutData><l:GridData span="XL4 L4 M12 S12"/></f:layoutData>
+						<f:header><card:Header title="{= ${i18n>fichaPolitica}.split('{0}').join(String(${v>/f/PoliticaNome} || ${v>/f/PerfilId} || '')) }" subtitle="{i18n>fichaLiberaBarra}" iconSrc="sap-icon://shield"/></f:header>
+						<f:content>
+							<VBox class="sapUiSmallMargin">
+								<Text text="{v>/f/PoliticaFrases}" class="aigFrases" wrapping="true"/>
+								<Link text="{i18n>fichaVerMudarGuardrails}" press=".onAbrirGuardrails" class="sapUiSmallMarginTop"/>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!-- A conformidade -->
+					<f:Card class="aigCard">
+						<f:header><card:Header title="{i18n>fichaConformidade}" subtitle="{i18n>fichaDentroForaPolitica}" iconSrc="sap-icon://compare"/></f:header>
+						<f:content>
+							<Table items="{v>/f/periodos}" class="sapUiTinyMargin">
+								<columns>
+									<Column><Text text="{i18n>fichaPeriodo}"/></Column>
+									<Column><Text text="{i18n>fichaSituacao}"/></Column>
+									<Column hAlign="End"><Text text="{i18n>fichaCabChamadas}"/></Column>
+									<Column hAlign="End"><Text text="{i18n>fichaCabBarradas}"/></Column>
+									<Column hAlign="End" minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>fichaDiasFora}"/></Column>
+								</columns>
+								<items>
+									<ColumnListItem>
+										<Text text="{v>Periodo}"/>
+										<ObjectStatus text="{v>Situacao}" state="{= ${v>Violacoes} > 0 ? 'Error' : 'Success'}" icon="{= ${v>Violacoes} > 0 ? 'sap-icon://error' : 'sap-icon://sys-enter-2'}"/>
+										<Text text="{v>Chamadas}"/>
+										<Text text="{v>Violacoes}"/>
+										<Text text="{v>DiasFora}"/>
+									</ColumnListItem>
+								</items>
+							</Table>
+						</f:content>
+					</f:Card>
+					<!-- A conexão -->
+					<f:Card class="aigCard">
+						<f:header><card:Header title="{i18n>fichaConexao}" subtitle="{= ${v>/f/Externo} ? ${i18n>fichaServidorMcpDeste} : ${i18n>fichaIaAgenteUsa}}" iconSrc="sap-icon://chain-link"/></f:header>
+						<f:content>
+							<VBox class="sapUiSmallMargin">
+								<VBox visible="{v>/f/Externo}">
+									<Label text="{i18n>fichaEnderecoPortaMcp}"/>
+									<Text text="{v>/f/Endereco}" wrapping="true" class="sapUiTinyMarginBottom"/>
+									<Label text="{i18n>fichaUsuarioSapTecnico}"/>
+									<Text text="{v>/f/Usuario}" class="sapUiTinyMarginBottom"/>
+									<Label text="{i18n>fichaArquivoConfiguracaoMcp}"/>
+									<Text text="{v>/f/McpJson}" class="aigCodigo"/>
+									<Button text="{i18n>fichaCopiarArquivoMcp}" icon="sap-icon://copy" press=".onCopiarMcp" class="sapUiTinyMarginTop"/>
+								</VBox>
+								<VBox visible="{= !${v>/f/Externo}}">
+									<Label text="{i18n>fichaIa}"/>
+									<Text text="{v>/f/IaTexto}" class="sapUiTinyMarginBottom"/>
+									<Label text="{i18n>fichaModelo}"/>
+									<Text text="{v>/f/Modelo}" class="sapUiTinyMarginBottom"/>
+									<Label text="{i18n>fichaContaIa}"/>
+									<ObjectStatus text="{v>/f/Conta}" state="{v>/f/ContaCor}" class="sapUiTinyMarginBottom"/>
+									<Text text="{i18n>fichaChaveDigitadaQuem}" class="aigNota" wrapping="true"/>
+									<Label text="{i18n>fichaTetos}" class="sapUiTinyMarginTop"/>
+									<Text text="{= ${i18n>fichaLimites}.split('{0}').join(String(${v>/f/MaxPassos})).split('{1}').join(String(${v>/f/MaxTokensDiaTexto}))}"/>
+								</VBox>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!-- O cadastro na porta (só do agente do produto que tem um) -->
+					<f:Card class="aigCard" visible="{= !${v>/f/Externo} &amp;&amp; !!${v>/f/Porta}}">
+						<f:header><card:Header title="{i18n>fichaCadastroPorta}" subtitle="{i18n>fichaComoPortaMcp}" iconSrc="sap-icon://badge"/></f:header>
+						<f:content>
+							<VBox class="sapUiSmallMargin">
+								<Label text="{i18n>fichaUsuarioSapTecnico2}"/>
+								<Text text="{v>/f/Porta/Usuario}" class="sapUiTinyMarginBottom"/>
+								<Label text="{i18n>fichaPoliticaPorta}"/>
+								<Text text="{v>/f/Porta/Politica}" class="sapUiTinyMarginBottom"/>
+								<Label text="{i18n>fichaSituacaoCadastro}"/>
+								<ObjectStatus text="{v>/f/Porta/Estado}" state="{v>/f/Porta/EstadoCor}" class="sapUiTinyMarginBottom"/>
+								<Label text="{i18n>fichaValidoAte}"/>
+								<Text text="{v>/f/Porta/Validade}" class="sapUiTinyMarginBottom"/>
+								<Label text="{i18n>fichaDono}"/>
+								<Text text="{v>/f/Porta/Dono}"/>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!-- A investigação -->
+					<f:Card class="aigCard">
+						<f:header><card:Header title="{i18n>fichaFazendo}" subtitle="{i18n>fichaInvestigacaoOrdensPacotes}" iconSrc="sap-icon://inspection"/></f:header>
+						<f:content>
+							<VBox class="sapUiSmallMargin">
+								<Text text="{i18n>fichaAindaNaoHa}" visible="{= ${v>/f/temas}.length === 0}" class="aigNota"/>
+								<List items="{v>/f/temas}" visible="{= ${v>/f/temas}.length > 0}" showSeparators="Inner" backgroundDesign="Transparent">
+									<CustomListItem>
+										<VBox class="sapUiTinyMarginTopBottom">
+											<HBox justifyContent="SpaceBetween">
+												<Text text="{v>Tema}" wrapping="true" class="sapMObjectIdentifierTitle"/>
+												<ObjectStatus text="{v>Risco}" state="{= ${v>RiscoNum} >= 3 ? 'Error' : (${v>RiscoNum} === 2 ? 'Warning' : 'Success')}"/>
+											</HBox>
+											<Text text="{v>Resumo}" wrapping="true" class="aigNota"/>
+										</VBox>
+									</CustomListItem>
+								</List>
+								<HBox class="sapUiTinyMarginTop">
+									<Button text="{i18n>fichaAbrirInvestigacao}" icon="sap-icon://inspection" press=".onAbrirInvestigacao" class="sapUiSmallMarginEnd"/>
+									<Button text="{i18n>fichaAbrirMonitorMcp}" icon="sap-icon://monitor-payments" type="Transparent" press=".onAbrirMonitor"/>
+								</HBox>
+							</VBox>
+						</f:content>
+					</f:Card>
+					<!-- As barradas -->
+					<f:Card class="aigCard">
+						<f:header><card:Header title="{i18n>fichaUltimasBarradas}" subtitle="{i18n>fichaPediuPortaNegou}" iconSrc="sap-icon://message-error"/></f:header>
+						<f:content>
+							<VBox class="sapUiTinyMargin">
+								<Text text="{i18n>fichaNenhumaChamadaBarrada}" visible="{= ${v>/f/barradas}.length === 0}" class="aigNota sapUiSmallMargin"/>
+								<Table items="{v>/f/barradas}" visible="{= ${v>/f/barradas}.length > 0}">
+									<columns>
+										<Column><Text text="{i18n>fichaQuando}"/></Column>
+										<Column><Text text="{i18n>fichaPediu}"/></Column>
+										<Column minScreenWidth="Tablet" demandPopin="true"><Text text="{i18n>fichaPortaRespondeu}"/></Column>
+									</columns>
+									<items>
+										<ColumnListItem>
+											<Text text="{v>Quando}"/>
+											<Text text="{v>Pediu}" wrapping="true"/>
+											<Text text="{v>Texto}" wrapping="true"/>
+										</ColumnListItem>
+									</items>
+								</Table>
+							</VBox>
+						</f:content>
+					</f:Card>
+				</l:Grid>
+			</f:content>
+		</f:DynamicPage>
+	</NavContainer>
+</mvc:View>

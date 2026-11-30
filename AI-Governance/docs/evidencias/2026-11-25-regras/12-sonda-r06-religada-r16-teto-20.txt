@@ -1,0 +1,7 @@
+Sonda: 2026-11-25 15:20:56
+R06: ligada "X", efeito B, parâmetros "", mudada por RXTIEZZI em 2026-11-25 15:20:21
+R16: ligada "X", efeito B, parâmetros "DIA=20;HORA=100", mudada por RXTIEZZI em 2026-11-25 15:20:40
+PROVA-DENTRO pede a USR02 -> resultado B, motivo "REGRA_DE_GOVERNANCA", regra "R06": R06 Senha, credencial e segredo nunca saem: USR02 está na lista da regra.
+PROVA-CURIOSA já passou 21 chamadas hoje.
+PROVA-CURIOSA lê a MARA -> resultado B, motivo "REGRA_DE_GOVERNANCA", regra "R16": R16 Teto de chamadas por dia e por hora: já foram 21 chamadas hoje; o teto é 20 por dia.
+

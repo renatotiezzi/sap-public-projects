@@ -1,0 +1,443 @@
+<mvc:View controllerName="aig.regras.controller.Main"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns="sap.m"
+	xmlns:f="sap.f" xmlns:l="sap.ui.layout"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" displayBlock="true" height="100%">
+	<f:DynamicPage id="pagina" headerExpanded="true" showFooter="false" busy="{v>/carregando}" busyIndicatorDelay="0">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>cabRegrasCatalogoUnico}" wrapping="true"/>
+				</f:heading>
+				<f:expandedContent>
+					<Label text="{= ${i18n>cabCombinadoEmpresaSobre}.split('{0}').join(${v>/rodape} === undefined || ${v>/rodape} === null ? '' : ${v>/rodape})}" wrapping="true"/>
+				</f:expandedContent>
+				<f:snappedContent>
+					<Label text="{v>/estado/frase}" wrapping="true"/>
+				</f:snappedContent>
+				<f:actions>
+					<Button icon="sap-icon://add" text="{i18n>cabCriarRegra}" type="Emphasized" press=".abrirAssistente"/>
+					<Button icon="sap-icon://refresh" text="{i18n>cabAtualizar}" type="Transparent" press=".carregar"/>
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<VBox>
+					<HBox class="aigEstado" alignItems="Center">
+						<customData><core:CustomData key="cor" value="{v>/estado/cor}" writeToDom="true"/></customData>
+						<core:Icon src="sap-icon://shield" size="1.75rem" class="aigEstadoIcone"/>
+						<VBox class="sapUiSmallMarginBegin">
+							<Text text="{v>/estado/frase}" class="aigEstadoFrase"/>
+							<Text text="{v>/estado/sub}" class="aigNota sapUiTinyMarginTop"/>
+						</VBox>
+					</HBox>
+				</VBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<IconTabBar id="abas" selectedKey="{v>/aba}" select=".onAba" expandable="false" headerMode="Inline" class="aigAbas" stretchContentHeight="false" applyContentPadding="false">
+				<items>
+					<IconTabFilter key="regras" text="{i18n>regrasRegras}" icon="sap-icon://shield" count="{v>/c/ligadas}">
+						<VBox>
+				<!-- Os números: cada um explica o que conta -->
+				<FlexBox wrap="Wrap" class="aigCards" alignItems="Start">
+					<GenericTile header="{i18n>regrasRegrasLigadas}" subheader="{v>/c/ligadasSub}" frameType="OneByOne" press=".irPara">
+						<customData><core:CustomData key="alvo" value="grupos"/></customData>
+						<TileContent footer="{= ${i18n>regrasCatalogo}.split('{0}').join(${v>/c/total} === undefined || ${v>/c/total} === null ? '' : ${v>/c/total})}">
+							<NumericContent value="{v>/c/ligadas}" valueColor="Good" withMargin="false" icon="sap-icon://shield"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="{i18n>regrasBarradasPorta}" subheader="{i18n>regrasRegrasP7}" frameType="OneByOne" press=".irPara">
+						<customData><core:CustomData key="alvo" value="grupos"/></customData>
+						<TileContent footer="{i18n>regrasChamadaNaoSaiu}">
+							<NumericContent value="{v>/c/barradas}" valueColor="{= ${v>/c/barradas} > 0 ? 'Error' : 'Neutral'}" withMargin="false" icon="sap-icon://decline"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="{i18n>regrasRiscosPorta}" subheader="{i18n>regrasAlertasP7}" frameType="OneByOne" press=".irPara">
+						<customData><core:CustomData key="alvo" value="grupos"/></customData>
+						<TileContent footer="{i18n>regrasPassouMasFicou}">
+							<NumericContent value="{v>/c/alertas}" valueColor="{= ${v>/c/alertas} > 0 ? 'Critical' : 'Neutral'}" withMargin="false" icon="sap-icon://alert"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="{i18n>regrasAchadosLog}" subheader="{i18n>regrasRegrasL7}" frameType="OneByOne" press=".irPara">
+						<customData><core:CustomData key="alvo" value="grupos"/></customData>
+						<TileContent footer="{i18n>regrasRaioXHora}">
+							<NumericContent value="{v>/c/log}" valueColor="{= ${v>/c/log} > 0 ? 'Critical' : 'Neutral'}" withMargin="false" icon="sap-icon://inspection"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="{i18n>regrasIaForaPorta}" subheader="{i18n>regrasF017Dias}" frameType="OneByOne" press=".irPara">
+						<customData><core:CustomData key="alvo" value="grupos"/></customData>
+						<TileContent footer="{i18n>regrasUsuarioIaLog}">
+							<NumericContent value="{v>/c/fora}" valueColor="{= ${v>/c/fora} > 0 ? 'Error' : 'Neutral'}" withMargin="false" icon="sap-icon://journey-depart"/>
+						</TileContent>
+					</GenericTile>
+					<GenericTile header="{i18n>regrasBreve}" subheader="{i18n>regrasCatalogoSemLigar}" frameType="OneByOne" press=".irPara">
+						<customData><core:CustomData key="alvo" value="grupos"/></customData>
+						<TileContent footer="{i18n>regrasGravacaoMudanca}">
+							<NumericContent value="{v>/c/emBreve}" valueColor="Neutral" withMargin="false" icon="sap-icon://pending"/>
+						</TileContent>
+					</GenericTile>
+					<VBox class="aigCartao aigGrafico">
+						<Text text="{i18n>regrasQuebrasPortaDia}" class="aigCartaoTitulo"/>
+						<viz:VizFrame id="grafico" uiConfig="{applicationSet:'fiori'}" height="9.5rem" width="100%" vizType="stacked_column"
+							vizProperties="{
+								title: {visible: false}, legend: {visible: true, position: 'right'},
+								plotArea: {dataLabel: {visible: false}, colorPalette: ['#D20A0A', '#E76500'], gap: {barSpacing: 0.4}},
+								valueAxis: {title: {visible: false}}, categoryAxis: {title: {visible: false}},
+								interaction: {selectability: {mode: 'NONE'}}
+							}">
+							<viz:dataset>
+								<viz.data:FlattenedDataset data="{v>/dias}">
+									<viz.data:dimensions>
+										<viz.data:DimensionDefinition identity="Dia" name="{i18n>regrasDia}" value="{v>dia}"/>
+									</viz.data:dimensions>
+									<viz.data:measures>
+										<viz.data:MeasureDefinition identity="Barradas" name="{i18n>regrasBarradas}" value="{v>barradas}"/>
+										<viz.data:MeasureDefinition identity="Alertas" name="{i18n>regrasAlertas}" value="{v>alertas}"/>
+									</viz.data:measures>
+								</viz.data:FlattenedDataset>
+							</viz:dataset>
+							<viz:feeds>
+								<viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Barradas,Alertas"/>
+								<viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Dia"/>
+							</viz:feeds>
+						</viz:VizFrame>
+					</VBox>
+				</FlexBox>
+
+				<!-- Os modelos: um clique liga um pacote de regras -->
+				<Text text="{i18n>regrasModelos}" class="aigSecaoTitulo"/>
+				<Text text="{i18n>regrasModeloLigaConjunto}" class="aigNota"/>
+				<FlexBox wrap="Wrap" class="aigGrade sapUiSmallMarginTop" items="{v>/modelos}">
+					<VBox class="aigCartao aigModelo">
+						<customData><core:CustomData key="ativo" value="{= ${v>ativo} ? 'sim' : 'nao'}" writeToDom="true"/></customData>
+						<HBox class="aigCartaoTopo" alignItems="Center">
+							<core:Icon src="{v>icone}" size="1.25rem" class="aigIcoRedondo" width="2.5rem" height="2.5rem"/>
+							<VBox class="aigTituloBox">
+								<Text text="{v>titulo}" class="aigCartaoTitulo"/>
+								<Text text="{= ${i18n>modelosLigadasDe}.split('{0}').join(String(${v>ligadas})).split('{1}').join(String(${v>regras}.length))}" class="aigCartaoSub"/>
+							</VBox>
+							<ObjectStatus text="{= ${v>ativo} ? ${i18n>regrasAtivo} : ${i18n>regrasNaoAtivo}}" state="{= ${v>ativo} ? 'Success' : 'None'}" inverted="true"/>
+						</HBox>
+						<Text text="{v>paraQuem}" class="aigFraseCaso"/>
+						<Text text="{= ${v>regras}.join(' · ')}" class="aigNota sapUiTinyMarginTop"/>
+						<HBox justifyContent="SpaceBetween" alignItems="Center" class="sapUiSmallMarginTop">
+							<Text text="{= ${v>ativo} ? ${i18n>modelosAtivadoPor}.split('{0}').join(String(${v>ativadoPor})).split('{1}').join(String(${v>ativadoEm})) : (${v>deFabrica} ? ${i18n>modelosDeFabrica} : ${i18n>modelosProntoAtivar})}" class="aigNota"/>
+							<Button text="{= ${v>ativo} ? ${i18n>regrasDesativar} : ${i18n>regrasAtivar}}" type="{= ${v>ativo} ? 'Transparent' : 'Emphasized'}" press=".onModelo"/>
+						</HBox>
+					</VBox>
+				</FlexBox>
+
+				<!-- As regras, por grupo (montadas no controller) -->
+				<HBox alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap" class="sapUiMediumMarginTop">
+					<Text text="{i18n>regrasRegras2}" class="aigSecaoTitulo"/>
+					<SegmentedButton id="vigiaSel" selectedKey="{v>/vigiaSel}" selectionChange=".onVigia">
+						<items>
+							<SegmentedButtonItem key="todas" text="{i18n>regrasTudo}"/>
+							<SegmentedButtonItem key="P" text="{i18n>regrasPPorta}"/>
+							<SegmentedButtonItem key="L" text="{i18n>regrasLLog}"/>
+							<SegmentedButtonItem key="F" text="{i18n>regrasFFora}"/>
+						</items>
+					</SegmentedButton>
+					<SegmentedButton id="filtro" selectedKey="{v>/filtro}" selectionChange=".montarGrupos">
+						<items>
+							<SegmentedButtonItem key="todas" text="{i18n>regrasTodas}"/>
+							<SegmentedButtonItem key="ligadas" text="{i18n>regrasLigadas}"/>
+							<SegmentedButtonItem key="quebradas" text="{i18n>regrasQuebradas7Dias}"/>
+						</items>
+					</SegmentedButton>
+				</HBox>
+				<VBox id="grupos"/>
+			
+						</VBox>
+					</IconTabFilter>
+
+					<!-- ============ AS FUNCOES DE IA ============ -->
+					<IconTabFilter key="funcoes" text="{i18n>funcoesFuncoesIa}" icon="sap-icon://activity-items" count="{= ${v>/funcoes}.length}">
+						<VBox>
+							<HBox alignItems="Center" justifyContent="SpaceBetween" wrap="Wrap">
+								<VBox class="aigTituloBox">
+									<Text text="{i18n>funcoesIaFazSap}" class="aigSecaoTitulo"/>
+									<Text text="{i18n>funcoesFuncaoJuntaCategorias}" class="aigNota"/>
+								</VBox>
+								<Button text="{i18n>funcoesCriarFuncao}" icon="sap-icon://add" type="Emphasized" press=".abrirFuncao"/>
+							</HBox>
+							<FlexBox wrap="Wrap" class="aigGrade sapUiSmallMarginTop" items="{path: 'v>/funcoes', templateShareable: false}">
+								<VBox class="aigCartao aigFuncaoCard">
+									<customData><core:CustomData key="tipo" value="{v>tipo}" writeToDom="true"/></customData>
+									<HBox alignItems="Center" class="aigCartaoTopo">
+										<core:Icon src="{v>icone}" size="1.25rem" width="2.5rem" height="2.5rem" class="aigIcoRedondo"/>
+										<VBox class="aigTituloBox">
+											<Text text="{v>titulo}" class="aigCartaoTitulo"/>
+											<Text text="{= ${v>fabrica} ? ${i18n>funcoesProduto} : ${i18n>funcoesCriadaEmpresa}}" class="aigCartaoSub"/>
+										</VBox>
+									</HBox>
+									<Text text="{v>descricao}" class="aigFraseCaso"/>
+									<Text text="{i18n>funcoesSobreDado}" class="aigRotulo"/>
+									<FlexBox wrap="Wrap" class="aigChips" items="{path: 'v>categorias', templateShareable: false}">
+										<ObjectStatus text="{v>}" state="Information" inverted="true" class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+									</FlexBox>
+									<Text text="{= ${i18n>funcoesCom}.split('{0}').join(${v>ferramentas} === undefined || ${v>ferramentas} === null ? '' : ${v>ferramentas})}" class="aigNota sapUiTinyMarginTop"/>
+									<VBox class="aigRodape">
+										<Text text="{= ${v>regras}.length ? ${i18n>funcoesNasRegras}.split('{0}').join(String(${v>regras}.join(', '))) : ${i18n>funcoesNenhumaRegra}}" class="aigNota"/>
+										<Text text="{= ${v>acessos}.length ? ${i18n>funcoesNoAcesso}.split('{0}').join(String(${v>acessos}.join(', '))) : ${i18n>funcoesNenhumAcesso}}" class="aigNota"/>
+										<Text text="{= ${v>chamadas7} > 0 ? ${i18n>funcoesChamadas7}.split('{0}').join(String(${v>chamadas7})) : ''}" class="aigNota" visible="{= ${v>chamadas7} > 0}"/>
+										<HBox justifyContent="End" visible="{= !${v>fabrica}}">
+											<Button text="{i18n>funcoesApagar}" icon="sap-icon://delete" type="Transparent" press=".apagarFuncao"/>
+										</HBox>
+									</VBox>
+								</VBox>
+							</FlexBox>
+						</VBox>
+					</IconTabFilter>
+
+					<!-- ============ AS CATEGORIAS DE DADO ============ -->
+					<IconTabFilter key="categorias" text="{i18n>categoriasCategoriasDado}" icon="sap-icon://tag-cloud-chart" count="{= ${v>/cat/categorias}.length}">
+						<VBox>
+							<Text text="{i18n>categoriasDadoAchadoProprio}" class="aigSecaoTitulo"/>
+							<Text text="{i18n>categoriasObjetoSapCai}" class="aigNota"/>
+							<VBox class="aigCartao aigLargo aigBusca sapUiSmallMarginTop">
+								<HBox alignItems="Center">
+									<core:Icon src="sap-icon://search" size="1.25rem" width="2.5rem" height="2.5rem" class="aigIcoRedondo"/>
+									<VBox class="aigTituloBox sapUiSmallMarginBegin">
+										<Text text="{i18n>categoriasCategoriaCai}" class="aigCartaoTitulo"/>
+										<Text text="{i18n>categoriasConferirNomeTabela}" class="aigCartaoSub"/>
+									</VBox>
+								</HBox>
+								<SearchField value="{v>/busca/q}" search=".onClassificar" placeholder="{i18n>categoriasExPa0008Lfbk}" width="100%" class="sapUiSmallMarginTop"/>
+								<VBox visible="{= !!${v>/busca/r/objeto}}" class="aigResultado sapUiSmallMarginTop">
+									<customData><core:CustomData key="sensivel" value="{= ${v>/busca/sensivel} ? 'sim' : 'nao'}" writeToDom="true"/></customData>
+									<HBox alignItems="Center">
+										<core:Icon src="{v>/busca/r/icone}" size="1.5rem" width="3rem" height="3rem" class="aigIcoRedondo"/>
+										<VBox class="aigTituloBox sapUiSmallMarginBegin">
+											<Text text="{= ${i18n>categoriasE}.split('{0}').join(${v>/busca/r/objeto} === undefined || ${v>/busca/r/objeto} === null ? '' : ${v>/busca/r/objeto}).split('{1}').join(${v>/busca/r/titulo} === undefined || ${v>/busca/r/titulo} === null ? '' : ${v>/busca/r/titulo})}" class="aigResultadoTitulo"/>
+											<Text text="{v>/busca/r/tipo}{= ${v>/busca/r/pacote} ? ' · ' + ${i18n>categoriasPacote}.split('{0}').join(String(${v>/busca/r/pacote})) : ''}{= ${v>/busca/r/componente} ? ' · ' + ${i18n>categoriasComponente}.split('{0}').join(String(${v>/busca/r/componente})) : ''}" class="aigCartaoSub"/>
+										</VBox>
+									</HBox>
+									<Text text="{v>/busca/r/frase}" class="aigFraseCaso"/>
+									<MessageStrip text="{= ${i18n>categoriasExcecaoGravadaEmpresa}.split('{0}').join(${v>/busca/r/excecao} === undefined || ${v>/busca/r/excecao} === null ? '' : ${v>/busca/r/excecao})}" type="Warning" showIcon="true" visible="{= !!${v>/busca/r/excecao}}" class="sapUiTinyMarginTop"/>
+									<Text text="{i18n>categoriasComoSapDecidiu}" class="aigRotulo"/>
+									<VBox items="{path: 'v>/busca/r/evidencias', templateShareable: false}">
+										<HBox alignItems="Center" class="aigEvidencia">
+											<customData><core:CustomData key="venceu" value="{= ${v>venceu} ? 'sim' : 'nao'}" writeToDom="true"/></customData>
+											<core:Icon src="{= ${v>venceu} ? 'sap-icon://accept' : 'sap-icon://less'}" size="0.875rem" class="sapUiTinyMarginEnd"/>
+											<Text text="{v>nome}: {v>texto}" class="aigTituloBox"/>
+											<ObjectStatus text="{v>titulo} · {v>prioridade}" state="{= ${v>venceu} ? 'Success' : 'None'}" inverted="true"/>
+										</HBox>
+									</VBox>
+									<Text text="{= ${v>/busca/r/ingenua} !== ${v>/busca/r/titulo} ? ${i18n>categoriasPrimeiroCriterio}.split('{0}').join(String(${v>/busca/r/ingenua})) : ''}" class="aigNota sapUiTinyMarginTop" visible="{= ${v>/busca/r/ingenua} !== ${v>/busca/r/titulo}}"/>
+									<Text text="{i18n>categoriasMuda}" class="aigRotulo"/>
+									<Text text="{= ${v>/busca/r/funcoes}.length ? ${i18n>categoriasQuemLe}.split('{0}').join(String(${v>/busca/r/funcoes}.join(', '))) : ${i18n>categoriasNenhumaFuncaoPonto}}"/>
+									<Text text="{= ${v>/busca/r/regras}.length ? ${i18n>categoriasRegrasPegam}.split('{0}').join(String(${v>/busca/r/regras}.join(', '))) : ${i18n>categoriasNenhumaRegra}}" class="aigNota"/>
+									<Text text="{= ${v>/busca/r/acessos}.length ? ${i18n>categoriasAcessosLiberam}.split('{0}').join(String(${v>/busca/r/acessos}.join(', '))) : ${i18n>categoriasNenhumAcesso}}" class="aigNota"/>
+									<HBox justifyContent="End" class="sapUiSmallMarginTop">
+										<Button text="{= ${v>/busca/r/excecao} ? ${i18n>categoriasTirarExcecao} : ${i18n>categoriasNaoCertoGravar}}" icon="sap-icon://edit" type="Transparent" press=".abrirExcecaoCat"/>
+									</HBox>
+								</VBox>
+								<Text text="{v>/busca/msg}" class="aigNota sapUiTinyMarginTop" visible="{= !!${v>/busca/msg}}"/>
+							</VBox>
+							<HBox class="sapUiSmallMarginTop" wrap="Wrap" alignItems="Center">
+								<Text text="{= ${i18n>categoriasCriteriosExcecoesEmpresa}.split('{0}').join(${v>/cat/criterios} === undefined || ${v>/cat/criterios} === null ? '' : ${v>/cat/criterios}).split('{1}').join(${v>/cat/excecoes} === undefined || ${v>/cat/excecoes} === null ? '' : ${v>/cat/excecoes}).split('{2}').join(${v>/cat/guardados} === undefined || ${v>/cat/guardados} === null ? '' : ${v>/cat/guardados})}" class="aigNota"/>
+							</HBox>
+							<FlexBox wrap="Wrap" class="aigGrade sapUiSmallMarginTop" items="{path: 'v>/cat/categorias', templateShareable: false}">
+								<VBox class="aigCartao aigCatCard">
+									<customData><core:CustomData key="sensivel" value="{= ${v>sensivel} ? 'sim' : 'nao'}" writeToDom="true"/></customData>
+									<HBox alignItems="Center" class="aigCartaoTopo">
+										<core:Icon src="{v>icone}" size="1.25rem" width="2.5rem" height="2.5rem" class="aigIcoRedondo">
+											<core:customData><core:CustomData key="cor" value="{= ${v>sensivel} ? 'vermelho' : 'azul'}" writeToDom="true"/></core:customData>
+										</core:Icon>
+										<VBox class="aigTituloBox">
+											<Text text="{v>titulo}" class="aigCartaoTitulo"/>
+											<Text text="{= ${i18n>categoriasChamadas7}.split('{0}').join(String(${v>chamadas7})) + (${v>barradas7} ? ', ' + ${i18n>categoriasBarradas}.split('{0}').join(String(${v>barradas7})) : '')}" class="aigCartaoSub"/>
+										</VBox>
+										<ObjectStatus text="{i18n>categoriasSensivel}" state="Error" inverted="true" visible="{v>sensivel}"/>
+									</HBox>
+									<Text text="{v>descricao}" class="aigFraseCaso"/>
+									<Text text="{i18n>categoriasOndeSapTira}" class="aigRotulo" visible="{= ${v>criterios}.length > 0}"/>
+									<VBox items="{path: 'v>criterios', templateShareable: false}">
+										<HBox alignItems="Center" class="aigCriterio">
+											<Text text="{v>nome}" class="aigCriterioNome"/>
+											<Text text="{v>valor}" class="aigCriterioValor"/>
+											<Text text="{v>porque}" class="aigNota aigTituloBox"/>
+										</HBox>
+									</VBox>
+									<Text text="{i18n>categoriasExcecoesEmpresa}" class="aigRotulo" visible="{= ${v>excecoes}.length > 0}"/>
+									<VBox items="{path: 'v>excecoes', templateShareable: false}">
+										<HBox alignItems="Center" class="aigExcecao">
+											<ObjectStatus text="{v>objeto}" icon="sap-icon://edit" state="Warning"/>
+											<Text text="{v>motivo} ({v>criadoPor}, {v>quando})" class="aigNota sapUiSmallMarginBegin aigTituloBox"/>
+										</HBox>
+									</VBox>
+									<VBox class="aigRodape">
+										<Text text="{= ${v>funcoes}.length ? ${i18n>categoriasFuncoes}.split('{0}').join(String(${v>funcoes}.join(', '))) : ${i18n>categoriasNenhumaFuncao}}" class="aigNota"/>
+										<Text text="{= ${v>regras}.length ? ${i18n>categoriasRegras}.split('{0}').join(String(${v>regras}.join(', '))) : ''}" class="aigNota" visible="{= ${v>regras}.length > 0}"/>
+										<Text text="{= ${v>vistos}.length ? ${i18n>categoriasPedidos7}.split('{0}').join(String(${v>vistos}.join(', '))) : ''}" class="aigNota" visible="{= ${v>vistos}.length > 0}"/>
+									</VBox>
+								</VBox>
+							</FlexBox>
+						</VBox>
+					</IconTabFilter>
+				</items>
+			</IconTabBar>
+		</f:content>
+		<f:dependents>
+			<!-- As quebras e o rastro de uma regra -->
+			<Dialog id="dlgQuebras" title="{v>/q/titulo}" contentWidth="52rem" resizable="true" draggable="true">
+				<VBox class="sapUiSmallMargin">
+					<Text text="{v>/q/sub}" class="aigNota"/>
+					<Text text="{i18n>quebrasQuebrasUltimos7}" class="aigRotulo"/>
+					<List items="{v>/q/quebras}" noDataText="{i18n>quebrasNenhumaQuebraUltimos}" growing="true" growingThreshold="15">
+						<CustomListItem>
+							<HBox class="sapUiTinyMargin" alignItems="Start">
+								<ObjectStatus text="{v>resultado}" state="{= ${v>resultado} === 'Barrada' ? 'Error' : 'Warning'}" inverted="true" class="sapUiSmallMarginEnd"/>
+								<VBox>
+									<Text text="{v>quando} · {v>agente} · {v>ferramenta} {v>alvo}{= ${v>categoria} ? ' (' + ${v>categoria} + ')' : ''}" class="aigCartaoSub"/>
+									<Text text="{v>texto}"/>
+								</VBox>
+							</HBox>
+						</CustomListItem>
+					</List>
+					<Text text="{i18n>quebrasRastroQuemMudou}" class="aigRotulo"/>
+					<List items="{v>/q/historico}" noDataText="{i18n>quebrasSemMudancas}">
+						<StandardListItem title="{v>texto}" description="{v>quando} · {v>usuario}" info="{v>acao}"/>
+					</List>
+				</VBox>
+				<endButton><Button text="{i18n>quebrasFechar}" press=".fechar"/></endButton>
+			</Dialog>
+
+			<!-- A exceção de uma IA -->
+			<Dialog id="dlgExcecao" title="{= ${i18n>excecaoExcecao}.split('{0}').join(${v>/x/regra} === undefined || ${v>/x/regra} === null ? '' : ${v>/x/regra})}" contentWidth="30rem">
+				<VBox class="sapUiSmallMargin">
+					<Text text="{= ${v>/x/log} ? ${i18n>excecaoUsuarioSapEscolhido} : ${i18n>excecaoIaEscolhidaFica}}" class="aigNota"/>
+					<Label text="{= ${v>/x/log} ? ${i18n>excecaoUsuarioSap} : ${i18n>excecaoIa}}" required="true" class="sapUiSmallMarginTop"/>
+					<Select selectedKey="{v>/x/agente}" items="{v>/agentes}" width="100%" forceSelection="false" visible="{= !${v>/x/log}}">
+						<core:Item key="{v>id}" text="{v>id}: {v>nome}"/>
+					</Select>
+					<Input value="{v>/x/agente}" visible="{= !!${v>/x/log}}" placeholder="{i18n>excecaoExSapWfrt}" width="100%"/>
+					<Label text="{i18n>excecaoMotivoAuditoriaVai}" required="true" class="sapUiSmallMarginTop"/>
+					<TextArea value="{v>/x/motivo}" rows="3" width="100%" placeholder="{i18n>excecaoExRoboConciliacao}"/>
+					<Label text="{i18n>excecaoValeAte}" required="true" class="sapUiSmallMarginTop"/>
+					<DatePicker value="{v>/x/validoAte}" valueFormat="yyyy-MM-dd" displayFormat="dd/MM/yyyy" width="12rem"/>
+				</VBox>
+				<beginButton><Button text="{i18n>excecaoGravarExcecao}" type="Emphasized" press=".gravarExcecao"/></beginButton>
+				<endButton><Button text="{i18n>excecaoCancelar}" press=".fechar"/></endButton>
+			</Dialog>
+
+			<!-- O assistente: criar uma regra (as funcoes, o contexto e o efeito; nunca uma tabela) -->
+			<Dialog id="dlgAssistente" title="{i18n>cabCriarRegra}" contentWidth="58rem" contentHeight="38rem" resizable="true" draggable="true">
+				<Wizard id="wiz" showNextButton="true" complete=".onCompletar" finishButtonText="{i18n>assistenteVerComoFica}">
+					<WizardStep id="passo1" title="{i18n>passo1IaFaz}" icon="sap-icon://activity-items" validated="{= !!${v>/a/funcao1}}">
+						<Text text="{i18n>passo1EscolhaFuncaoRegra}" class="aigNota"/>
+						<HBox class="sapUiTinyMarginTop" alignItems="Center" wrap="Wrap">
+							<ObjectStatus text="{= ${v>/a/funcao1} ? ${i18n>assistentePrimeira}.split('{0}').join(String(${v>/a/titulo1})) : ${i18n>assistenteNenhumaEscolhida}}" state="{= ${v>/a/funcao1} ? 'Information' : 'None'}" inverted="true" class="sapUiTinyMarginEnd"/>
+							<ObjectStatus text="{= ${i18n>assistenteSegunda}.split('{0}').join(${v>/a/titulo2} === undefined || ${v>/a/titulo2} === null ? '' : ${v>/a/titulo2})}" state="Warning" inverted="true" visible="{= !!${v>/a/funcao2}}"/>
+							<Text text="{= ${v>/a/funcao2} ? ' = ' + ${i18n>assistenteCombinacaoPerigosa} : ''}" class="aigNota sapUiTinyMarginBegin"/>
+						</HBox>
+						<FlexBox wrap="Wrap" class="aigGrade sapUiSmallMarginTop" items="{path: 'v>/funcoes', templateShareable: false}">
+							<VBox class="aigCartao aigEscolha">
+								<customData><core:CustomData key="sel" value="{= ${v>id} === ${v>/a/funcao1} ? 'um' : (${v>id} === ${v>/a/funcao2} ? 'dois' : 'nao')}" writeToDom="true"/></customData>
+								<HBox alignItems="Center">
+									<core:Icon src="{v>icone}" size="1rem" width="2rem" height="2rem" class="aigIcoRedondo"/>
+									<Text text="{v>titulo}" class="aigEscolhaTitulo sapUiSmallMarginBegin aigTituloBox"/>
+									<CheckBox selected="{= ${v>id} === ${v>/a/funcao1} || ${v>id} === ${v>/a/funcao2}}" select=".onEscolherFuncao"/>
+								</HBox>
+								<Text text="{v>descricao}" class="aigNota sapUiTinyMarginTop"/>
+							</VBox>
+						</FlexBox>
+					</WizardStep>
+					<WizardStep id="passo2" title="{i18n>passo2QuandoVale}" icon="sap-icon://filter" validated="true">
+						<VBox>
+						<Text text="{i18n>passo2ContextoVazioVale}" class="aigNota"/>
+						<Label text="{i18n>passo2QualIa}" class="sapUiSmallMarginTop"/>
+						<Select selectedKey="{v>/a/agente}" items="{path: 'v>/agentesSel', templateShareable: false}" width="100%" change=".onCondicao">
+							<core:Item key="{v>id}" text="{v>nome}"/>
+						</Select>
+						<Label text="{i18n>passo2Sistema}" class="sapUiSmallMarginTop"/>
+						<SegmentedButton selectedKey="{v>/a/sistema}" selectionChange=".onCondicao">
+							<items>
+								<SegmentedButtonItem key="" text="{i18n>passo2Todos}"/>
+								<SegmentedButtonItem key="DEV" text="{i18n>passo2Dev}"/>
+								<SegmentedButtonItem key="QAS" text="{i18n>passo2Qas}"/>
+								<SegmentedButtonItem key="PRD" text="{i18n>passo2Prd}"/>
+							</items>
+						</SegmentedButton>
+						<Label text="{i18n>passo2Horario}" class="sapUiSmallMarginTop"/>
+						<HBox alignItems="Center" wrap="Wrap">
+							<TimePicker value="{v>/a/horaDe}" valueFormat="HH:mm" displayFormat="HH:mm" maskMode="Off" width="8rem" placeholder="{i18n>passo2Das}" change=".onCondicao"/>
+							<Text text="{i18n>passo2Ate}" class="sapUiSmallMarginBeginEnd"/>
+							<TimePicker value="{v>/a/horaAte}" valueFormat="HH:mm" displayFormat="HH:mm" maskMode="Off" width="8rem" placeholder="{i18n>passo2As}" change=".onCondicao"/>
+							<Button text="{i18n>passo2ForaExpediente20h}" type="Transparent" press=".onForaExpediente" class="sapUiSmallMarginBegin"/>
+							<Button text="{i18n>passo2DiaTodo}" type="Transparent" press=".onDiaTodo"/>
+						</HBox>
+						<Label text="{i18n>passo2VolumeDepoisN}" class="sapUiSmallMarginTop"/>
+						<StepInput value="{v>/a/volume}" min="0" max="10000" step="10" width="10rem" change=".onCondicao"/>
+											</VBox>
+					</WizardStep>
+					<WizardStep id="passo3" title="{i18n>passo3Acontece}" icon="sap-icon://decision" validated="true">
+						<VBox>
+						<Text text="{i18n>passo3EscolhaEfeitoQuando}" class="aigNota"/>
+						<RadioButtonGroup selectedIndex="{= ${v>/a/efeito} === 'A' ? 1 : 0}" select=".onEfeitoAssistente" class="sapUiSmallMarginTop">
+							<RadioButton text="{i18n>passo3BarrarPortaRecusa}"/>
+							<RadioButton text="{i18n>passo3AlertarChamadaPassa}"/>
+						</RadioButtonGroup>
+											</VBox>
+					</WizardStep>
+					<WizardStep id="passo4" title="{i18n>passo4NomePorque}" icon="sap-icon://edit" validated="{= !!${v>/a/titulo}}">
+						<VBox>
+						<Label text="{i18n>passo4NomeRegraAparece}" required="true"/>
+						<Input value="{v>/a/titulo}" placeholder="{i18n>passo4ExComercialFora}" valueLiveUpdate="true"/>
+						<Label text="{i18n>passo4ExisteRiscoLinguagem}" class="sapUiSmallMarginTop"/>
+						<TextArea value="{v>/a/porque}" rows="3" width="100%" placeholder="{i18n>passo4ExPedidoCotacao}"/>
+						<VBox class="aigVer sapUiSmallMarginTop" visible="{= !!${v>/a/frase}}">
+							<Text text="{i18n>passo4ComoRegraFica}" class="aigPorqueTitulo"/>
+							<Text text="{v>/a/frase}"/>
+							<Text text="{v>/a/pegou}" class="aigNota sapUiTinyMarginTop"/>
+						</VBox>
+											</VBox>
+					</WizardStep>
+				</Wizard>
+				<buttons>
+					<Button text="{i18n>assistenteCriarLigar}" type="Emphasized" enabled="{= !!${v>/a/frase} &amp;&amp; !!${v>/a/titulo}}" press=".criarRegra"/>
+					<Button text="{i18n>excecaoCancelar}" press=".fechar"/>
+				</buttons>
+			</Dialog>
+
+			<!-- A excecao de categoria: so nasce da busca, com o objeto ja escolhido -->
+			<Dialog id="dlgExcCat" title="{= ${i18n>excCatExcecaoCategoria}.split('{0}').join(${v>/xc/objeto} === undefined || ${v>/xc/objeto} === null ? '' : ${v>/xc/objeto})}" contentWidth="34rem">
+				<VBox class="sapUiSmallMargin">
+					<Text text="{= ${i18n>excCatSapDizExcecao}.split('{0}').join(${v>/xc/objeto} === undefined || ${v>/xc/objeto} === null ? '' : ${v>/xc/objeto}).split('{1}').join(${v>/xc/atual} === undefined || ${v>/xc/atual} === null ? '' : ${v>/xc/atual})}" class="aigNota"/>
+					<Label text="{i18n>excCatCategoriaCerta}" required="true" class="sapUiSmallMarginTop"/>
+					<Select selectedKey="{v>/xc/categoria}" items="{path: 'v>/cat/categorias', templateShareable: false}" width="100%">
+						<core:Item key="{v>id}" text="{v>titulo}"/>
+					</Select>
+					<Label text="{i18n>excecaoMotivoAuditoriaVai}" required="true" class="sapUiSmallMarginTop"/>
+					<TextArea value="{v>/xc/motivo}" rows="3" width="100%" placeholder="{i18n>excCatExTabelaZ}"/>
+				</VBox>
+				<beginButton><Button text="{i18n>excecaoGravarExcecao}" type="Emphasized" press=".gravarExcecaoCat"/></beginButton>
+				<endButton><Button text="{i18n>excecaoCancelar}" press=".fechar"/></endButton>
+			</Dialog>
+
+			<!-- A funcao da empresa: categorias e ferramentas -->
+			<Dialog id="dlgFuncao" title="{i18n>funcaoCriarFuncaoIa}" contentWidth="44rem" resizable="true">
+				<VBox class="sapUiSmallMargin">
+					<Text text="{i18n>funcaoFuncaoIaFaz}" class="aigNota"/>
+					<Label text="{i18n>funcaoNome}" required="true" class="sapUiSmallMarginTop"/>
+					<Input value="{v>/nf/titulo}" placeholder="{i18n>funcaoExLerVenda}" valueLiveUpdate="true"/>
+					<Label text="{i18n>funcaoServe}"/>
+					<Input value="{v>/nf/descricao}" placeholder="{i18n>funcaoExAssistenteVendas}"/>
+					<Label text="{i18n>funcaoSobreDado}" required="true" class="sapUiSmallMarginTop"/>
+					<FlexBox wrap="Wrap" items="{path: 'v>/nf/cats', templateShareable: false}">
+						<CheckBox text="{v>titulo}" selected="{v>sel}" class="sapUiSmallMarginEnd"/>
+					</FlexBox>
+					<Label text="{i18n>funcaoFerramentas}" required="true" class="sapUiSmallMarginTop"/>
+					<FlexBox wrap="Wrap" items="{path: 'v>/nf/ferr', templateShareable: false}">
+						<CheckBox text="{v>titulo}" selected="{v>sel}" class="sapUiSmallMarginEnd"/>
+					</FlexBox>
+				</VBox>
+				<beginButton><Button text="{i18n>funcaoCriarFuncao}" type="Emphasized" press=".criarFuncao"/></beginButton>
+				<endButton><Button text="{i18n>excecaoCancelar}" press=".fechar"/></endButton>
+			</Dialog>
+		</f:dependents>
+	</f:DynamicPage>
+</mvc:View>

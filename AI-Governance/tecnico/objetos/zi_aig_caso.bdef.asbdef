@@ -1,0 +1,39 @@
+managed implementation in class zbp_aig_caso unique;
+strict ( 2 );
+
+define behavior for ZI_AIG_CASO alias Caso
+persistent table zaig_caso
+lock master
+authorization master ( global )
+with additional save
+{
+  internal update;
+  field ( readonly ) CasoId, Numero, AgenteId, Humano, AbertoEm, JanelaIni, JanelaFim, Pontos, Limiar, Gravidade, Motivo,
+    Estado, Classificacao, Analista, AnaliseEm, FechadoPor, FechadoEm, Nota, PendId;
+
+  action analisar result [1] $self;
+  action fechar parameter ZA_AIG_FECHAR_CASO result [1] $self;
+
+  mapping for zaig_caso
+  {
+    CasoId = caso_id;
+    Numero = numero;
+    AgenteId = agente_id;
+    Humano = humano;
+    AbertoEm = aberto_em;
+    JanelaIni = janela_ini;
+    JanelaFim = janela_fim;
+    Pontos = pontos;
+    Limiar = limiar;
+    Gravidade = gravidade;
+    Motivo = motivo;
+    Estado = estado;
+    Classificacao = classificacao;
+    Analista = analista;
+    AnaliseEm = analise_em;
+    FechadoPor = fechado_por;
+    FechadoEm = fechado_em;
+    Nota = nota;
+    PendId = pend_id;
+  }
+}

@@ -1,0 +1,110 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Agente', typeNamePlural: 'Agentes',
+                title: { type: #STANDARD, value: 'Nome' },
+                description: { type: #STANDARD, value: 'AgenteId' } },
+  presentationVariant: [ { sortOrder: [ { by: 'AgenteId', direction: #ASC } ], visualizations: [ { type: #AS_LINEITEM } ] } ],
+  selectionVariant: [ { qualifier: 'Todos', text: 'Agentes' },
+                      { qualifier: 'Simulador', text: 'Simulador: esta chamada passaria?' } ]
+}
+annotate entity ZC_AIG_AGENTE with
+{
+  @UI.facet: [
+    { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'O agente', position: 10 },
+    { id: 'Politica', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Politica',
+      label: 'A política que ele segue', position: 20 },
+    { id: 'Periodos', purpose: #STANDARD, type: #LINEITEM_REFERENCE, targetElement: '_Periodos',
+      label: 'A conformidade: últimos 7 e 30 dias', position: 30 },
+    { id: 'Dias', purpose: #STANDARD, type: #LINEITEM_REFERENCE, targetElement: '_Dias',
+      label: 'O uso por dia', position: 40 },
+    { id: 'Barradas', purpose: #STANDARD, type: #LINEITEM_REFERENCE, targetElement: '_Barradas',
+      label: 'As chamadas barradas', position: 50 },
+    { id: 'Mcp', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Mcp',
+      label: 'A conexão: o servidor MCP deste agente', position: 60 },
+    { id: 'Links', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Links',
+      label: 'Ir para', position: 70 },
+    { id: 'Admin', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE, targetQualifier: 'Admin',
+      label: 'Administração', position: 80 } ]
+  @UI.lineItem: [ { position: 10, importance: #HIGH },
+                  { type: #FOR_ACTION, dataAction: 'suspender', label: 'Suspender agente' },
+                  { type: #FOR_ACTION, dataAction: 'reativar', label: 'Reativar' },
+                  { type: #FOR_ACTION, dataAction: 'simular', label: 'Esta chamada passaria?' } ]
+  @UI.identification: [ { position: 10 },
+                        { type: #FOR_ACTION, dataAction: 'suspender', label: 'Suspender agente' },
+                        { type: #FOR_ACTION, dataAction: 'reativar', label: 'Reativar' },
+                        { type: #FOR_ACTION, dataAction: 'simular', label: 'Esta chamada passaria?' } ]
+  @UI.selectionField: [ { position: 10 } ]
+  @EndUserText.label: 'Agente'
+  AgenteId;
+  @UI.lineItem: [ { position: 20, importance: #HIGH } ]
+  @UI.identification: [ { position: 20 } ]
+  @EndUserText.label: 'Nome'
+  Nome;
+  @UI.lineItem: [ { position: 30, importance: #MEDIUM } ]
+  @UI.identification: [ { position: 30 } ]
+  @EndUserText.label: 'Dono (quem responde por ele)'
+  Dono;
+  @UI.lineItem: [ { position: 40, importance: #HIGH } ]
+  @UI.identification: [ { position: 40 } ]
+  @UI.selectionField: [ { position: 20 } ]
+  @EndUserText.label: 'Usuário SAP técnico'
+  Usuario;
+  @UI.lineItem: [ { position: 50, importance: #HIGH } ]
+  @UI.identification: [ { position: 50 } ]
+  @UI.selectionField: [ { position: 30 } ]
+  @EndUserText.label: 'Política (perfil)'
+  PerfilId;
+  @UI.lineItem: [ { position: 60, importance: #HIGH, criticality: 'EstadoCriticidade' } ]
+  @UI.identification: [ { position: 60, criticality: 'EstadoCriticidade' } ]
+  @EndUserText.label: 'Estado'
+  EstadoTexto;
+  @UI.hidden: true
+  Estado;
+  @UI.hidden: true
+  EstadoCriticidade;
+  @UI.lineItem: [ { position: 70, importance: #MEDIUM } ]
+  @UI.identification: [ { position: 70 } ]
+  @EndUserText.label: 'Válido até'
+  ValidoAte;
+  @UI.identification: [ { position: 80 } ]
+  @EndUserText.label: 'Motivo da suspensão'
+  Motivo;
+  @UI.fieldGroup: [ { qualifier: 'Politica', position: 10 } ]
+  @EndUserText.label: 'Política'
+  PoliticaNome;
+  @UI.fieldGroup: [ { qualifier: 'Politica', position: 20 } ]
+  @UI.multiLineText: true
+  @EndUserText.label: 'O que ela libera e o que barra'
+  PoliticaFrases;
+  @UI.fieldGroup: [ { qualifier: 'Links', position: 10, type: #WITH_URL, url: 'LinkInvestigacao', label: 'A investigação' } ]
+  @EndUserText.label: 'A investigação'
+  TextoInvestigacao;
+  @UI.fieldGroup: [ { qualifier: 'Links', position: 20, type: #WITH_URL, url: 'LinkMonitor', label: 'O Monitor MCP' } ]
+  @EndUserText.label: 'O Monitor MCP'
+  TextoMonitor;
+  @UI.hidden: true
+  LinkInvestigacao;
+  @UI.hidden: true
+  LinkMonitor;
+  @UI.fieldGroup: [ { qualifier: 'Mcp', position: 10 } ]
+  @EndUserText.label: 'Endereço do servidor MCP'
+  Endereco;
+  @UI.fieldGroup: [ { qualifier: 'Mcp', position: 20 } ]
+  @UI.multiLineText: true
+  @EndUserText.label: 'Trecho para o mcp.json'
+  McpJson;
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 10 } ]
+  @EndUserText.label: 'Criado por'
+  CriadoPor;
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 20 } ]
+  @EndUserText.label: 'Criado em'
+  CriadoEm;
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 30 } ]
+  @EndUserText.label: 'Alterado por'
+  AlteradoPor;
+  @UI.fieldGroup: [ { qualifier: 'Admin', position: 40 } ]
+  @EndUserText.label: 'Alterado em'
+  AlteradoEm;
+  @UI.hidden: true
+  LocalAlteradoEm;
+}

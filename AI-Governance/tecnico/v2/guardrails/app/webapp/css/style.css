@@ -1,0 +1,101 @@
+/* Regras (AI Governance, A013): o visual do Painel (cartões, ícones redondos, o porquê em destaque).
+   Cores literais do tema Horizon: o UI5 1.108 deste S/4 não publica as variáveis CSS do tema. */
+.aigEstado { border-radius: 1rem; padding: 0.875rem 1.25rem; background: #f5f6f7; border-left: 6px solid #8396a8; margin-top: 0.25rem; }
+.aigEstado[data-cor="laranja"] { background: #fff3e6; border-left-color: #e76500; }
+.aigEstado[data-cor="verde"] { background: #f5fae5; border-left-color: #30914c; }
+.aigEstadoIcone { color: #556b82; }
+.aigEstado[data-cor="laranja"] .aigEstadoIcone { color: #e76500; }
+.aigEstado[data-cor="verde"] .aigEstadoIcone { color: #30914c; }
+.aigEstadoFrase { font-size: 1.25rem; font-weight: 600; color: #1d2d3e; line-height: 1.4; }
+.aigCards { gap: 0.75rem; padding: 0.25rem 0 0.5rem; }
+.aigCards .sapMGT { margin: 0; }
+.aigNota { color: #556b82; font-size: 0.8125rem; }
+.aigSecaoTitulo { font-size: 1rem; font-weight: 700; color: #1d2d3e; text-transform: uppercase; letter-spacing: 0.05em; margin: 1.25rem 0 0.25rem; }
+.aigGrade { gap: 1rem; }
+.aigCartao { background: #ffffff; border: 1px solid #d9d9d9; border-radius: 1rem;
+	box-shadow: 0 0 0.125rem 0 rgba(34,53,72,0.2), 0 0.125rem 0.25rem 0 rgba(34,53,72,0.2); padding: 1rem 1.125rem; box-sizing: border-box; }
+.aigCartao:hover { box-shadow: 0 0 0 0.0625rem rgba(34,53,72,0.3), 0 0.125rem 0.5rem 0 rgba(34,53,72,0.3); }
+.aigGrafico { flex: 1 1 22rem; min-width: 20rem; height: 11rem; padding: 0.625rem 0.875rem; }
+.aigCartaoTopo { gap: 0.75rem; }
+.aigTituloBox { flex: 1 1 auto; min-width: 0; }
+.aigIcoRedondo { border-radius: 50%; display: inline-flex !important; align-items: center; justify-content: center; flex-shrink: 0; background: #e1f4ff; color: #0064d9; }
+.aigIcoRedondo[data-cor="vermelho"] { background: #ffeaf4; color: #d20a0a; }
+.aigIcoRedondo[data-cor="laranja"] { background: #fff3e6; color: #e76500; }
+.aigIcoRedondo[data-cor="verde"] { background: #f5fae5; color: #30914c; }
+.aigCartaoTitulo { font-size: 1.0625rem; font-weight: 700; color: #1d2d3e; }
+.aigCartaoSub { font-size: 0.8125rem; color: #556b82; }
+.aigRotulo { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: #556b82; margin-top: 0.75rem; }
+.aigFraseCaso { font-size: 0.9375rem; color: #1d2d3e; margin-top: 0.5rem; }
+.aigPorque { background: #fff8d6; border-left: 3px solid #e9b300; border-radius: 0.5rem; padding: 0.5rem 0.75rem; margin-top: 0.625rem; }
+.aigPorque[data-cor="vermelho"] { background: #ffeaf4; border-left-color: #d20a0a; }
+.aigPorqueTitulo { font-weight: 700; font-size: 0.8125rem; color: #1d2d3e; }
+/* A norma em cinza, sem cara de link (Validação, 27/11/2026, item 8) */
+.aigRef { font-size: 0.75rem; color: #6a6d70; font-weight: 400; }
+.aigVer { background: #e1f4ff; border-left: 3px solid #0070f2; border-radius: 0.5rem; padding: 0.5rem 0.75rem; margin-top: 0.5rem; }
+.aigGrupoTitulo { font-size: 1.125rem !important; }
+
+/* Os modelos */
+.aigModelo { width: calc(25% - 0.75rem); min-width: 16rem; border-top: 5px solid #8396a8; }
+.aigModelo[data-ativo="sim"] { border-top-color: #30914c; background: #fbfef6; }
+
+/* O cartão de cada regra */
+.aigRegraCard { width: calc(33.33% - 0.7rem); min-width: 19rem; border-top: 5px solid #8396a8; }
+.aigRegraCard[data-estado="ligada"][data-efeito="B"], .aigRegraCard[data-estado="ligada"][data-efeito="S"] { border-top-color: #d20a0a; }
+.aigRegraCard[data-estado="ligada"][data-efeito="A"] { border-top-color: #e76500; }
+.aigRegraCard[data-estado="ligada"][data-efeito="M"] { border-top-color: #0070f2; }
+.aigRegraCard[data-estado="desligada"] { background: #fafafa; }
+.aigRegraCard[data-estado="breve"] { background: #f5f6f7; opacity: 0.85; border-top-style: dashed; }
+.aigId { font-size: 0.8125rem; font-weight: 700; color: #ffffff; background: #1d2d3e; border-radius: 0.5rem; padding: 0.125rem 0.5rem; flex-shrink: 0; margin-top: 0.125rem; }
+.aigRegraCard[data-estado="ligada"] .aigId { background: #0064d9; }
+.aigRodape { border-top: 1px solid #eaecee; margin-top: 0.75rem; padding-top: 0.5rem; }
+.aigQuebras { font-weight: 700; color: #aa0808 !important; }
+.aigExcecao { background: #fff3e6; border-radius: 0.5rem; padding: 0 0.25rem 0 0.5rem; margin-top: 0.375rem; }
+.aigNova { border: 2px dashed #89d1ff; box-shadow: none; min-height: 12rem; background: #f5fbff; }
+.aigNovaIco { color: #0070f2; }
+.aigRegraCard .sapMSwt { flex-shrink: 0; }
+
+/* As abas, as funcoes e as categorias (25/11: sem lista de tabelas) */
+.aigAbas .sapMITBContent { background: transparent; padding: 0.5rem 0 0; }
+.aigAbas .sapMITH { background: transparent; box-shadow: none; }
+.aigFuncaoCard { width: calc(33.33% - 0.7rem); min-width: 18rem; border-top: 5px solid #0070f2; }
+.aigFuncaoCard[data-tipo="V"], .aigFuncaoCard[data-tipo="P"] { border-top-color: #e76500; }
+.aigCatCard { width: calc(50% - 0.5rem); min-width: 22rem; border-top: 5px solid #0070f2; }
+.aigCatCard[data-sensivel="sim"] { border-top-color: #d20a0a; }
+.aigChips { gap: 0.25rem; margin-top: 0.25rem; }
+.aigCriterio { gap: 0.5rem; padding: 0.25rem 0; border-bottom: 1px dashed #eaecee; }
+.aigCriterioNome { font-size: 0.75rem; color: #556b82; width: 12rem; flex-shrink: 0; }
+.aigCriterioValor { font-family: "72Mono", monospace; font-size: 0.8125rem; font-weight: 700; color: #0040b0; background: #e1f4ff; border-radius: 0.375rem; padding: 0 0.375rem; flex-shrink: 0; }
+.aigLargo { width: 100%; }
+.aigBusca { border-left: 5px solid #0070f2; }
+.aigResultado { background: #f5fbff; border-radius: 0.75rem; padding: 0.75rem 1rem; border: 1px solid #89d1ff; }
+.aigResultado[data-sensivel="sim"] { background: #fff5f5; border-color: #ff8888; }
+.aigResultadoTitulo { font-size: 1.25rem; font-weight: 700; color: #1d2d3e; }
+.aigEvidencia { gap: 0.25rem; padding: 0.25rem 0.5rem; border-radius: 0.5rem; margin-top: 0.125rem; color: #556b82; }
+.aigEvidencia[data-venceu="sim"] { background: #f5fae5; color: #1d2d3e; font-weight: 600; }
+.aigEscolha { width: calc(33.33% - 0.7rem); min-width: 14rem; padding: 0.625rem 0.75rem; cursor: pointer; }
+.aigEscolha[data-sel="um"] { border: 2px solid #0070f2; background: #f5fbff; }
+.aigEscolha[data-sel="dois"] { border: 2px solid #e76500; background: #fff8f0; }
+.aigEscolhaTitulo { font-weight: 700; color: #1d2d3e; }
+.aigFuncaoChip { margin-top: 0.375rem; }
+
+/* 25/11/2026, catalogo unico: as tres partes (P na porta, L no log, F por fora) */
+.aigVigia { margin-top: 2rem; padding: 0.75rem 1rem; border-radius: 0.75rem; background: #eef4fb; border-left: 0.375rem solid #0064d9; }
+.aigVigia[data-vigia="L"] { background: #fff4e8; border-left-color: #e76500; }
+.aigVigia[data-vigia="F"] { background: #fdecec; border-left-color: #d20a0a; }
+.aigVigiaTitulo { font-size: 1.375rem !important; }
+
+/* Guardrails V2 (26/11/2026): o cartao em 5 partes, com a borda de cima pelo estado e o ID pequeno e cinza */
+.aigV2Regra { border-top: 3px solid var(--sapNeutralBorderColor, #8396a8) !important; cursor: pointer; }
+.aigV2Regra[data-estado2="barra"] { border-top-color: var(--sapInformationBorderColor, #0a6ed1) !important; }
+.aigV2Regra[data-estado2="alerta"] { border-top-color: var(--sapCriticalColor, #e76500) !important; }
+.aigV2Regra[data-estado2="desligada"], .aigV2Regra[data-estado2="breve"] { border-top-color: var(--sapNeutralBorderColor, #8396a8) !important; opacity: .85; }
+.aigV2Regra[data-atencao="sim"] { box-shadow: 0 0 0 1px var(--sapCriticalColor, #e76500) inset; }
+.aigV2Regra:hover { box-shadow: var(--sapContent_Shadow1); }
+.aigV2Id { font-size: .75rem; color: var(--sapContent_LabelColor, #6a6d70); margin-left: .375rem; }
+.aigV2Estado { font-size: .875rem; color: var(--sapTextColor); }
+.aigV2Porque { border-left: 2px solid var(--sapGroup_TitleBorderColor, #d9d9d9); padding-left: .5rem; }
+.aigV2Frase { margin: .25rem 0; }
+.aigPainel .aigRotulo { margin-top: 1rem; }
+
+/* I1 (27/11/2026): a ajuda sob demanda, no icone ao lado do titulo */
+.aigAjuda { color: #6a6d70; cursor: help; font-size: 0.875rem; }

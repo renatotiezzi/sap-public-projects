@@ -1,0 +1,6 @@
+@EndUserText.label: 'RIEVO Raio-X: o app herda a autorizacao'
+@MappingRole: true
+define role ZC_RIEVO_RAIOX_ACHADOS {
+  grant select on ZC_RIEVO_RAIOX_ACHADOS
+    where inheriting conditions from entity ZI_RIEVO_RAIOX_ACHADOS;
+}

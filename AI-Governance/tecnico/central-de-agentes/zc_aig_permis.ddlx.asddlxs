@@ -1,0 +1,48 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'O que a política libera', typeNamePlural: 'O que a política libera',
+                title: { type: #STANDARD, value: 'Ferramenta' },
+                description: { type: #STANDARD, value: 'PerfilId' } }
+}
+annotate entity ZC_AIG_PERMIS with
+{
+  @UI.facet: [ { id: 'Geral', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'A ferramenta e os limites', position: 10 } ]
+  @UI.lineItem: [ { position: 5, importance: #HIGH } ]
+  @UI.identification: [ { position: 1 } ]
+  @UI.multiLineText: true
+  @EndUserText.label: 'Em frase'
+  Frase;
+  @UI.identification: [ { position: 5 } ]
+  @EndUserText.label: 'Perfil'
+  PerfilId;
+  @UI.lineItem: [ { position: 10, importance: #HIGH } ]
+  @UI.identification: [ { position: 10 } ]
+  @EndUserText.label: 'Ferramenta'
+  Ferramenta;
+  @UI.lineItem: [ { position: 20, importance: #LOW } ]
+  @UI.identification: [ { position: 20 } ]
+  @EndUserText.label: 'Alvos liberados (* = todos)'
+  Alvos;
+  @UI.lineItem: [ { position: 30, importance: #LOW } ]
+  @UI.identification: [ { position: 30 } ]
+  @EndUserText.label: 'Campos mascarados'
+  Mascarados;
+  @UI.lineItem: [ { position: 40, importance: #LOW } ]
+  @UI.identification: [ { position: 40 } ]
+  @EndUserText.label: 'Máximo de linhas (0 = 100)'
+  MaxLinhas;
+  @UI.lineItem: [ { position: 50, importance: #LOW } ]
+  @UI.identification: [ { position: 50 } ]
+  @EndUserText.label: 'Chamadas por hora (0 = 60)'
+  ChamadasHora;
+  @UI.lineItem: [ { position: 60, importance: #LOW } ]
+  @UI.identification: [ { position: 60 } ]
+  @EndUserText.label: 'Liberado a partir das'
+  HoraDe;
+  @UI.lineItem: [ { position: 70, importance: #LOW } ]
+  @UI.identification: [ { position: 70 } ]
+  @EndUserText.label: 'Liberado até as'
+  HoraAte;
+  @UI.hidden: true
+  LocalAlteradoEm;
+}

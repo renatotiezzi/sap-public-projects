@@ -1,0 +1,29 @@
+{
+	"Agentes": [
+		{ "AgenteId": "COPILOT-VENDAS", "Nome": "Copilot de vendas", "Dono": "MARIA", "Usuario": "ZAIG_COPILOT", "PerfilId": "VENDAS", "Estado": "A",
+			"EstadoTexto": "Ativo", "ValidoAte": "2027-06-30", "PoliticaNome": "Vendas", "Endereco": "https://fixture.invalid/mcp" },
+		{ "AgenteId": "CLAUDE-CODE-TESTE", "Nome": "Claude Code de teste", "Dono": "RXTIEZZI", "Usuario": "ZAIG_CLAUDE", "PerfilId": "CONSULTA", "Estado": "A",
+			"EstadoTexto": "Ativo", "ValidoAte": "2027-06-30", "PoliticaNome": "Consulta", "Endereco": "https://fixture.invalid/mcp" },
+		{ "AgenteId": "INVESTIGADOR", "Nome": "Investigador", "Dono": "RXTIEZZI", "Usuario": "ZAIG_INV", "PerfilId": "INVESTIGADOR", "Estado": "A",
+			"EstadoTexto": "Ativo", "ValidoAte": "2027-06-30", "PoliticaNome": "Investigador", "Endereco": "" }
+	],
+	"AgentesDoProduto": [
+		{ "AgenteId": "INVESTIGADOR", "Nome": "Investigador", "AdaptadorTexto": "Anthropic", "Estado": "Sem chave", "Criticidade": 1,
+			"Descricao": "Fixture: lê os casos e escreve o parecer", "Modelo": "claude", "CriticidadeConta": 1 }
+	],
+	"Periodos": [
+		{ "AgenteId": "CLAUDE-CODE-TESTE", "Ordem": 1, "Chamadas": 10, "Violacoes": 3, "DiasFora": 1, "DiasComUso": 3 },
+		{ "AgenteId": "COPILOT-VENDAS", "Ordem": 1, "Chamadas": 15, "Violacoes": 0, "DiasFora": 0, "DiasComUso": 4 }
+	],
+	"Perfis": [
+		{ "PerfilId": "CONSULTA", "Nome": "Consulta", "Descricao": "Fixture", "Regras": "" },
+		{ "PerfilId": "VENDAS", "Nome": "Vendas", "Descricao": "Fixture", "Regras": "" }
+	],
+	"IaValores": [],
+	"ModeloValores": [],
+	"Conformidade": [
+		{ "AgenteId": "CLAUDE-CODE-TESTE", "Dia": "2026-11-25", "RegraMaisQuebrada": "Tabela fora da lista", "VezesRegra": 3, "UltimoAlvo": "USR02",
+			"UltimoTexto": "Fixture: pediu USR02", "Violacoes": 3 }
+	],
+	"esperado": { "cartoes": ["CLAUDE-CODE-TESTE", "COPILOT-VENDAS", "INVESTIGADOR"], "fora": "1" }
+}

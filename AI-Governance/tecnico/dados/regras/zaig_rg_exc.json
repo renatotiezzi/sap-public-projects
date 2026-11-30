@@ -1,0 +1,63 @@
+{
+ "tabela": "ZAIG_RG_EXC",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 5,
+ "dados": [
+  {
+   "REGRA_ID": "L01",
+   "AGENTE_ID": "SAP_WFRT",
+   "MOTIVO": "Workflow do SAP falhando logon do proprio servidor (motivo 53): configuracao a corrigir pelo Basis, nao e ataque",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261125204452.816,
+   "TIPO": "",
+   "DONO": "",
+   "COMPENSATORIO": ""
+  },
+  {
+   "REGRA_ID": "L01",
+   "AGENTE_ID": "SAP_SYSTEM",
+   "MOTIVO": "Usuario tecnico da SAP com senha desatualizada numa conexao RFC: configuracao a corrigir pelo Basis",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261125204452.816,
+   "TIPO": "",
+   "DONO": "",
+   "COMPENSATORIO": ""
+  },
+  {
+   "REGRA_ID": "L01",
+   "AGENTE_ID": "BGRRFDEST",
+   "MOTIVO": "Usuario tecnico do bgRFC com senha desatualizada: configuracao a corrigir pelo Basis",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261125204452.816,
+   "TIPO": "",
+   "DONO": "",
+   "COMPENSATORIO": ""
+  },
+  {
+   "REGRA_ID": "L02",
+   "AGENTE_ID": "",
+   "MOTIVO": "Logon sem criptografia no S/4 de treinamento: achado de configuracao, vai para o Check-up",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261125204452.816,
+   "TIPO": "",
+   "DONO": "",
+   "COMPENSATORIO": ""
+  },
+  {
+   "REGRA_ID": "P02",
+   "AGENTE_ID": "PROVA-OBJETOS",
+   "MOTIVO": "Prova CA08: silencio (esperado em DEV)",
+   "VALIDO_ATE": "2026-11-24T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 0,
+   "TIPO": "S",
+   "DONO": "Dono de prova (Renato)",
+   "COMPENSATORIO": ""
+  }
+ ]
+}

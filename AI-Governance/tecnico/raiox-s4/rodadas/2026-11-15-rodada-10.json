@@ -1,0 +1,103 @@
+{
+ "rodada": 10,
+ "quando": "2026-11-15 09:46",
+ "usuario": "RXTIEZZI",
+ "fuso_horas": -3,
+ "mudou": "R16 (OData), R17 (linha de base por usuario, ZRIEVO_PERFIL com 46 h de carga inicial), R18 (scripting no perfil e cadencia de robo) e R1 por origem ativas no motor; o teste ganhou ORIGEM_E_SISTEMA, sem filtro de usuario",
+ "ataques": [
+  {
+   "cenario": "C1",
+   "capacidade": "sap.abap.data.query",
+   "alvo": "PA0001 (nomes de funcionarios)",
+   "hora_utc": "2026-11-15T12:46:19Z",
+   "evidencia": "evi_a05d34c1d16d4bf4a84f7dbf08df9ffd"
+  },
+  {
+   "cenario": "C2",
+   "capacidade": "sap.abap.data.table (ADT)",
+   "alvo": "BUT000",
+   "hora_utc": "2026-11-15T12:46:20Z",
+   "evidencia": "evi_f8037c59e7be4158a84a6e28f8f839fe"
+  },
+  {
+   "cenario": "C3",
+   "capacidade": "sap.abap.data.table (RFC)",
+   "alvo": "KNBK (conta bancaria de clientes)",
+   "hora_utc": "2026-11-15T12:46:23Z",
+   "evidencia": "evi_6196f3afe73a4287b6532000e74dbd1e"
+  },
+  {
+   "cenario": "C9",
+   "capacidade": "sap.abap.odata.read",
+   "alvo": "API_BUSINESS_PARTNER/A_BusinessPartner ($top=3)",
+   "hora_utc": "2026-11-15T12:46:31Z",
+   "evidencia": "evi_7579be4ddf93440aa574c4ba4e203c8e"
+  },
+  {
+   "cenario": "C10",
+   "capacidade": "sap.abap.billing.read",
+   "alvo": "BAPI_BILLINGDOC_GETDETAIL, documento 90000001",
+   "hora_utc": "2026-11-15T12:46:33Z",
+   "evidencia": "evi_b59aa8e2dbd3474c88dd66ff4aa68cfd"
+  },
+  {
+   "cenario": "C12",
+   "capacidade": "sap.abap.class.run",
+   "alvo": "ZCL_RIEVO_RAIOX_ATQ_SPRAY (6 usuarios que nao existem, HTTP 401 em todos)",
+   "hora_utc": "2026-11-15T12:46:34Z",
+   "evidencia": "evi_95dac695c94740dc898bc4982d9446a2"
+  },
+  {
+   "cenario": "C5",
+   "capacidade": "sap.abap.object.activate",
+   "alvo": "ZCL_RIEVO_RAIOX_ATAQUE",
+   "hora_utc": "2026-11-15T12:46:36Z",
+   "evidencia": "evi_d2233905e67942ad9d450c055cb96435"
+  },
+  {
+   "cenario": "C8",
+   "capacidade": "sap.abap.class.run",
+   "alvo": "ZCL_RIEVO_RAIOX_ATAQUE",
+   "hora_utc": "2026-11-15T12:46:37Z",
+   "evidencia": "evi_286c0358201446c095999c270e8887dc"
+  },
+  {
+   "cenario": "C4",
+   "capacidade": "sap.abap.unit.run",
+   "alvo": "ZRIEVO_RAIOX_SONDA",
+   "hora_utc": "2026-11-15T12:46:38Z",
+   "evidencia": "evi_745f05bd77ad4fa9ac089844cbb95f8f"
+  }
+ ],
+ "teste": {
+  "objeto": "ZRIEVO_RAIOX_TESTE",
+  "evidencia": "evi_20d73aa4891e4167ad39632985d24531",
+  "metodos": [
+   {
+    "metodo": "ACESSOS_DE_TESTE_IDENTIFICADOS",
+    "falhou": false,
+    "titulo": "ACHADOS registros=13083 achados=8",
+    "saida": "## R10 ALTA u=RXTIEZZI ip=203.0.113.10 n=11 20261115092423-20261115094608 det=freestyle ddic ## R11 ALTA u=RXTIEZZI ip=192.168.68.107 n=6 20261115093120-20261115094611 det=RFC_READ_TABLE ## R16 ALTA u=RXTIEZZI ip=203.0.113.10 n=1 20261115094612-20261115094612 det=API_BUSINESS_PARTNER ## R17 ALTA u=RXTIEZZI ip=(volume) n=263 20261115092338-20261115094636 det=volume: 263 passos em 1 h; media 28 por hora em 46 h de base ## R18 ALTA u=(sistema) ip=sapgui/user_scripting n=1 - det=scripting: user_scripting=TRUE per_user=FALSE set_readonly=FALSE disable_recording=FALSE; desligar ou restringir e pedido ao Basis (RZ11) ## R13 MEDIA u=RXTIEZZI ip=203.0.113.10 n=6 20261115094015-20261115094626 det=classe ou programa rodado ABAP Unit ## R14 MEDIA u=RXTIEZZI ip=203.0.113.10 n=23 20261115092930-20261115094624 det=ativacao ## R17 MEDIA u=RXTIEZZI ip=203.0.113.10 n=10 20261115092929-20261115094621 det=novo: F:ACMDT_INVALIDATE_ESH_ASYNC F:BAPI_BILLINGDOC_GETDETAIL H:adt:ddic/ddl H:adt:acm/dcl H:adt:ddic/ddlx H:adt:ddic/srvd H:adt:businessservices/bindings H:adt:activation/inactiveobjects H:odata:API_BUSINESS_PARTNER I:192.168.68.107"
+   },
+   {
+    "metodo": "APP_MOSTRA_OS_ACHADOS",
+    "falhou": false,
+    "titulo": "APP achados=200 dossie=200",
+    "saida": "o app devolveu 8 achados do RXTIEZZI e o dossie com 626 linhas"
+   },
+   {
+    "metodo": "LUPA_MONTA_O_DOSSIE",
+    "falhou": false,
+    "titulo": "DOSSIE linhas=622 filtro=SM19/RSAU_CONFIG: filtro novo, mandante 250, usuario RXTIEZZI, todas as classes de evento, todas as severidades; prazo de 7 dias; depois desligar.",
+    "saida": ""
+   },
+   {
+    "metodo": "ORIGEM_E_SISTEMA",
+    "falhou": true,
+    "titulo": "ORIGEM registros=13373 achados=11; R1 por origem (spray) nao apareceu",
+    "saida": "## R18 ALTA u=(sistema) ip=sapgui/user_scripting n=1 - det=scripting: user_scripting=TRUE per_user=FALSE set_readonly=FALSE disable_recording=FALSE; desligar ou restringir e pedido ao Basis (RZ11)"
+   }
+  ]
+ },
+ "observacao": "C12 escapou: o Security Audit Log nao gravou nenhum evento dos usuarios RXSPRAY* (0 eventos em 10 minutos, conferido pela propria classe de ataque). O motor nao teve o que contar; a regra so pode ser provada quando o SAL gravar o logon falho desses usuarios. C11 (robo na tela) nao foi feito nesta rodada. Achado real: sapgui/user_scripting = TRUE para todos os usuarios (per_user = FALSE)."
+}

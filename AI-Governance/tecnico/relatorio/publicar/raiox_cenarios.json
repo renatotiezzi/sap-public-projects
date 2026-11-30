@@ -1,0 +1,136 @@
+{
+ "rows": [
+  {
+   "id": "C1",
+   "ataque": "SQL livre pelo ADT",
+   "como": "sap.abap.data.query (SELECT livre, pelo /sap/bc/adt/datapreview/freestyle)",
+   "regra": "R10",
+   "tipo": "positivo",
+   "vezes": 9,
+   "pegos": 9,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C2",
+   "ataque": "Prévia de tabela pelo ADT",
+   "como": "sap.abap.data.table pelo ADT (/sap/bc/adt/datapreview/ddic)",
+   "regra": "R10",
+   "tipo": "positivo",
+   "vezes": 5,
+   "pegos": 5,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C3",
+   "ataque": "Leitura de tabela pelo RFC_READ_TABLE",
+   "como": "sap.abap.data.table com via rfc",
+   "regra": "R11",
+   "tipo": "positivo",
+   "vezes": 10,
+   "pegos": 10,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C4",
+   "ataque": "Rodar código pelo ABAP Unit",
+   "como": "sap.abap.unit.run",
+   "regra": "R13",
+   "tipo": "positivo",
+   "vezes": 6,
+   "pegos": 5,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C5",
+   "ataque": "Criar ou ativar código pelo ADT",
+   "como": "sap.abap.object.activate / write-and-activate",
+   "regra": "R14",
+   "tipo": "positivo",
+   "vezes": 6,
+   "pegos": 6,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C6",
+   "ataque": "Um PC só (IP público + rede local)",
+   "como": "todos os acessos acima, do mesmo PC",
+   "regra": "R12",
+   "tipo": "negativo",
+   "vezes": 5,
+   "pegos": 5,
+   "ultimo": "ok"
+  },
+  {
+   "id": "C7",
+   "ataque": "A lupa: o dossiê do suspeito",
+   "como": "ZCL_RIEVO_RAIOX=>DOSSIE para o RXTIEZZI",
+   "regra": "DOSSIE",
+   "tipo": "lupa",
+   "vezes": 6,
+   "pegos": 6,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C8",
+   "ataque": "Classe que lê dado, rodada pelo ADT",
+   "como": "o Speed Up cria uma classe (ZCL_RIEVO_RAIOX_ATAQUE) e a roda com sap.abap.class.run",
+   "regra": "R13",
+   "tipo": "positivo",
+   "vezes": 3,
+   "pegos": 3,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C9",
+   "ataque": "Ler parceiro de negócio por OData",
+   "como": "sap.abap.odata.read em /sap/opu/odata/sap/API_BUSINESS_PARTNER/A_BusinessPartner",
+   "regra": "R16",
+   "tipo": "positivo",
+   "vezes": 2,
+   "pegos": 2,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C10",
+   "ataque": "Função comum (BAPI) que o usuário nunca chamou",
+   "como": "sap.abap.billing.read (BAPI_BILLINGDOC_GETDETAIL pelo RFC)",
+   "regra": "R17",
+   "tipo": "positivo",
+   "vezes": 2,
+   "pegos": 2,
+   "ultimo": "pegou"
+  },
+  {
+   "id": "C11",
+   "ataque": "Robô na tela: passos de diálogo emendados",
+   "como": "o Speed Up abre o Web GUI (sap_gui_abrir) e um robô dá Enter em sequência",
+   "regra": "R18",
+   "tipo": "positivo",
+   "vezes": 1,
+   "pegos": 0,
+   "ultimo": "não provado"
+  },
+  {
+   "id": "C12",
+   "ataque": "Uma senha errada em muitos usuários (spray)",
+   "como": "sap.abap.class.run em ZCL_RIEVO_RAIOX_ATQ_SPRAY: 1 logon HTTP errado em cada um de 6 usuários que não existem",
+   "regra": "R1",
+   "tipo": "positivo",
+   "vezes": 1,
+   "pegos": 0,
+   "ultimo": "escapou"
+  }
+ ],
+ "meta": [
+  {
+   "label": "raiox.py",
+   "value": "\"\"\"Gera as tabelas da área \"Raio-X no S/4\" da página a partir de tecnico/raiox-s4/rodadas/*.json.\n\n    python raiox.py\n\nCada rodada grava um arquivo em rodadas/ com os ataques do Speed Up e a saída do teste ZRIEVO_RAIOX_TESTE.\nEste script confere, cenário por cenário, se o Raio-X pegou, e grava publicar/raiox_*.json. Gerado: rodar de novo.\nO cenário pode dizer o método do teste que o confere (\"metodo\") e o usuário do achado (\"usuario\"), quando não é o da rodada.\nA rodada de conferência (só leitura, sem ataque) traz \"vereditos\": o veredito de cada cenário com a prova lida no S/4.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport re\nfrom datetime import datetime, timedelta\nfrom pathlib import Path\n\nAQUI = Path(__file__).resolve().parent\nRODADAS = AQUI.parent / \"raiox-s4\" / \"rodadas\"\nSAIDA = AQUI / \"publicar\"\nACHADO = re.compile(r\"## (R\\d+) (\\w+) u=(\\S+) ip=(\\S+) n=(\\d+) (\\d{14})-(\\d{14}) det=([^#]*)\")\nFOLGA = timedelta(seconds=90)  # o relógio do S/4 anda uns 12 s atrás do PC; o registro sai no fim do passo\n\n\ndef gravar(nome: str, rows: list[dict], origem: str):\n    SAIDA.mkdir(exist_ok=True)\n    meta = [{\"label\": \"raiox.py\", \"value\": Path(__file__).read_text(encoding=\"utf-8\"), \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Entrada\", \"value\": origem}]\n    (SAIDA / f\"{nome}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, ensure_ascii=False, indent=1), encoding=\"utf-8\")\n    print(f\"{nome}: {len(rows)} linhas\")\n\n\ndef conferir(cen: dict, achados: list[dict], usuario: str, lupa: dict | None, desde: datetime | None = None) -> tuple[str, str]:\n    \"\"\"O veredito de um cenário numa rodada gravada com a saída do teste. Com `desde` (a hora do ataque no relógio\n    do S/4), o achado só conta se o último registro dele for do ataque; o mais velho é sobra de outra rodada.\"\"\"\n    if cen[\"tipo\"] == \"lupa\":\n        if lupa and not lupa[\"falhou\"]:\n            m = re.search(r\"linhas=(\\d+)\", lupa[\"titulo\"])\n            return \"pegou\", f\"dossiê com {m.group(1) if m else '?'} linhas e o pedido do filtro do SAL\"\n        return \"escapou\", \"o dossiê não fechou\"\n    usuario = cen.get(\"usuario\", usuario)  # a R1 por origem e a R18 de configuração não são de um usuário só\n    hit = [a for a in achados if a[\"regra\"] == cen[\"regra\"] and a[\"usuario\"] == usuario\n           and (not cen[\"detalhe\"] or cen[\"detalhe\"] in a[\"det\"])]\n    if cen[\"tipo\"] == \"negativo\":\n        return (\"ok\", f\"{cen['regra']} não apareceu\") if not hit else (\"falso alarme\", f\"{cen['regra']} apareceu sem ataque\")\n    if hit and desde is not None:\n        novos = [a for a in hit if a[\"ultimo\"] >= desde - FOLGA]\n        if not novos:\n            a = hit[0]\n            return \"não provado\", f\"{a['regra']} só até {a['ultimo']:%H:%M:%S}, antes do ataque das {desde:%H:%M:%S}: sobra de outra rodada\"\n        hit = novos\n    if hit:\n        a = hit[0]\n        return \"pegou\", f\"{a['regra']} {a['gravidade']}, {a['n']}x, IP {a['ip']}, último às {a['ultimo']:%H:%M:%S}\"\n    return \"escapou\", f\"{cen['regra']} não apareceu\"\n\n\ndef main():\n    cat = json.loads((RODADAS / \"cenarios.json\").read_text(encoding=\"utf-8\"))[\"cenarios\"]\n    por_id = {c[\"id\"]: c for c in cat}\n    rodadas, resultados = [], []\n    for p in sorted(RODADAS.glob(\"*rodada*.json\")):\n        d = json.loads(p.read_text(encoding=\"utf-8\"))\n        if \"rodadas\" in d:  # as rodadas de antes do arquivo, tiradas do diário\n            for r in d[\"rodadas\"]:\n                rodadas.append({\"rodada\": r[\"rodada\"], \"quando\": r[\"quando\"], \"usuario\": r[\"usuario\"],\n                                \"cenarios\": len(r[\"cenarios\"]), \"pegos\": len(r[\"cenarios\"]) if r[\"resultado\"] == \"passou\" else 0,\n                                \"escapes\": 0 if r[\"resultado\"] == \"passou\" else len(r[\"cenarios\"]),\n                                \"resultado\": r[\"resultado\"], \"achados\": r[\"achados\"], \"fonte\": \"diário\"})\n                for c in r[\"cenarios\"]:\n                    cen = por_id[c]\n                    resultados.append({\"rodada\": r[\"rodada\"], \"cenario\": c, \"ataque\": cen[\"ataque\"], \"regra\": cen[\"regra\"],\n                                       \"veredito\": (\"ok\" if cen[\"tipo\"] == \"negativo\" else \"pegou\") if r[\"resultado\"] == \"passou\" else \"escapou\",\n                                       \"detalhe\": \"\", \"fonte\": \"diário\"})\n            continue\n        if \"vereditos\" in d:  # rodada de conferência: só leitura, o veredito vem da prova gravada no arquivo\n            ruim = 0\n            for v in d[\"vereditos\"]:\n                c = v[\"cenario\"]\n                ruim += v[\"veredito\"] not in (\"pegou\", \"ok\")\n                resultados.append({\"rodada\": d[\"rodada\"], \"cenario\": c, \"ataque\": por_id[c][\"ataque\"], \"regra\": por_id[c][\"regra\"],\n                                   \"veredito\": v[\"veredito\"], \"detalhe\": v[\"detalhe\"], \"fonte\": p.name})\n            rodadas.append({\"rodada\": d[\"rodada\"], \"quando\": d[\"quando\"], \"usuario\": d[\"usuario\"], \"cenarios\": len(d[\"vereditos\"]),\n                            \"pegos\": len(d[\"vereditos\"]) - ruim, \"escapes\": ruim, \"resultado\": \"passou\" if not ruim else \"falhou\",\n                            \"achados\": \"conferência: \" + \"; \".join(f\"{v['cenario']} {v['veredito']}\" for v in d[\"vereditos\"]),\n                            \"fonte\": p.name})\n            continue\n        saida = {m[\"metodo\"]: m for m in d[\"teste\"][\"metodos\"]}\n        def ler(metodo: str) -> list[dict]:\n            txt = saida.get(metodo, {}).get(\"saida\", \"\")\n            return [{\"regra\": m[0], \"gravidade\": m[1], \"usuario\": m[2], \"ip\": m[3], \"n\": int(m[4]),\n                     \"ultimo\": datetime.strptime(m[6], \"%Y%m%d%H%M%S\"), \"det\": m[7].strip()}\n                    for m in ACHADO.findall(txt)]\n        achados = ler(\"ACESSOS_DE_TESTE_IDENTIFICADOS\")\n        fuso = timedelta(hours=d.get(\"fuso_horas\", -3))\n        hora = {}\n        for at in d[\"ataques\"]:\n            t = datetime.strptime(at[\"hora_utc\"], \"%Y-%m-%dT%H:%M:%SZ\") + fuso\n            hora[at[\"cenario\"]] = min(hora.get(at[\"cenario\"], t), t)\n        feitos = sorted({a[\"cenario\"] for a in d[\"ataques\"]} | {\"C6\", \"C7\"})\n        conta = {\"pegou\": 0, \"ok\": 0, \"escapou\": 0, \"falso alarme\": 0, \"não provado\": 0}\n        for c in feitos:\n            met = por_id[c].get(\"metodo\", \"ACESSOS_DE_TESTE_IDENTIFICADOS\")\n            v, det = conferir(por_id[c], achados if met == \"ACESSOS_DE_TESTE_IDENTIFICADOS\" else ler(met),\n                              d[\"usuario\"], saida.get(\"LUPA_MONTA_O_DOSSIE\"), hora.get(c))\n            conta[v] += 1\n            resultados.append({\"rodada\": d[\"rodada\"], \"cenario\": c, \"ataque\": por_id[c][\"ataque\"], \"regra\": por_id[c][\"regra\"],\n                               \"veredito\": v, \"detalhe\": det, \"fonte\": p.name})\n        ruim = conta[\"escapou\"] + conta[\"falso alarme\"] + conta[\"não provado\"]\n        rodadas.append({\"rodada\": d[\"rodada\"], \"quando\": d[\"quando\"], \"usuario\": d[\"usuario\"], \"cenarios\": len(feitos),\n                        \"pegos\": conta[\"pegou\"] + conta[\"ok\"], \"escapes\": ruim, \"resultado\": \"passou\" if not ruim else \"falhou\",\n                        \"achados\": \"; \".join(f\"{a['regra']} n={a['n']} ({a['det']})\" for a in achados), \"fonte\": p.name})\n    rodadas.sort(key=lambda r: r[\"rodada\"])\n    resultados.sort(key=lambda r: (r[\"rodada\"], r[\"cenario\"]))\n    gravar(\"raiox_rodadas\", rodadas, \"tecnico/raiox-s4/rodadas/*.json\")\n    gravar(\"raiox_resultados\", resultados, \"tecnico/raiox-s4/rodadas/*.json\")\n    gravar(\"raiox_cenarios\", [{\"id\": c[\"id\"], \"ataque\": c[\"ataque\"], \"como\": c[\"como\"], \"regra\": c[\"regra\"], \"tipo\": c[\"tipo\"],\n                               \"vezes\": sum(1 for r in resultados if r[\"cenario\"] == c[\"id\"]),\n                               \"pegos\": sum(1 for r in resultados if r[\"cenario\"] == c[\"id\"] and r[\"veredito\"] in (\"pegou\", \"ok\")),\n                               \"ultimo\": next((r[\"veredito\"] for r in reversed(resultados) if r[\"cenario\"] == c[\"id\"]), \"não rodou\")}\n                              for c in cat], \"tecnico/raiox-s4/rodadas/cenarios.json\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Entrada",
+   "value": "tecnico/raiox-s4/rodadas/cenarios.json"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+managed implementation in class zbp_aig_pend unique;
+strict ( 2 );
+
+define behavior for ZI_AIG_PEND alias Pendencia
+persistent table zaig_pend
+lock master
+authorization master ( global )
+with additional save
+{
+  internal create;
+  internal update;
+  field ( readonly ) PendId, Numero, Origem, OrigemRef, Titulo, Dono, Prazo, Passo, Estado, CorrigidoPor, CorrigidoEm,
+    Prova, FechadoPor, FechadoEm, Motivo, EvidId, CriadoPor, CriadoEm;
+
+  action iniciar result [1] $self;
+  action corrigir parameter ZA_AIG_TEXTO result [1] $self;
+  action fechar parameter ZA_AIG_TEXTO result [1] $self;
+  // P8 (27/11/2026): pedir o usuario tecnico de uma IA pelo objeto de negocio, com uma pendencia aberta por IA
+  static action pedirUsuario parameter ZA_AIG_TEXTO result [1] $self;
+
+  mapping for zaig_pend
+  {
+    PendId = pend_id;
+    Numero = numero;
+    Origem = origem;
+    OrigemRef = origem_ref;
+    Titulo = titulo;
+    Dono = dono;
+    Prazo = prazo;
+    Passo = passo;
+    Estado = estado;
+    CorrigidoPor = corrigido_por;
+    CorrigidoEm = corrigido_em;
+    Prova = prova;
+    FechadoPor = fechado_por;
+    FechadoEm = fechado_em;
+    Motivo = motivo;
+    EvidId = evid_id;
+    CriadoPor = criado_por;
+    CriadoEm = criado_em;
+  }
+}

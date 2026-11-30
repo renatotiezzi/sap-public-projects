@@ -1,0 +1,20 @@
+@EndUserText.label: 'Central de Agentes: servico do app'
+define service ZUI_AIG_CENTRAL {
+  expose ZC_AIG_AGENTE  as Agentes;
+  expose ZC_AIG_PERFIL  as Perfis;
+  expose ZC_AIG_PERMIS  as Permissoes;
+  expose ZC_AIG_FERRAM  as Ferramentas;
+  expose ZC_AIG_CHAMADA as Chamadas;
+  expose ZC_AIG_FORA    as ForaDoCaminho;
+  expose ZC_AIG_CONFIG  as Configuracao;
+  expose ZC_AIG_CONFORMIDADE as Conformidade;
+  expose ZI_AIG_CPF_VH as CpfCnpjValores;
+  expose ZC_AIG_AG_CAD   as AgentesDoProduto;
+  expose ZC_AIG_AG_RELAT as Relatorios;
+  expose ZC_AIG_AG_EXEC  as Execucoes;
+  expose ZC_AIG_AG_PASSO as Passos;
+  expose ZC_AIG_AG_FILA  as Fila;
+  expose ZC_AIG_AG_PERIODO as Periodos;
+  expose ZI_AIG_IA_VH      as IaValores;
+  expose ZI_AIG_MODELO_VH  as ModeloValores;
+}

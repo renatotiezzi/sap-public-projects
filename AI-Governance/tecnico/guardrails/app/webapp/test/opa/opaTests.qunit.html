@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>OPA5: IAs e agentes</title>
+	<!-- O teste do fluxo principal do app IAs e agentes (AI Governance for SAP). Os dados vêm das fixtures em dados/,
+	     trocadas nos métodos de dados do controller: o app não fala com o SAP no teste.
+	     A UI5 é a 1.120.30: o CDN da 1.120.0 não publica mais o QUnit, o sinon nem o OPA (404). O Component-preload.js fica de fora (xx-component-preload=off): o teste roda a fonte, não o pacote. -->
+	<script id="sap-ui-bootstrap"
+		src="https://ui5.sap.com/1.120.30/resources/sap-ui-core.js"
+		data-sap-ui-theme="sap_horizon"
+		data-sap-ui-language="pt-BR"
+		data-sap-ui-resourceroots='{"aig.guardrails": "../../"}'
+		data-sap-ui-compatVersion="edge"
+		data-sap-ui-async="true"
+		data-sap-ui-animation="false"
+		data-sap-ui-xx-component-preload="off"></script>
+	<link rel="stylesheet" href="https://ui5.sap.com/1.120.30/resources/sap/ui/thirdparty/qunit-2.css">
+	<script src="https://ui5.sap.com/1.120.30/resources/sap/ui/thirdparty/qunit-2.js"></script>
+	<script src="AllJourneys.js"></script>
+</head>
+<body>
+	<div id="qunit"></div>
+	<div id="qunit-fixture"></div>
+</body>
+</html>

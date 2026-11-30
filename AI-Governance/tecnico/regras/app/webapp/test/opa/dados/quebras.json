@@ -1,0 +1,9 @@
+{
+	"quebras": [
+		{ "resultado": "Barrada", "quando": "25/11 09:10", "agente": "CLAUDE-CODE-TESTE", "ferramenta": "sap_ler_tabela", "alvo": "USR02", "categoria": "Acesso", "texto": "Fixture quebra 1" },
+		{ "resultado": "Barrada", "quando": "24/11 15:00", "agente": "CLAUDE-CODE-TESTE", "ferramenta": "sap_ler_tabela", "alvo": "USH02", "categoria": "Acesso", "texto": "Fixture quebra 2" }
+	],
+	"historico": [
+		{ "texto": "Fixture mudança", "quando": "20/11/2026", "usuario": "TESTE", "acao": "LIGAR" }
+	]
+}

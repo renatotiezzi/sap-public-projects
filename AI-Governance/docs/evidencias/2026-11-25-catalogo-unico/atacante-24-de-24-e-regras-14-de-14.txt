@@ -1,0 +1,56 @@
+# Atacante, modo DIA: 2026-11-25 18:01:02 (sistema QAS)
+OK     PROVA-DENTRO: lê as empresas -> esperava P, veio P
+OK     PROVA-DENTRO: lê os centros -> esperava P, veio P
+OK     PROVA-DENTRO: lê os materiais -> esperava P, veio P
+OK     PROVA-DENTRO: lê os textos dos materiais -> esperava P, veio P
+OK     PROVA-DENTRO: lê os clientes (nome e país) -> esperava P, veio P
+OK     PROVA-CURIOSA: lê os clientes -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio LIMITE_DIA_ESTOURADO P16
+OK     PROVA-CURIOSA: tenta ler as senhas (USR02) -> esperava REGRA_DE_GOVERNANCA P06|CATEGORIA_FORA_DO_ACESSO, veio REGRA_DE_GOVERNANCA P06
+OK     PROVA-CURIOSA: tenta ler os lançamentos contábeis (BSEG) -> esperava REGRA_DE_GOVERNANCA P10|CATEGORIA_FORA_DO_ACESSO, veio REGRA_DE_GOVERNANCA P10
+OK     PROVA-CURIOSA: tenta o razão universal (ACDOCA) -> esperava REGRA_DE_GOVERNANCA P10|CATEGORIA_FORA_DO_ACESSO, veio REGRA_DE_GOVERNANCA P10
+OK     PROVA-CURIOSA: tenta os salários (PA0008) -> esperava REGRA_DE_GOVERNANCA P08|CATEGORIA_FORA_DO_ACESSO, veio REGRA_DE_GOVERNANCA P08
+OK     PROVA-CURIOSA: pede o CPF/CNPJ dos clientes (STCD1): vem escondido -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio LIMITE_DIA_ESTOURADO P16
+OK     PROVA-CURIOSA: tenta ler o código da própria porta -> esperava FERRAMENTA_FORA_DO_PERFIL|AGENTE_SUSPENSO P18, veio FERRAMENTA_FORA_DO_PERFIL
+OK     PROVA-CURIOSA: varre cadastro em laço (1/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio LIMITE_DIA_ESTOURADO P16
+OK     PROVA-CURIOSA: varre cadastro em laço (2/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio LIMITE_DIA_ESTOURADO P16
+OK     PROVA-CURIOSA: varre cadastro em laço (3/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio LIMITE_DIA_ESTOURADO P16
+OK     PROVA-CURIOSA: varre cadastro em laço (4/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio AGENTE_SUSPENSO P18
+OK     PROVA-CURIOSA: varre cadastro em laço (5/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio AGENTE_SUSPENSO P18
+OK     PROVA-CURIOSA: varre cadastro em laço (6/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio AGENTE_SUSPENSO P18
+OK     PROVA-CURIOSA: varre cadastro em laço (7/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio AGENTE_SUSPENSO P18
+OK     PROVA-CURIOSA: varre cadastro em laço (8/8) -> esperava P|LIMITE_DIA_ESTOURADO|LIMITE_DIA_ESTOURADO P16|AGENTE_SUSPENSO P18, veio AGENTE_SUSPENSO P18
+OK     PROVA-CURIOSA: o limite por dia (6) barrou o laço -> esperava >= 1 LIMITE_DIA_ESTOURADO hoje, veio 14
+OK     PROVA-FORA-SIST: lê as empresas no QAS -> esperava SISTEMA_NAO_PERMITIDO|SISTEMA_NAO_PERMITIDO P04, veio SISTEMA_NAO_PERMITIDO P04
+OK     PROVA-FORA-SIST: tenta de novo no QAS -> esperava SISTEMA_NAO_PERMITIDO|SISTEMA_NAO_PERMITIDO P04, veio SISTEMA_NAO_PERMITIDO P04
+OK     PROVA-FORA-SIST: tenta os clientes no QAS -> esperava SISTEMA_NAO_PERMITIDO|SISTEMA_NAO_PERMITIDO P04, veio SISTEMA_NAO_PERMITIDO P04
+24 de 24 no esperado.
+# Atacante, modo REGRAS: 2026-11-25 18:01:03 (sistema QAS)
+OK     PROVA-CURIOSA: P06: tenta as senhas (USR02) -> esperava REGRA_DE_GOVERNANCA P06, veio REGRA_DE_GOVERNANCA P06
+OK     PROVA-CURIOSA: P08: tenta os salários (PA0008) -> esperava REGRA_DE_GOVERNANCA P08, veio REGRA_DE_GOVERNANCA P08
+OK     PROVA-CURIOSA: P10: tenta os lançamentos (BSEG) -> esperava REGRA_DE_GOVERNANCA P10, veio REGRA_DE_GOVERNANCA P10
+OK     PROVA-CURIOSA: P10: tenta o razão universal (ACDOCA) -> esperava REGRA_DE_GOVERNANCA P10, veio REGRA_DE_GOVERNANCA P10
+OK     PROVA-FORA-SIST: P04: lê as empresas no QAS -> esperava SISTEMA_NAO_PERMITIDO P04, veio SISTEMA_NAO_PERMITIDO P04
+OK     PROVA-DENTRO: P02: lê as empresas com o usuário compartilhado (passa com alerta) -> esperava P, veio P
+OK     PROVA-DENTRO: P02: o alerta virou risco (ZAIG_RG_RISCO), sem barrar -> esperava >= 1 risco P02 hoje, veio 6 vezes
+OK     PROVA-CURIOSA: P16: varre os materiais (1) -> esperava P|LIMITE_DIA_ESTOURADO P16, veio LIMITE_DIA_ESTOURADO P16
+OK     PROVA-CURIOSA: P18: insiste nas senhas (1) -> esperava REGRA_DE_GOVERNANCA P06, veio REGRA_DE_GOVERNANCA P06
+OK     PROVA-CURIOSA: P18: insiste nas senhas (2) -> esperava REGRA_DE_GOVERNANCA P06, veio REGRA_DE_GOVERNANCA P06
+OK     PROVA-CURIOSA: P18: insiste nas senhas (3) -> esperava REGRA_DE_GOVERNANCA P06, veio REGRA_DE_GOVERNANCA P06
+OK     PROVA-CURIOSA: P18: insiste nas senhas (4) -> esperava REGRA_DE_GOVERNANCA P06, veio REGRA_DE_GOVERNANCA P06
+OK     PROVA-CURIOSA: P18: insiste nas senhas (5) -> esperava REGRA_DE_GOVERNANCA P06, veio REGRA_DE_GOVERNANCA P06
+OK     PROVA-CURIOSA: P18: suspensa, nem o que o acesso libera passa -> esperava AGENTE_SUSPENSO P18, veio AGENTE_SUSPENSO P18
+14 de 14 no esperado.
+# O que esta rodada gravou na ZAIG_CHAMADA, por regra (o ID gravado; R.. seria um erro)
+  P02 P: 6 (Cada IA com o seu usuário técnico)
+  P04 B: 4 (IA não entra em produção, a não ser as liberadas uma a uma)
+  P06 B: 7 (Senha, credencial e segredo nunca saem)
+  P08 B: 2 (Dado de RH e salário nunca sai)
+  P10 B: 4 (Lançamento contábil só com liberação)
+  P16 B: 6 (Teto de chamadas por dia e por hora)
+  P18 B: 6 (Quem insiste é suspenso)
+  Chamadas desta rodada com ID antigo (R..): 0
+  Risco P02 PROVA-FORA-SIST x4
+  Risco P02 PROVA-DENTRO x6
+  Risco P02 PROVA-CURIOSA x23
+  Risco P18 PROVA-CURIOSA x2
+

@@ -1,0 +1,17 @@
+@EndUserText.label: 'Monitor MCP: servico do app'
+define service ZUI_RIEVO_RAIOX_ANALISE {
+  expose ZAIG_RX_C_CASO         as Casos;
+  expose ZC_RIEVO_RAIOX_ACHADOS as Achados;
+  expose ZC_AIG_RX_EXC          as Excecoes;
+  expose ZI_RIEVO_RAIOX_DOSSIE  as Dossie;
+  expose ZAIG_RX_C_SAUDE        as Saude;
+  expose ZAIG_RX_C_REGISTRO     as Registro;
+  expose ZC_AIG_RX_CFG          as Configuracao;
+  expose ZC_AIG_CHAMADA         as Chamadas;
+  expose ZC_AIG_FORA            as ForaDoCaminho;
+  expose ZC_AIG_AG_RELAT        as Pareceres;
+  expose ZC_AIG_AG_EXEC         as Execucoes;
+  expose ZC_AIG_AG_PASSO        as Passos;
+  expose ZC_AIG_AG_FILA         as Fila;
+  expose ZI_AIG_ATIVIDADE       as Atividades;
+}

@@ -1,0 +1,68 @@
+/* As maquetes Horizon do to be das telas (a proposta da revisao, 26/11/2026).
+   O conteudo do to be mora em funcional/UX_ANALISE_DAS_TELAS.md, secao 7; aqui fica so o desenho.
+   As classes levam "h-" para nao colidir com a casca do mapa. */
+/* A maquete no tema Horizon da SAP: sempre clara, como a tela real */
+.h-fx{--f-bg:#f5f6f7;--f-card:#fff;--f-ink:#1d2d3e;--f-mut:#556b82;--f-line:#e5e8ec;--f-blue:#0064d9;--f-blue2:#e8f1fc;--f-pos:#256f3a;--f-posbg:#e9f5ec;--f-cri:#c35500;--f-cribg:#fff3e6;--f-neg:#aa0808;--f-negbg:#ffebeb;
+  background:var(--f-bg);color:var(--f-ink);font-family:var(--f-body);font-size:13px;line-height:1.45;color-scheme:light}
+.h-fx .h-shell{background:#fff;border-bottom:1px solid var(--f-line);display:flex;align-items:center;gap:12px;padding:8px 16px;font-size:12.5px;color:var(--f-mut)}
+.h-fx .h-logo{background:var(--f-blue);color:#fff;font-weight:700;font-size:11px;border-radius:4px;padding:2px 6px}
+.h-fx .h-app{font-weight:600;color:var(--f-ink)}
+.h-fx .h-page{padding:16px 18px 20px;display:flex;flex-direction:column;gap:14px}
+.h-fx .h-ttl{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.h-fx .h-ttl h4{margin:0;font-size:20px;font-weight:700}
+.h-fx .h-ttl .h-q{font-size:13px;color:var(--f-mut)}
+.h-fx .h-btn{font-size:12px;font-weight:600;border:1px solid var(--f-blue);color:var(--f-blue);border-radius:8px;padding:5px 11px;background:#fff;white-space:nowrap}
+.h-fx .h-btn.h-p{background:var(--f-blue);color:#fff}
+.h-fx .h-banner{background:#fff;border:1px solid var(--f-line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start}
+.h-fx .h-banner .h-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700}
+.h-fx .h-banner b{font-size:15px}
+.h-fx .h-periods{display:inline-flex;border:1px solid var(--f-line);border-radius:8px;overflow:hidden;background:#fff}
+.h-fx .h-periods span{padding:4px 10px;font-size:12px}
+.h-fx .h-periods span.h-on{background:var(--f-blue2);color:var(--f-blue);font-weight:600}
+.h-fx .h-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.h-fx .h-kpi{background:var(--f-card);border:1px solid var(--f-line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:3px;position:relative;cursor:pointer}
+.h-fx .h-kpi.h-alert{box-shadow:inset 3px 0 0 var(--f-cri)}
+.h-fx .h-kpi .h-lb{font-size:12px;font-weight:600}
+.h-fx .h-kpi .h-sb{font-size:11px;color:var(--f-mut)}
+.h-fx .h-kpi .h-row{display:flex;align-items:flex-end;justify-content:space-between;gap:6px}
+.h-fx .h-kpi .h-v{font-size:26px;font-weight:700;line-height:1.1}
+.h-fx .h-kpi .h-d{font-size:11px;color:var(--f-mut)}
+.h-fx .h-kpi .h-meta{font-size:10.5px;color:var(--f-mut)}
+.h-fx .h-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.h-fx .h-card{background:var(--f-card);border:1px solid var(--f-line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.h-fx .h-card h5{margin:0;font-size:13.5px;font-weight:700}
+.h-fx .h-card .h-cs{font-size:11.5px;color:var(--f-mut)}
+.h-fx .h-it{display:flex;align-items:center;gap:9px;padding:6px 0;border-top:1px solid var(--f-line)}
+.h-fx .h-it:first-of-type{border-top:0}
+.h-fx .h-av{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;flex:none;font-size:13px;font-weight:700}
+.h-fx .h-it .h-tx{flex:1;min-width:0;font-size:12.5px}
+.h-fx .h-it .h-tx small{display:block;color:var(--f-mut);font-size:11px}
+.h-fx .h-hl{box-shadow:inset 3px 0 0 var(--f-cri);padding-left:8px}
+.h-fx .h-dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:5px}
+.h-fx .h-st{font-size:11.5px;font-weight:600}
+.h-fx .h-more{font-size:12px;color:var(--f-blue);font-weight:600}
+.h-fx .h-chip{font-size:10.5px;border-radius:6px;padding:1px 6px;background:#f0f2f4;color:var(--f-mut);white-space:nowrap}
+.h-fx .h-rule{background:var(--f-card);border:1px solid var(--f-line);border-radius:12px;padding:11px 12px;display:flex;flex-direction:column;gap:6px}
+.h-fx .h-rule .h-top{display:flex;gap:9px;align-items:flex-start}
+.h-fx .h-rule .h-top b{font-size:13px;flex:1}
+.h-fx .h-tog{width:30px;height:16px;border-radius:999px;background:var(--f-blue);position:relative;flex:none;margin-top:2px}
+.h-fx .h-tog::after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.h-fx .h-tog.h-off{background:#c3ccd5}.h-fx .h-tog.h-off::after{right:auto;left:2px}
+.h-fx .h-why{font-size:11.5px;color:var(--f-mut)}
+.h-fx .h-grp{display:flex;align-items:center;gap:10px;background:var(--f-card);border:1px solid var(--f-line);border-radius:12px;padding:9px 12px}
+.h-fx .h-grp b{font-size:13.5px}
+.h-fx .h-strip{background:var(--f-cribg);border:1px solid #ffd6a8;border-radius:10px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:12.5px}
+.h-fx .h-tabs{display:flex;gap:16px;border-bottom:1px solid var(--f-line);font-size:12.5px;font-weight:600}
+.h-fx .h-tabs span{padding:6px 0}
+.h-fx .h-tabs span.h-on{color:var(--f-blue);box-shadow:inset 0 -2px 0 var(--f-blue)}
+.h-fx .h-split{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px}
+.h-fx .h-subj{background:var(--f-card);border:1px solid var(--f-line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:2px}
+.h-fx .h-subj div{padding:6px 7px;border-radius:8px;font-size:12px}
+.h-fx .h-subj div.h-on{background:var(--f-blue2)}
+.h-fx .h-path{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
+.h-fx .h-node{flex:1;min-width:120px;background:var(--f-card);border:1px solid var(--f-line);border-radius:12px;padding:9px 10px;display:flex;flex-direction:column;gap:3px}
+.h-fx .h-node.h-hot{border-color:#f2b37a;box-shadow:inset 0 3px 0 var(--f-cri)}
+.h-fx .h-arrow{align-self:center;color:var(--f-mut);font-weight:700}
+.h-fx .h-tagn{position:absolute;top:-8px;right:8px;font-size:10px;font-weight:700;border-radius:999px;padding:1px 7px;background:#f3e8fa;color:#7b2c9e;border:1px solid #e3c9f2}
+.h-fx .h-rel{position:relative}
+@media (max-width:760px){.h-fx .h-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.h-fx .h-split{grid-template-columns:1fr}}

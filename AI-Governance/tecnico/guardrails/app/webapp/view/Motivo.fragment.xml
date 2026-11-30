@@ -1,0 +1,58 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<!-- O motivo do selo vermelho: a regra quebrada, quando, com que dado, o porquê e o que fazer.
+	     Usado na ficha da IA e na janela que o selo abre (sem id: o fragmento entra duas vezes). -->
+	<VBox class="aigMotivo">
+		<Text text="{v>/motivo/frase}" class="aigFrase"/>
+		<Text text="{i18n>motivoPassouRegraQuer}" class="aigNota sapUiTinyMarginTop"/>
+		<Text text="{i18n>motivoFazer}" class="aigRotulo"/>
+		<FlexBox wrap="Wrap" class="aigGrade aigAcoes sapUiTinyMarginTop">
+			<VBox class="aigCartao aigAcao">
+				<HBox alignItems="Center"><core:Icon src="sap-icon://edit" size="1rem"/><Text text="{i18n>iaAjustarAcesso}" class="aigFrase sapUiTinyMarginBegin"/></HBox>
+				<Text text="{i18n>motivoPedidoEraTrabalho}" class="aigNota sapUiTinyMarginTop"/>
+				<Button text="{= ${i18n>motivoAjustarAcesso}.split('{0}').join(${v>/motivo/politicaNome} === undefined || ${v>/motivo/politicaNome} === null ? '' : ${v>/motivo/politicaNome})}" press=".onAjustarRegra" class="sapUiSmallMarginTop" width="100%"/>
+			</VBox>
+			<VBox class="aigCartao aigAcao">
+				<HBox alignItems="Center"><core:Icon src="sap-icon://discussion" size="1rem"/><Text text="{i18n>motivoFalarDono}" class="aigFrase sapUiTinyMarginBegin"/></HBox>
+				<Text text="{= ${i18n>motivoQuemRespondeIa}.split('{0}').join(${v>/motivo/dono} === undefined || ${v>/motivo/dono} === null ? '' : ${v>/motivo/dono})}" class="aigNota sapUiTinyMarginTop"/>
+				<Button text="{i18n>motivoCopiarMensagemDono}" icon="sap-icon://copy" press=".onFalarDono" class="sapUiSmallMarginTop" width="100%"/>
+			</VBox>
+			<VBox class="aigCartao aigAcao">
+				<HBox alignItems="Center"><core:Icon src="sap-icon://detail-view" size="1rem"/><Text text="{i18n>motivoAbrirInvestigacao}" class="aigFrase sapUiTinyMarginBegin"/></HBox>
+				<Text text="{i18n>motivoNaoEraTrabalho}" class="aigNota sapUiTinyMarginTop"/>
+				<Button text="{i18n>motivoAbrirInvestigacao}" type="Emphasized" press=".onInvestigarIa" class="sapUiSmallMarginTop" width="100%"/>
+			</VBox>
+		</FlexBox>
+		<Text text="{i18n>motivoPassou7Dias}" class="aigRotulo"/>
+		<VBox items="{path: 'v>/motivo/regras', templateShareable: false}">
+			<VBox class="aigCartao aigLargo aigQuebra sapUiTinyMarginTop">
+				<HBox alignItems="Center" justifyContent="SpaceBetween">
+					<HBox alignItems="Center">
+						<core:Icon src="{v>icone}" size="1.1rem" color="Negative" width="2.25rem" height="2.25rem" class="aigIcoRedondo">
+							<core:customData><core:CustomData key="cor" value="vermelho" writeToDom="true"/></core:customData>
+						</core:Icon>
+						<Text text="{v>regra}" class="aigFrase sapUiSmallMarginBegin"/>
+					</HBox>
+					<ObjectStatus text="{= ${i18n>motivo}.split('{0}').join(${v>n} === undefined || ${v>n} === null ? '' : ${v>n})}" state="Error" inverted="true"/>
+				</HBox>
+				<VBox class="aigPorque" visible="{= !!${v>porque}}">
+					<Text text="{i18n>motivoBarrado}" class="aigPorqueTitulo"/>
+					<Text text="{v>porque}"/>
+				</VBox>
+			</VBox>
+		</VBox>
+		<Text text="{i18n>motivoQuandoDado}" class="aigRotulo"/>
+		<List items="{path: 'v>/motivo/ultimas', templateShareable: false}" showSeparators="Inner" backgroundDesign="Transparent">
+			<CustomListItem>
+				<HBox alignItems="Start" class="sapUiTinyMargin">
+					<Text text="{v>quando}" class="aigQuando"/>
+					<VBox class="sapUiSmallMarginBegin">
+						<Text text="{v>regra}" class="aigFrase aigFraseMenor"/>
+						<Text text="{= ${i18n>motivoPediu}.split('{0}').join(${v>pediu} === undefined || ${v>pediu} === null ? '' : ${v>pediu})}" class="aigNota"/>
+						<Text text="{v>texto}" class="aigNota" visible="{= !!${v>texto}}"/>
+					</VBox>
+				</HBox>
+			</CustomListItem>
+		</List>
+		<Text text="{v>/motivo/entradas}" class="aigNota sapUiSmallMarginTop" visible="{= !!${v>/motivo/entradas}}"/>
+	</VBox>
+</core:FragmentDefinition>

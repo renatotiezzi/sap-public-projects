@@ -1,0 +1,32 @@
+{
+ "tabela": "ZAIG_CTRL_REGRA",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 3,
+ "dados": [
+  {
+   "CONTROLE_ID": "CPROVA01",
+   "REGRA_ID": "P02",
+   "ORIGEM": "E",
+   "ATIVA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 0
+  },
+  {
+   "CONTROLE_ID": "CPROVA02",
+   "REGRA_ID": "P03",
+   "ORIGEM": "E",
+   "ATIVA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 0
+  },
+  {
+   "CONTROLE_ID": "CPROVA03",
+   "REGRA_ID": "P02",
+   "ORIGEM": "E",
+   "ATIVA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 0
+  }
+ ]
+}

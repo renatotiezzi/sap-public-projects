@@ -1,0 +1,251 @@
+<mvc:View controllerName="aig.torrev2.controller.Main"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns="sap.m"
+	xmlns:f="sap.f" xmlns:card="sap.f.cards" xmlns:l="sap.ui.layout" xmlns:mc="sap.suite.ui.microchart"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" displayBlock="true" height="100%">
+	<!-- Torre de Controle V2 (A008, 26/11/2026): funcional/APROVACAO_DAS_QUATRO_TELAS.md 1.1, secao 1.2.
+	     Cinco blocos: a frase, os 4 numeros, "Pedem voce", o grafico por hora e as IAs. Sem rolagem interna. -->
+	<f:FlexibleColumnLayout id="fcl" layout="{v>/layout}" backgroundDesign="Solid">
+	<f:beginColumnPages>
+	<f:DynamicPage id="pInicio" headerExpanded="true" showFooter="false" busy="{v>/carregando}" busyIndicatorDelay="0">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>torreTitulo}" wrapping="true"/>
+				</f:heading>
+				<f:expandedContent>
+					<Label core:require="{formatMessage: 'sap/base/strings/formatMessage'}" text="{parts: ['i18n>torreSubtitulo', 'v>/atualizado'], formatter: 'formatMessage'}" wrapping="true"/>
+				</f:expandedContent>
+				<f:snappedContent>
+					<Label text="{v>/periodoTexto}"/>
+				</f:snappedContent>
+				<f:actions>
+					<Button icon="sap-icon://refresh" text="{i18n>torreAtualizar}" type="Transparent" press=".carregar"/>
+				</f:actions>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:header>
+			<f:DynamicPageHeader pinnable="true">
+				<VBox>
+					<HBox wrap="Wrap" alignItems="Center" class="sapUiTinyMarginBottom">
+						<SegmentedButton selectedKey="{v>/periodo}" selectionChange=".onPeriodo" width="22rem" class="sapUiSmallMarginEnd sapUiTinyMarginBottom">
+							<items>
+								<SegmentedButtonItem key="H" text="{i18n>torrePeriodoHoje}"/>
+								<SegmentedButtonItem key="7" text="{i18n>torrePeriodo7}"/>
+								<SegmentedButtonItem key="30" text="{i18n>torrePeriodo30}"/>
+								<SegmentedButtonItem key="1" text="{i18n>torrePeriodoUmDia}"/>
+							</items>
+						</SegmentedButton>
+						<DatePicker value="{path: 'v>/dia', type: 'sap.ui.model.type.Date', formatOptions: {style: 'medium'}}"
+							visible="{= ${v>/periodo} === '1'}" width="11rem" change=".carregar" class="sapUiSmallMarginEnd sapUiTinyMarginBottom"/>
+						<Text text="{v>/periodoTexto}" class="aigNota sapUiTinyMarginBottom"/>
+					</HBox>
+					<!-- 1. A frase do dia: a cor segue a regra (azul: a porta barrou e nada pede ninguem; laranja: caso ou
+					     pendencia aberta; vermelho: so com caso critico aberto) -->
+					<MessageStrip text="{v>/estado/frase}" type="{v>/estado/tipo}" showIcon="true" customIcon="{v>/estado/icone}" class="aigFraseV2"/>
+				</VBox>
+			</f:DynamicPageHeader>
+		</f:header>
+		<f:content>
+			<VBox>
+				<!-- P6: rota caida = "nao consegui ler", nunca zero; o dia 1 guia -->
+				<IllustratedMessage illustrationType="sapIllus-UnableToLoad" title="{i18n>torreErroTitulo}"
+					description="{v>/erroTexto}" visible="{= ${v>/tela} === 'erro'}" enableVerticalResponsiveness="true">
+					<additionalContent><Button text="{i18n>torreErroTentar}" icon="sap-icon://refresh" type="Emphasized" press=".carregar"/></additionalContent>
+				</IllustratedMessage>
+				<IllustratedMessage illustrationType="sapIllus-NoData" title="{i18n>torreVazioTitulo}"
+					description="{i18n>torreVazioDescricao}"
+					visible="{= ${v>/tela} === 'vazio'}" enableVerticalResponsiveness="true">
+					<additionalContent><Button text="{i18n>torreVazioConectar}" icon="sap-icon://chain-link" type="Emphasized" press=".onConectarPrimeira"/></additionalContent>
+				</IllustratedMessage>
+				<MessageStrip text="{v>/parcial}" type="Warning" showIcon="true" visible="{= !!${v>/parcial} &amp;&amp; ${v>/tela} === 'ok'}" class="sapUiSmallMarginBottom"/>
+				<VBox visible="{= ${v>/tela} === 'ok'}">
+				<!-- 2. Os quatro numeros, cada um com o micrografico das 24 horas; clicar filtra a tela -->
+				<FlexBox wrap="Wrap" class="aigCards">
+					<items>
+						<GenericTile header="{i18n>torreTileIas}" subheader="{v>/cards/ias/sub}" press=".onCard" frameType="TwoByOne" class="aigTileV2">
+							<customData>
+								<core:CustomData key="card" value="ias"/>
+								<core:CustomData key="anormal" value="{v>/cards/ias/anormal}" writeToDom="true"/>
+								<core:CustomData key="atencao" value="{i18n>torreTileAtencao}" writeToDom="true"/>
+								<core:CustomData key="ativo" value="{= ${v>/filtro} === 'ias' ? 'sim' : 'nao'}" writeToDom="true"/>
+							</customData>
+							<TileContent footer="{v>/cards/ias/rodape}" footerColor="{v>/cards/ias/rodapeCor}">
+								<NumericContent value="{v>/cards/ias/valor}" valueColor="{v>/cards/ias/cor}" withMargin="false" icon="sap-icon://da-2"/>
+							</TileContent>
+							<TileContent>
+								<mc:LineMicroChart size="Responsive" height="2.5rem" points="{path: 'v>/cards/ias/micro', templateShareable: false}" color="{v>/cards/ias/microCor}" showPoints="false">
+									<mc:LineMicroChartPoint x="{v>x}" y="{v>y}"/>
+								</mc:LineMicroChart>
+							</TileContent>
+						</GenericTile>
+						<GenericTile header="{i18n>torreTilePct}" subheader="{v>/cards/pct/sub}" press=".onCard" frameType="TwoByOne" class="aigTileV2">
+							<customData>
+								<core:CustomData key="card" value="pct"/>
+								<core:CustomData key="anormal" value="{v>/cards/pct/anormal}" writeToDom="true"/>
+								<core:CustomData key="atencao" value="{i18n>torreTileAtencao}" writeToDom="true"/>
+								<core:CustomData key="ativo" value="{= ${v>/filtro} === 'pct' ? 'sim' : 'nao'}" writeToDom="true"/>
+							</customData>
+							<TileContent footer="{v>/cards/pct/rodape}" footerColor="{v>/cards/pct/rodapeCor}">
+								<NumericContent value="{v>/cards/pct/valor}" scale="%" valueColor="{v>/cards/pct/cor}" withMargin="false"/>
+							</TileContent>
+							<TileContent>
+								<mc:LineMicroChart size="Responsive" height="2.5rem" points="{path: 'v>/cards/pct/micro', templateShareable: false}" color="{v>/cards/pct/microCor}" showPoints="false">
+									<mc:LineMicroChartPoint x="{v>x}" y="{v>y}"/>
+								</mc:LineMicroChart>
+							</TileContent>
+						</GenericTile>
+						<GenericTile header="{i18n>torreTileChamadas}" subheader="{v>/cards/chamadas/sub}" press=".onCard" frameType="TwoByOne" class="aigTileV2">
+							<customData>
+								<core:CustomData key="card" value="chamadas"/>
+								<core:CustomData key="anormal" value="{v>/cards/chamadas/anormal}" writeToDom="true"/>
+								<core:CustomData key="atencao" value="{i18n>torreTileAtencao}" writeToDom="true"/>
+								<core:CustomData key="ativo" value="{= ${v>/filtro} === 'chamadas' ? 'sim' : 'nao'}" writeToDom="true"/>
+							</customData>
+							<TileContent footer="{v>/cards/chamadas/rodape}" footerColor="{v>/cards/chamadas/rodapeCor}">
+								<NumericContent value="{v>/cards/chamadas/valor}" valueColor="Neutral" withMargin="false" icon="sap-icon://connected"/>
+							</TileContent>
+							<TileContent>
+								<mc:LineMicroChart size="Responsive" height="2.5rem" points="{path: 'v>/cards/chamadas/micro', templateShareable: false}" color="{v>/cards/chamadas/microCor}" showPoints="false">
+									<mc:LineMicroChartPoint x="{v>x}" y="{v>y}"/>
+								</mc:LineMicroChart>
+							</TileContent>
+						</GenericTile>
+						<GenericTile header="{i18n>torreTileCasos}" subheader="{v>/cards/casos/sub}" press=".onCard" frameType="TwoByOne" class="aigTileV2">
+							<customData>
+								<core:CustomData key="card" value="casos"/>
+								<core:CustomData key="anormal" value="{v>/cards/casos/anormal}" writeToDom="true"/>
+								<core:CustomData key="atencao" value="{i18n>torreTileAtencao}" writeToDom="true"/>
+								<core:CustomData key="ativo" value="{= ${v>/filtro} === 'casos' ? 'sim' : 'nao'}" writeToDom="true"/>
+							</customData>
+							<TileContent footer="{v>/cards/casos/rodape}" footerColor="{v>/cards/casos/rodapeCor}">
+								<NumericContent value="{v>/cards/casos/valor}" valueColor="{v>/cards/casos/cor}" withMargin="false" icon="sap-icon://alert"/>
+							</TileContent>
+							<TileContent>
+								<mc:LineMicroChart size="Responsive" height="2.5rem" points="{path: 'v>/cards/casos/micro', templateShareable: false}" color="{v>/cards/casos/microCor}" showPoints="false">
+									<mc:LineMicroChartPoint x="{v>x}" y="{v>y}"/>
+								</mc:LineMicroChart>
+							</TileContent>
+						</GenericTile>
+					</items>
+				</FlexBox>
+				<MessageStrip text="{v>/filtroTexto}" type="Information" showIcon="true" showCloseButton="true" close=".onLimparFiltro"
+					visible="{= !!${v>/filtro} }" class="sapUiTinyMarginBottom"/>
+
+				<!-- 3. Pedem voce: ate 3 itens, cada um com icone, frase de negocio, valor e botao -->
+				<f:Card class="aigCard sapUiSmallMarginBottom">
+					<f:header><card:Header title="{i18n>torrePedemTitulo}" subtitle="{v>/pedemSub}" iconSrc="sap-icon://action"/></f:header>
+					<f:content>
+						<VBox width="100%">
+							<HBox alignItems="Center" class="aigNadaPede" visible="{= ${v>/pedem}.length === 0 }">
+								<core:Icon src="sap-icon://sys-enter-2" size="1.25rem" class="aigNadaIcone"/>
+								<Text text="{i18n>torreNadaPede}" class="sapUiSmallMarginBegin"/>
+							</HBox>
+							<List items="{path: 'v>/pedem', templateShareable: false}" visible="{= ${v>/pedem}.length > 0 }" showSeparators="Inner" backgroundDesign="Transparent">
+								<CustomListItem>
+									<HBox alignItems="Center" justifyContent="SpaceBetween" class="aigPedeItem">
+										<customData><core:CustomData key="cor" value="{v>cor}" writeToDom="true"/></customData>
+										<HBox alignItems="Center" class="aigTituloBox">
+											<core:Icon src="{v>icone}" size="1.25rem" class="aigPedeIcone"/>
+											<VBox class="sapUiSmallMarginBegin aigTituloBox">
+												<Text text="{v>frase}" class="aigPedeFrase"/>
+												<Text text="{v>sub}" class="aigNota"/>
+											</VBox>
+										</HBox>
+										<HBox alignItems="Center">
+											<ObjectNumber number="{v>valor}" unit="{v>unidade}" state="{v>estado}" class="sapUiSmallMarginEnd"/>
+											<Button text="{v>botao}" type="Emphasized" press=".onPede"/>
+										</HBox>
+									</HBox>
+								</CustomListItem>
+							</List>
+						</VBox>
+					</f:content>
+				</f:Card>
+
+				<l:Grid defaultSpan="XL7 L7 M12 S12" hSpacing="1" vSpacing="1" class="sapUiNoContentPadding">
+					<!-- 4. O grafico: a barrada em cor neutra, o caso em laranja -->
+					<f:Card class="aigCard">
+						<f:header><card:Header title="{v>/tituloSerie}" subtitle="{i18n>torreSerieSub}" iconSrc="sap-icon://line-chart"/></f:header>
+						<f:content>
+							<viz:VizFrame id="vfSerie" vizType="line" width="100%" height="300px" uiConfig="{applicationSet:'fiori'}" selectData=".onSelSerie">
+								<viz:dataset>
+									<viz.data:FlattenedDataset data="{v>/serie}">
+										<viz.data:dimensions><viz.data:DimensionDefinition identity="Quando" name="{i18n>torreSerieQuando}" value="{v>Rotulo}"/></viz.data:dimensions>
+										<viz.data:measures>
+											<viz.data:MeasureDefinition identity="Permitidas" name="{i18n>torreSeriePermitidas}" value="{v>Permitidas}"/>
+											<viz.data:MeasureDefinition identity="Barradas" name="{i18n>torreSerieBarradas}" value="{v>Barradas}"/>
+											<viz.data:MeasureDefinition identity="Casos" name="{i18n>torreSerieCasos}" value="{v>Casos}"/>
+										</viz.data:measures>
+									</viz.data:FlattenedDataset>
+								</viz:dataset>
+								<viz:feeds>
+									<viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Permitidas,Barradas,Casos"/>
+									<viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Quando"/>
+								</viz:feeds>
+							</viz:VizFrame>
+						</f:content>
+					</f:Card>
+					<!-- 5. As IAs no periodo: ate 5, sem rolagem interna; o selo diz o estado em uma palavra -->
+					<f:Card class="aigCard">
+						<f:layoutData><l:GridData span="XL5 L5 M12 S12"/></f:layoutData>
+						<f:header><card:Header title="{i18n>torreIasTitulo}" subtitle="{v>/iasSub}" iconSrc="sap-icon://da-2"/></f:header>
+						<f:content>
+							<VBox width="100%">
+								<VBox items="{path: 'v>/iasVisiveis', templateShareable: false}">
+									<HBox class="aigIa" alignItems="Center" justifyContent="SpaceBetween">
+										<customData><core:CustomData key="cor" value="{v>Cor}" writeToDom="true"/></customData>
+										<VBox class="aigTituloBox">
+											<Link text="{v>Nome}" press=".onNomeIa" class="aigIaNome"/>
+											<Text text="{v>Linha}" class="aigCartaoSub" maxLines="2" visible="{= !!${v>Linha} }"/>
+										</VBox>
+										<ObjectStatus text="{v>Selo}" state="{v>Estado}" inverted="true" class="sapUiSmallMarginBegin"/>
+									</HBox>
+								</VBox>
+								<Link text="{v>/verTodasTexto}" press=".onVerTodas" visible="{= !!${v>/verTodasTexto} }" class="sapUiSmallMargin"/>
+							</VBox>
+						</f:content>
+					</f:Card>
+				</l:Grid>
+				</VBox>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+	</f:beginColumnPages>
+	<f:midColumnPages>
+		<!-- O painel lateral da pendencia: os botoes que a Pendencia ja tem (iniciar, corrigir, fechar) -->
+		<Page id="pPend" title="{= ${v>/painel} === 'EVID' ? ${i18n>torreEvidPainelTitulo} : ${v>/pend/Numero} }" showNavButton="false" busy="{v>/pendOcupada}" busyIndicatorDelay="0">
+			<headerContent>
+				<Button icon="sap-icon://decline" tooltip="{i18n>torrePainelFechar}" type="Transparent" press=".onFecharPainel"/>
+			</headerContent>
+			<content>
+				<!-- P8: a evidencia a validar, com validar e reprovar -->
+				<VBox class="sapUiSmallMargin" visible="{= ${v>/painel} === 'EVID' }">
+					<Title text="{v>/evid/Titulo}" wrapping="true" level="H3"/>
+					<Label text="{i18n>torreEvidGuarda}" class="sapUiSmallMarginTop"/><Text text="{v>/evid/Conteudo}"/>
+					<Text text="{v>/evid/coletada}" class="aigNota sapUiSmallMarginTop"/>
+					<HBox class="sapUiSmallMarginTop">
+						<Button text="{i18n>torreEvidValidar}" icon="sap-icon://accept" type="Accept" press=".onEvidValidar" class="sapUiTinyMarginEnd"/>
+						<Button text="{i18n>torreEvidReprovar}" icon="sap-icon://decline" type="Reject" press=".onEvidReprovar"/>
+					</HBox>
+				</VBox>
+				<VBox class="sapUiSmallMargin" visible="{= ${v>/painel} !== 'EVID' }">
+					<Title text="{v>/pend/Titulo}" wrapping="true" level="H3"/>
+					<ObjectStatus text="{v>/pend/estadoTexto}" state="{v>/pend/estadoCor}" inverted="true" class="sapUiTinyMarginTop"/>
+					<Label text="{i18n>torrePendDono}" class="sapUiSmallMarginTop"/><Text text="{v>/pend/Dono}"/>
+					<Label text="{i18n>torrePendPrazo}" class="sapUiSmallMarginTop"/><Text text="{v>/pend/prazoTexto}"/>
+					<Label text="{i18n>torrePendPasso}" class="sapUiSmallMarginTop"/><Text text="{v>/pend/Passo}"/>
+					<Label text="{i18n>torrePendOrigem}" class="sapUiSmallMarginTop"/><Text text="{v>/pend/origemTexto}"/>
+					<Label text="{i18n>torrePendProva}" class="sapUiSmallMarginTop" visible="{= !!${v>/pend/Prova} }"/><Text text="{v>/pend/Prova}" visible="{= !!${v>/pend/Prova} }"/>
+					<TextArea value="{v>/pendTexto}" rows="3" width="100%" placeholder="{v>/pendDica}" visible="{= ${v>/pend/Estado} === 'A' || ${v>/pend/Estado} === 'C' || ${v>/pend/Estado} === 'V' }" class="sapUiSmallMarginTop"/>
+					<HBox class="sapUiSmallMarginTop" wrap="Wrap">
+						<Button text="{i18n>torrePendIniciar}" icon="sap-icon://media-play" type="Emphasized" press=".onPendIniciar" visible="{= ${v>/pend/Estado} === 'A' }" class="sapUiTinyMarginEnd"/>
+						<Button text="{i18n>torrePendCorrigir}" icon="sap-icon://edit" type="Emphasized" press=".onPendCorrigir" visible="{= ${v>/pend/Estado} === 'A' || ${v>/pend/Estado} === 'C' }" class="sapUiTinyMarginEnd"/>
+						<Button text="{i18n>torrePendFechar}" icon="sap-icon://accept" type="Emphasized" press=".onPendFechar" visible="{= ${v>/pend/Estado} === 'C' || ${v>/pend/Estado} === 'V' }"/>
+					</HBox>
+				</VBox>
+			</content>
+		</Page>
+	</f:midColumnPages>
+	</f:FlexibleColumnLayout>
+</mvc:View>

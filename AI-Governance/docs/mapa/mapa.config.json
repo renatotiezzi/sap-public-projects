@@ -1,0 +1,181 @@
+{
+ "projeto": "RIEVO — AI Governance for SAP",
+ "niveis": [
+  "Parte",
+  "Peça",
+  "Passo"
+ ],
+ "estados": {
+  "ok": {
+   "rotulo": "existe e testado",
+   "cor": "#2f7d32"
+  },
+  "parcial": {
+   "rotulo": "falta parte",
+   "cor": "#c98a1c"
+  },
+  "falta": {
+   "rotulo": "a construir",
+   "cor": "#8a93a2"
+  }
+ },
+ "organismos": [
+  {
+   "id": "ag",
+   "nome": "Agentes",
+   "sub": "quem pede",
+   "cor": "#8a8f96",
+   "descricao": "Claude, Copilot, Joule e scripts pedindo ao SAP em nome de uma pessoa."
+  },
+  {
+   "id": "regra",
+   "nome": "Regra do cliente",
+   "sub": "quem manda",
+   "cor": "#6a5fd0",
+   "descricao": "Escrita uma vez no app Fiori; vira o Cedar do Portão, o protocolo do agente e o critério da Ronda."
+  },
+  {
+   "id": "portao",
+   "nome": "Portão",
+   "sub": "anel 1 · a porta única",
+   "cor": "#0f8a6a",
+   "descricao": "Todo agente passa por ele: o protocolo primeiro, depois deixa e alerta; barra só o proibido e o suspeito."
+  },
+  {
+   "id": "fechada",
+   "nome": "Porta fechada",
+   "sub": "anel 2 · rede e chaves",
+   "cor": "#3f6f5a",
+   "descricao": "O HANA só aceita o IP do Portão; o Web Dispatcher, o Cloud Connector e o UCON só deixam passar o que vem dele."
+  },
+  {
+   "id": "sap",
+   "nome": "SAP do cliente",
+   "sub": "S/4, BTP, CPI, HANA",
+   "cor": "#2f78c4",
+   "descricao": "Onde estão os dados, as integrações e os jobs."
+  },
+  {
+   "id": "registro",
+   "nome": "Registro nativo",
+   "sub": "anel 3 · o SAP anota",
+   "cor": "#7a5c2e",
+   "descricao": "Security Audit Log, RAL, BTP Audit Log e a auditoria do HANA: o rastro de qualquer caminho."
+  },
+  {
+   "id": "ronda",
+   "nome": "Ronda",
+   "sub": "anel 4 · os jobs",
+   "cor": "#b0476f",
+   "descricao": "A cada 5 minutos lê os registros, acha o agente, compara com as regras e alerta."
+  },
+  {
+   "id": "wz",
+   "nome": "Work Zone",
+   "sub": "o monitor",
+   "cor": "#2f7bd8",
+   "descricao": "Onde o cliente vê os achados com dono e marca quem é proibido por MCP."
+  },
+  {
+   "id": "prova",
+   "nome": "Prova",
+   "sub": "auditoria e custódia",
+   "cor": "#a0671c",
+   "descricao": "O que aconteceu, encadeado por hash e assinado por salto."
+  }
+ ],
+ "sistemaDoOrganismo": {
+  "ag": "Agentes",
+  "regra": "Regra do cliente",
+  "portao": "Portão",
+  "fechada": "Porta fechada",
+  "sap": "SAP do cliente",
+  "registro": "Registro nativo",
+  "ronda": "Ronda",
+  "wz": "Work Zone",
+  "prova": "Prova"
+ },
+ "gruposLista": [
+  {
+   "id": "portao",
+   "nome": "Pelo Portão",
+   "cor": "#0f8a6a"
+  },
+  {
+   "id": "fora",
+   "nome": "Por fora do Portão",
+   "cor": "#b0476f"
+  }
+ ],
+ "cenarios": [
+  {
+   "c": "primeira-vez",
+   "n": "Um MCP chega pela primeira vez",
+   "g": "portao",
+   "w": "Leva o protocolo do cliente, não o dado.",
+   "p": []
+  },
+  {
+   "c": "leitura",
+   "n": "Um agente pede uma leitura que o cliente permite",
+   "g": "portao",
+   "w": "Passa, com o CPF escondido e tudo gravado.",
+   "p": []
+  },
+  {
+   "c": "fora-da-regra",
+   "n": "Um agente faz algo fora da regra",
+   "g": "portao",
+   "w": "Passa, o alerta sai em minutos, e o dono marca o agente como proibido.",
+   "p": []
+  },
+  {
+   "c": "por-fora",
+   "n": "Alguém tenta entrar por fora do Portão",
+   "g": "fora",
+   "w": "A porta fechada barra, o registro anota, a Ronda alerta.",
+   "p": []
+  },
+  {
+   "c": "robo",
+   "n": "Um robô usa o login de uma pessoa",
+   "g": "fora",
+   "w": "O SAP aceita, mas o registro nativo e a Ronda pegam o padrão.",
+   "p": []
+  },
+  {
+   "c": "raio-x",
+   "n": "O Raio-X do ambiente",
+   "g": "fora",
+   "w": "O registro desligado, a integração morta, a chave fora do cofre.",
+   "p": []
+  }
+ ],
+ "leitores": [
+  {
+   "leitor": "esteira",
+   "arquivo": "docs/ARQUITETURA.md",
+   "titulo": "O produto, peça a peça"
+  },
+  {
+   "leitor": "historias",
+   "arquivo": "docs/ARQUITETURA.md",
+   "historias": {
+    "primeira-vez": "Um MCP chega pela primeira vez",
+    "leitura": "Um agente pede uma leitura",
+    "fora-da-regra": "Um agente faz algo fora",
+    "por-fora": "Alguém tenta entrar por fora",
+    "robo": "Um robô usa o login",
+    "raio-x": "O Raio-X do ambiente"
+   }
+  },
+  {
+   "leitor": "decisoes",
+   "pasta": "docs/decisoes",
+   "palavras": {
+    "nome": "wz/o-monitor"
+   }
+  }
+ ],
+ "nivelInicial": 2
+}

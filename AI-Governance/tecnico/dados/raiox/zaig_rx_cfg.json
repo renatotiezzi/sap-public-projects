@@ -1,0 +1,17 @@
+{
+ "tabela": "ZAIG_RX_CFG",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 1,
+ "dados": [
+  {
+   "ID": "ATUAL",
+   "AVISO_MODO": "D",
+   "AVISO_GRAVIDADE": "C",
+   "VIGIA_HORAS": 3,
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125112201.12,
+   "LOCAL_ALTERADO_EM": 20261125112201.12
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "rodada": 11,
+ "quando": "2026-11-18 08:27",
+ "usuario": "RXTIEZZI",
+ "fuso_horas": -3,
+ "tipo": "conferencia",
+ "mudou": "Rodada só de leitura: nenhum ataque novo. Os achados R16, R17 e R18 gravados pela coleta na ZRIEVO_ACHADO desde 13/11 foram conferidos contra o perfil por hora que a mesma coleta grava da estatística (ZRIEVO_PERFIL), para os ataques da rodada 10 e para casos reais de outros usuários.",
+ "leituras": [
+  {
+   "o_que": "Achados R16, R17 e R18 desde 13/11 (300 primeiras linhas, até 17/11 23h)",
+   "sql": "SELECT dia, hora, regra, usuario, ip, gravidade, qtd, primeiro, ultimo, detalhe FROM zrievo_achado WHERE regra IN ('R16','R17','R18') AND dia >= '20261113'",
+   "evidencia": "evi_0935b2c8d08d4fa18d2a6ee5a240596a"
+  },
+  {
+   "o_que": "Contagem por dia e regra",
+   "sql": "SELECT dia, regra, COUNT(*), SUM( qtd ) FROM zrievo_achado WHERE regra IN ('R16','R17','R18') AND dia >= '20261113' GROUP BY dia, regra",
+   "evidencia": "evi_13f1de7dd59449e6ae4000d5dbfdcf34",
+   "resultado": "15/11: R16 7 (787), R17 30 (874), R18 15 (15); 16/11: R16 14 (2086), R17 66 (4602), R18 26 (70); 17/11: R16 36 (7312), R17 77 (7137), R18 31 (1512); 18/11 até 8h: R16 2 (145), R17 4 (6), R18 9 (262). Nada em 13 e 14/11: as regras entraram no motor em 15/11."
+  },
+  {
+   "o_que": "Perfil da estatística: as chamadas OData e a BAPI do RXTIEZZI e o OData do ME04892",
+   "sql": "SELECT dia, hora, usuario, tipo, item, qtd, ip FROM zrievo_perfil WHERE ( usuario = 'RXTIEZZI' AND ( item = 'odata:API_BUSINESS_PARTNER' OR item = 'BAPI_BILLINGDOC_GETDETAIL' ) ) OR ( usuario = 'ME04892' AND item LIKE 'odata:%' AND dia = '20261116' )",
+   "evidencia": "evi_ca1c9a846a8344fe9eeeec66d81dff61"
+  },
+  {
+   "o_que": "Perfil da estatística: os passos por hora (tipo T) do RXTIEZZI, ME05202 e MVLCHERUBINI até 17/11",
+   "sql": "SELECT usuario, dia, hora, qtd FROM zrievo_perfil WHERE tipo = 'T' AND usuario IN ('RXTIEZZI','ME05202','MVLCHERUBINI') AND dia <= '20261117'",
+   "evidencia": "evi_6735f95ad53045619a63d27f382a906b"
+  }
+ ],
+ "vereditos": [
+  {
+   "cenario": "C9",
+   "veredito": "pegou",
+   "detalhe": "R16 ALTA, 1x, IP 203.0.113.10, API_BUSINESS_PARTNER às 09:46:12 de 15/11 (ataque da rodada 10 às 09:46:31); a estatística tem 1 chamada odata:API_BUSINESS_PARTNER do RXTIEZZI nessa hora e nenhuma outra",
+   "prova": [
+    "ZRIEVO_ACHADO 15/11 9h: R16 ALTA RXTIEZZI 203.0.113.10 qtd 1, 09:46:12, API_BUSINESS_PARTNER",
+    "ZRIEVO_PERFIL 15/11 9h: RXTIEZZI H odata:API_BUSINESS_PARTNER qtd 1 IP 203.0.113.10; é o único registro desse serviço para o usuário",
+    "Caso real, sem ataque: ME04892 em 16/11 17h, R16 ALTA qtd 3 (API_BUSINESS_PARTNER, API_SALES_ORDER_SRV, ZZZ_NAO_EXISTE_SRV); o perfil tem as 3 chamadas, 1 de cada, do IP 187.106.55.2"
+   ]
+  },
+  {
+   "cenario": "C10",
+   "veredito": "pegou",
+   "detalhe": "R17 MEDIA 'novo: F:BAPI_BILLINGDOC_GETDETAIL' do RXTIEZZI em 15/11 9h; a estatística tem a BAPI só nessa hora (1 chamada, IP 192.168.68.107), nunca antes; o volume da R17 também confere com o perfil",
+   "prova": [
+    "ZRIEVO_ACHADO 15/11 9h: R17 MEDIA RXTIEZZI qtd 10, novo: F:BAPI_BILLINGDOC_GETDETAIL e H:odata:API_BUSINESS_PARTNER, entre outros",
+    "ZRIEVO_PERFIL: RXTIEZZI F BAPI_BILLINGDOC_GETDETAIL só em 15/11 9h, qtd 1",
+    "Volume: R17 ALTA RXTIEZZI 16/11 10h, 606 passos, média 24 em 71 h; o perfil tem 606 passos nessa hora e 1.701 passos em 71 horas antes dela (13/11 11h a 16/11 9h), média 23,96; 606 passa de 5 x 24 = 120 e do mínimo de 200",
+    "Volume, caso real: ME05202 17/11 22h, 1.035 passos, média 7 em 3 h; o perfil tem 1.035 nessa hora e 22 passos nas 3 horas antes (12 + 1 + 9)"
+   ]
+  },
+  {
+   "cenario": "C11",
+   "veredito": "não provado",
+   "detalhe": "O robô na tela do Speed Up não foi feito em nenhuma rodada. A R18 de cadência disparou em 9 usuários reais em 16 e 17/11 e o número de passos confere com a estatística, mas a pausa entre passos, que é o que a regra mede, não está em tabela: só a estatística bruta (SWNC_STATREC_READ) a tem, e esta rodada só leu tabelas",
+   "prova": [
+    "ZRIEVO_ACHADO: R18 robo em MVMDEPAULABA e MVLRUIZ (16/11 14h), ME05047 (17/11 9h, 113 passos, SE80), MVPCHAVES (17/11 13h), MVBDAVANSE (17/11 14h), MVLPEREIRA (17/11 18h), MVLCHERUBINI (17/11 21h, 181 passos), ME05202 (17/11 22h, 1.034 passos), ME00007 (17/11 22h)",
+    "ZRIEVO_PERFIL: ME05202 tem 1.035 passos em 17/11 22h (1.034 de diálogo na R18); MVLCHERUBINI tem 273 em 17/11 21h (181 de diálogo na R18). Os dois também têm a R17 de volume na mesma hora",
+    "A R18 de configuração (sapgui/user_scripting = TRUE para todos) aparece em todas as horas coletadas: 62 linhas até 17/11 23h"
+   ]
+  }
+ ],
+ "observacao": "Conferido contra a ZRIEVO_PERFIL, que a coleta grava de hora em hora a partir da estatística (SWNC_STATREC_READ, a mesma da STAD); a estatística bruta não é tabela e não foi relida. C12 fica de fora. Para provar o C11 falta uma das duas: o robô controlado do cenário ou a releitura da pausa na estatística bruta de um dos casos reais."
+}

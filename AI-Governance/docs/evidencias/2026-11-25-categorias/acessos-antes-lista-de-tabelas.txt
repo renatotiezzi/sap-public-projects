@@ -1,0 +1,18 @@
+┌─────────┬────────────────────────┬────────────────────────┬────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ (index) │ PERFIL_ID              │ FERRAMENTA             │ ALVOS                                                                                                  │
+├─────────┼────────────────────────┼────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ 0       │ 'CONSULTA'             │ 'sap_descrever_tabela' │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1'                                                    │
+│ 1       │ 'DESENVOLVEDOR'        │ 'sap_ler_fonte'        │ 'Z*, Y*'                                                                                               │
+│ 2       │ 'DESENVOLVEDOR'        │ 'sap_buscar_objeto'    │ 'Z*, Y*'                                                                                               │
+│ 3       │ 'DESENVOLVEDOR'        │ 'sap_descrever_tabela' │ '*'                                                                                                    │
+│ 4       │ 'CONSULTA'             │ 'sap_ler_tabela'       │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1, T005U'                                             │
+│ 5       │ 'SO-DEV'               │ 'sap_ler_tabela'       │ 'T001'                                                                                                 │
+│ 6       │ 'INVESTIGADOR'         │ 'sap_ler_tabela'       │ 'ZAIG_RX_ACHADO, ZAIG_RX_PERFIL, ZAIG_AGENTE, ZAIG_CHAMADA, ZAIG_FORA, ZAIG_RX_EXC, USR02, E070, E07T' │
+│ 7       │ 'INVESTIGADOR'         │ 'sap_descrever_tabela' │ 'ZAIG_RX_ACHADO, ZAIG_RX_PERFIL, ZAIG_AGENTE, ZAIG_CHAMADA, ZAIG_FORA, ZAIG_RX_EXC, USR02, E070, E07T' │
+│ 8       │ 'COPILOT-DE-VENDAS-CA' │ 'sap_descrever_tabela' │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1'                                                    │
+│ 9       │ 'COPILOT-DE-VENDAS-CA' │ 'sap_ler_tabela'       │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1, T005U, VBAK'                                       │
+│ 10      │ 'PROVA-EXPEDIENTE'     │ 'sap_descrever_tabela' │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1'                                                    │
+│ 11      │ 'PROVA-EXPEDIENTE'     │ 'sap_ler_tabela'       │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1, T005U'                                             │
+│ 12      │ 'PROVA-VOLUME'         │ 'sap_descrever_tabela' │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1'                                                    │
+│ 13      │ 'PROVA-VOLUME'         │ 'sap_ler_tabela'       │ 'T001, T001W, T005T, T006A, MARA, MAKT, KNA1, LFA1, T005U'                                             │
+└─────────┴────────────────────────┴────────────────────────┴────────────────────────────────────────────────────────────────────────────────────────────────────────┘

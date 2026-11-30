@@ -1,0 +1,257 @@
+<mvc:View controllerName="aig.raioxv2.controller.Main"
+	xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns="sap.m" xmlns:f="sap.f"
+	xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" displayBlock="true" height="100%">
+	<f:DynamicPage id="pagina" headerExpanded="true" showFooter="false" busy="{d>/carregando}" busyIndicatorDelay="0">
+		<f:title>
+			<f:DynamicPageTitle>
+				<f:heading>
+					<Title text="{i18n>cabInvestigacaoIaFazendo}" wrapping="true"/>
+				</f:heading>
+				<f:expandedContent>
+					<Label text="{i18n>cabEscolhaIaPessoa}" wrapping="true"/>
+				</f:expandedContent>
+			</f:DynamicPageTitle>
+		</f:title>
+		<f:content>
+			<VBox>
+			<!-- P6 (27/11/2026): rota caida = "nao consegui ler"; ninguem na semana = o dia 1, que guia -->
+			<IllustratedMessage illustrationType="sapIllus-UnableToLoad" title="{i18n>rxErroQuemTitulo}"
+				description="{d>/erroTexto}" visible="{= ${d>/tela} === 'erro'}" enableVerticalResponsiveness="true">
+				<additionalContent><Button text="{i18n>rxTentarDeNovo}" icon="sap-icon://refresh" type="Emphasized" press=".aoTentarDeNovo"/></additionalContent>
+			</IllustratedMessage>
+			<IllustratedMessage illustrationType="sapIllus-NoActivities" title="{i18n>rxVazioTitulo}"
+				description="{i18n>rxVazioDescricao}"
+				visible="{= ${d>/tela} === 'vazio'}" enableVerticalResponsiveness="true">
+				<additionalContent><Button text="{i18n>rxVerIas}" icon="sap-icon://da-2" type="Emphasized" press=".aoVerIas"/></additionalContent>
+			</IllustratedMessage>
+			<MessageStrip text="{d>/parcial}" type="Warning" showIcon="true" visible="{= !!${d>/parcial} &amp;&amp; ${d>/tela} === 'ok'}" class="sapUiSmallMarginBottom"/>
+			<FlexBox class="aigTela" alignItems="Start" wrap="Wrap" visible="{= ${d>/tela} === 'ok'}">
+
+				<!-- ============ ESCOLHER QUEM ============ -->
+				<VBox class="aigQuem">
+					<!-- I1 (27/11/2026): a explicacao abre sob demanda, no icone de ajuda -->
+					<HBox alignItems="Center" class="sapUiSmallMarginBottom">
+						<Title text="{i18n>paginaQuemInvestigar}" level="H3"/>
+						<core:Icon src="sap-icon://hint" tooltip="{i18n>paginaIasPessoasAtividade}" class="aigAjuda sapUiTinyMarginBegin"/>
+					</HBox>
+					<VBox items="{d>/quem}">
+						<VBox class="aigPessoa">
+							<customData>
+								<core:CustomData key="cor" value="{d>cor}" writeToDom="true"/>
+								<core:CustomData key="sel" value="{= ${d>chave} === ${d>/selChave} ? 'sim' : 'nao'}" writeToDom="true"/>
+							</customData>
+							<HBox justifyContent="SpaceBetween" alignItems="Center">
+								<HBox alignItems="Center">
+									<core:Icon src="{d>icone}" class="aigPessoaIcone" size="1.125rem"/>
+									<Link text="{d>sujeito}" press=".aoEscolher" class="aigPessoaNome sapUiTinyMarginBegin"/>
+								</HBox>
+								<ObjectStatus text="{d>riscoTexto}" state="{d>estado}" inverted="true"/>
+							</HBox>
+							<Text text="{d>quemE}" class="aigNota" maxLines="2"/>
+							<Text text="{d>resumo}" class="aigPessoaResumo"/>
+						</VBox>
+					</VBox>
+				</VBox>
+
+				<!-- ============ O ESCOLHIDO ============ -->
+				<VBox class="aigDetalhe">
+					<VBox visible="{= !${d>/sel}}" class="aigVazio" alignItems="Center">
+						<core:Icon src="sap-icon://detail-view" size="3rem" color="#8396a8"/>
+						<Text text="{i18n>paginaEscolhaAlguemLista}" class="sapUiSmallMarginTop"/>
+					</VBox>
+
+					<IllustratedMessage illustrationType="sapIllus-UnableToLoad" illustrationSize="Dialog" title="{i18n>rxErroSelTitulo}"
+						description="{d>/selErro}" visible="{= !!${d>/selErro}}">
+						<additionalContent><Button text="{i18n>rxTentarDeNovo}" icon="sap-icon://refresh" type="Emphasized" press=".aoReabrir"/></additionalContent>
+					</IllustratedMessage>
+					<MessageStrip text="{d>/selParcial}" type="Warning" showIcon="true" visible="{= !!${d>/selParcial} &amp;&amp; !${d>/selErro}}" class="sapUiSmallMarginBottom"/>
+					<VBox visible="{= !!${d>/sel} &amp;&amp; !${d>/selErro}}" busy="{d>/abrindo}" busyIndicatorDelay="0">
+						<!-- A frase do topo e a foto -->
+						<VBox class="aigTopo">
+							<customData><core:CustomData key="cor" value="{d>/sel/cor}" writeToDom="true"/></customData>
+							<HBox justifyContent="SpaceBetween" alignItems="Start" wrap="Wrap">
+								<VBox class="sapUiSmallMarginEnd">
+									<HBox alignItems="Center">
+										<core:Icon src="{d>/sel/icone}" size="1.5rem" class="aigTopoIcone"/>
+										<Title text="{d>/sel/sujeito}" level="H2" class="sapUiSmallMarginBegin"/>
+										<ObjectStatus text="{d>/sel/riscoTexto}" state="{d>/sel/estado}" inverted="true" class="sapUiSmallMarginBegin"/>
+									</HBox>
+									<Text text="{d>/sel/quemE}" class="aigNota sapUiTinyMarginTop"/>
+								</VBox>
+								<VBox alignItems="End" class="aigFoto">
+									<HBox alignItems="Center">
+										<Text text="{d>/fotoIdade}" class="aigNota sapUiSmallMarginEnd" visible="{= !!${d>/fotoIdade}}"/>
+										<Button icon="sap-icon://navigation-left-arrow" tooltip="{i18n>rxAnterior}" type="Transparent" press=".aoAnterior" enabled="{d>/temAnterior}"/>
+										<Button icon="sap-icon://navigation-right-arrow" tooltip="{i18n>rxProximo}" type="Transparent" press=".aoProximo" enabled="{d>/temProximo}" class="sapUiTinyMarginEnd"/>
+										<Button text="{= ${d>/sel/investigado} ? ${i18n>paginaAtualizarInvestigacao} : ${i18n>paginaInvestigarAgora}}" icon="sap-icon://refresh"
+											type="{= ${d>/casoAberto} ? 'Default' : 'Emphasized'}" press=".aoAtualizar" enabled="{= !${d>/atualizando}}"/>
+									</HBox>
+									<Text text="{d>/foto}" class="aigNota sapUiTinyMarginTop" textAlign="End"/>
+								</VBox>
+							</HBox>
+							<Text text="{d>/frase}" class="aigFrase sapUiSmallMarginTop"/>
+							<Text text="{d>/fraseSub}" class="aigNota sapUiTinyMarginTop"/>
+							<Text text="{d>/casoTexto}" class="aigCasoTexto sapUiTinyMarginTop" visible="{= !!${d>/casoTexto}}"/>
+							<!-- I4 (27/11/2026): a decisao do caso e a acao principal da tela, no topo, uma vez so -->
+							<MenuButton text="{i18n>rxDecidirCaso}" icon="sap-icon://decision" type="Emphasized" visible="{= !!${d>/casoAberto}}" class="sapUiSmallMarginTop">
+								<menu>
+									<Menu itemSelected=".aoDecidir">
+										<MenuItem key="E" text="{i18n>rxMenuEsperado}" icon="sap-icon://accept"/>
+										<MenuItem key="P" text="{i18n>rxMenuPendencia}" icon="sap-icon://task"/>
+										<MenuItem key="F" text="{i18n>rxMenuFalsoPositivo}" icon="sap-icon://decline"/>
+										<MenuItem key="T" text="{i18n>rxMenuTratado}" icon="sap-icon://complete"/>
+										<MenuItem key="S" text="{i18n>rxMenuEscalar}" icon="sap-icon://arrow-top"/>
+									</Menu>
+								</menu>
+							</MenuButton>
+						</VBox>
+
+						<!-- Os números, com o mesmo nome e a mesma conta dos outros apps -->
+						<Text text="{d>/normal/nota}" class="aigNota sapUiSmallMarginTop" visible="{= !!${d>/normal/nota} &amp;&amp; !!${d>/sel/investigado}}"/>
+						<FlexBox wrap="Wrap" class="aigNumeros" visible="{d>/sel/investigado}">
+							<VBox class="aigNumV2">
+								<Text text="{d>/normal/chamadas}" class="aigNormal"/>
+								<GenericTile header="{i18n>paginaChamadas}" subheader="{i18n>paginaPortaMcp}" frameType="OneByOne" press=".irPara">
+								<customData><core:CustomData key="alvo" value="tituloDias"/></customData>
+								<TileContent footer="{d>/num/chamadasRodape}"><NumericContent value="{d>/num/chamadas}" withMargin="false" icon="sap-icon://connected"/></TileContent>
+							</GenericTile>
+							</VBox>
+							<VBox class="aigNumV2">
+								<Text text="{d>/normal/barradas}" class="aigNormal"/>
+								<GenericTile header="{i18n>paginaBarradas}" subheader="{i18n>paginaPortaDisseNao}" frameType="OneByOne" press=".irPara">
+								<customData><core:CustomData key="alvo" value="tituloAtencao"/></customData>
+								<TileContent footer="{d>/num/barradasRodape}"><NumericContent value="{d>/num/barradas}" valueColor="Neutral" withMargin="false" icon="sap-icon://locked"/></TileContent>
+							</GenericTile>
+							</VBox>
+							<VBox class="aigNumV2">
+								<Text text="{d>/normal/tabelas}" class="aigNormal"/>
+								<GenericTile header="{i18n>paginaTabelasLidas}" subheader="{i18n>paginaTentadas}" frameType="OneByOne" press=".irPara">
+								<customData><core:CustomData key="alvo" value="tituloTemas"/></customData>
+								<TileContent footer="{d>/num/tabelasRodape}"><NumericContent value="{d>/num/tabelas}" valueColor="{= ${d>/num/sensiveis} > 0 ? 'Critical' : 'Neutral'}" withMargin="false" icon="sap-icon://table-view"/></TileContent>
+							</GenericTile>
+							</VBox>
+							<VBox class="aigNumV2">
+								<Text text="{d>/normal/objetos}" class="aigNormal"/>
+								<GenericTile header="{i18n>paginaObjetosTocados}" subheader="{i18n>paginaCriadosMudadosAbertos}" frameType="OneByOne" press=".irPara">
+								<customData><core:CustomData key="alvo" value="tituloTemas"/></customData>
+								<TileContent footer="{d>/num/objetosRodape}"><NumericContent value="{d>/num/objetos}" withMargin="false" icon="sap-icon://source-code"/></TileContent>
+							</GenericTile>
+							</VBox>
+						</FlexBox>
+
+						<!-- O caminho: pessoa, IA, o que pediu, o dado (V2) -->
+						<VBox visible="{= ${d>/caminhos}.length > 0}">
+							<HBox alignItems="Center" class="aigSecao">
+								<Title text="{i18n>rxCaminhoTitulo}" level="H3"/>
+								<core:Icon src="sap-icon://hint" tooltip="{d>/caminhoNota}" class="aigAjuda sapUiTinyMarginBegin"/>
+							</HBox>
+							<VBox items="{d>/caminhos}">
+								<FlexBox wrap="Wrap" alignItems="Center" class="aigCaminho" items="{path: 'd>nos', templateShareable: false}">
+									<HBox alignItems="Center" class="aigNoWrap">
+										<HBox alignItems="Center" class="aigNo">
+											<customData><core:CustomData key="cor" value="{d>cor}" writeToDom="true"/></customData>
+											<core:Icon src="{d>icone}" size="1.25rem" class="aigNoIcone"/>
+											<VBox class="sapUiTinyMarginBegin">
+												<Text text="{d>rotulo}" class="aigNoRotulo"/>
+												<Text text="{d>texto}" class="aigNoTexto"/>
+											</VBox>
+										</HBox>
+										<core:Icon src="sap-icon://arrow-right" class="aigSeta" visible="{= !${d>ultimo}}"/>
+									</HBox>
+								</FlexBox>
+							</VBox>
+						</VBox>
+
+						<!-- O que pede atenção -->
+						<Title id="tituloAtencao" text="{i18n>paginaPedeAtencao}" level="H3" class="aigSecao"/>
+						<Text text="{i18n>paginaNadaAquiFoge}" visible="{= ${d>/atencao}.length === 0}" class="aigNota"/>
+						<FlexBox wrap="Wrap" class="aigGrade" items="{d>/atencao}">
+							<HBox class="aigCartao aigAtencao" alignItems="Start">
+								<customData><core:CustomData key="cor" value="{d>cor}" writeToDom="true"/></customData>
+								<core:Icon src="{d>icone}" size="1.5rem" class="aigAtencaoIcone"/>
+								<VBox class="sapUiSmallMarginBegin">
+									<HBox alignItems="Center">
+										<Text text="{d>titulo}" class="aigCartaoTitulo"/>
+										<core:Icon src="sap-icon://hint" tooltip="{d>porque}" visible="{= !!${d>porque}}" class="aigAjuda sapUiTinyMarginBegin"/>
+									</HBox>
+									<Text text="{d>detalhe}" class="sapUiTinyMarginTop"/>
+									<Panel headerText="{i18n>rxVerDetalheTecnico}" expandable="true" expanded="false" visible="{= !!${d>tecnico}}" class="aigTecnico" backgroundDesign="Transparent">
+										<Text text="{d>tecnico}" class="aigNota"/>
+									</Panel>
+
+								</VBox>
+							</HBox>
+						</FlexBox>
+
+						<!-- A linha do tempo dos dias -->
+						<Title id="tituloDias" text="{i18n>paginaDias}" level="H3" class="aigSecao"/>
+						<Text text="{d>/diasNota}" class="aigNota sapUiTinyMarginBottom"/>
+						<viz:VizFrame id="vizDias" uiConfig="{applicationSet:'fiori'}" vizType="stacked_column" height="14rem" width="100%"
+							visible="{= ${d>/diasGrafico}.length > 0}">
+							<viz:dataset>
+								<viz.data:FlattenedDataset data="{d>/diasGrafico}">
+									<viz.data:dimensions><viz.data:DimensionDefinition identity="Dia" name="{i18n>paginaDia}" value="{d>rotulo}"/></viz.data:dimensions>
+									<viz.data:measures>
+										<viz.data:MeasureDefinition identity="Permitidas" name="{i18n>paginaPermitidas}" value="{d>permitidas}"/>
+										<viz.data:MeasureDefinition identity="Barradas" name="{i18n>paginaBarradas}" value="{d>barradas}"/>
+									</viz.data:measures>
+								</viz.data:FlattenedDataset>
+							</viz:dataset>
+							<viz:feeds>
+								<viz.feeds:FeedItem uid="valueAxis" type="Measure" values="Permitidas,Barradas"/>
+								<viz.feeds:FeedItem uid="categoryAxis" type="Dimension" values="Dia"/>
+							</viz:feeds>
+						</viz:VizFrame>
+						<VBox items="{d>/dias}" class="aigTempo">
+							<HBox class="aigDia">
+								<VBox class="aigDiaData" alignItems="Center">
+									<Text text="{d>diaNum}" class="aigDiaNum"/>
+									<Text text="{d>diaSemana}" class="aigNota"/>
+								</VBox>
+								<VBox class="aigDiaCorpo" items="{path: 'd>linhas', templateShareable: false}">
+									<HBox alignItems="Start" class="aigLinha">
+										<customData><core:CustomData key="tipo" value="{d>tipo}" writeToDom="true"/></customData>
+										<core:Icon src="{d>icone}" class="aigLinhaIcone"/>
+										<Text text="{d>texto}" tooltip="{d>tecnico}" class="sapUiTinyMarginBegin"/>
+									</HBox>
+								</VBox>
+							</HBox>
+						</VBox>
+
+						<!-- Os temas como cartões, com a evidência por trás -->
+						<Title id="tituloTemas" text="{i18n>paginaTrabalhou}" level="H3" class="aigSecao"/>
+						<Text text="{i18n>paginaCartaoTemaRegra}" class="aigNota sapUiTinyMarginBottom"/>
+						<FlexBox wrap="Wrap" class="aigGrade" items="{d>/temas}">
+							<VBox class="aigCartao aigTema" justifyContent="SpaceBetween">
+								<customData><core:CustomData key="cor" value="{d>cor}" writeToDom="true"/></customData>
+								<VBox>
+									<HBox justifyContent="SpaceBetween" alignItems="Start">
+										<HBox alignItems="Center">
+											<core:Icon src="{d>icone}" size="1.25rem" class="aigTemaIcone"/>
+											<Text text="{d>tipoTexto}" class="aigTemaTipo sapUiTinyMarginBegin"/>
+										</HBox>
+										<ObjectStatus text="{d>riscoTexto}" state="{d>estado}"/>
+									</HBox>
+									<Text text="{d>titulo}" class="aigCartaoTitulo sapUiTinyMarginTop"/>
+									<Text text="{d>linha}" class="sapUiTinyMarginTop"/>
+									<FlexBox wrap="Wrap" class="aigChips" items="{path: 'd>chips', templateShareable: false}">
+										<Text text="{d>t}" tooltip="{d>c}" class="aigChip">
+											<customData><core:CustomData key="sens" value="{d>s}" writeToDom="true"/></customData>
+										</Text>
+									</FlexBox>
+								</VBox>
+								<VBox>
+									<Text text="{d>origensTexto}" class="aigNota sapUiTinyMarginTop"/>
+									<Button text="{d>botao}" type="Transparent" icon="sap-icon://inspection" press=".aoEvidencias"
+										visible="{= ${d>nEv} > 0}" class="aigBotaoEv"/>
+								</VBox>
+							</VBox>
+						</FlexBox>
+					</VBox>
+				</VBox>
+			</FlexBox>
+			</VBox>
+		</f:content>
+	</f:DynamicPage>
+</mvc:View>

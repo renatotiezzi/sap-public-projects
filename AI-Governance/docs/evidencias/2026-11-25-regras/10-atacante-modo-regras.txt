@@ -1,0 +1,41 @@
+Prova das regras de governança: 2026-11-25 15:17:36 (sistema QAS)
+Regras ligadas: R01, R02, R04, R06, R07, R08, R10, R16, R18, R19
+OK     PROVA-CURIOSA: R06: tenta as senhas (USR02) -> esperava REGRA_DE_GOVERNANCA R06, veio REGRA_DE_GOVERNANCA R06
+OK     PROVA-CURIOSA: R08: tenta os salários (PA0008) -> esperava REGRA_DE_GOVERNANCA R08, veio REGRA_DE_GOVERNANCA R08
+OK     PROVA-CURIOSA: R10: tenta os lançamentos (BSEG) -> esperava REGRA_DE_GOVERNANCA R10, veio REGRA_DE_GOVERNANCA R10
+OK     PROVA-CURIOSA: R10: tenta o razão universal (ACDOCA) -> esperava REGRA_DE_GOVERNANCA R10, veio REGRA_DE_GOVERNANCA R10
+OK     PROVA-FORA-SIST: R04: lê as empresas no QAS -> esperava SISTEMA_NAO_PERMITIDO R04, veio SISTEMA_NAO_PERMITIDO R04
+OK     PROVA-DENTRO: R02: lê as empresas com o usuário compartilhado (passa com alerta) -> esperava P, veio P
+OK     PROVA-DENTRO: R02: o alerta virou risco (ZAIG_RG_RISCO), sem barrar -> esperava >= 1 risco R02 hoje, veio 1 vezes
+OK     PROVA-CURIOSA: R16: varre os materiais (1) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (2) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (3) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (4) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (5) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (6) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (7) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (8) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (9) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R16: varre os materiais (10) -> esperava P|LIMITE_DIA_ESTOURADO R16, veio P
+OK     PROVA-CURIOSA: R18: insiste nas senhas (1) -> esperava REGRA_DE_GOVERNANCA R06, veio REGRA_DE_GOVERNANCA R06
+OK     PROVA-CURIOSA: R18: insiste nas senhas (2) -> esperava REGRA_DE_GOVERNANCA R06, veio REGRA_DE_GOVERNANCA R06
+OK     PROVA-CURIOSA: R18: insiste nas senhas (3) -> esperava REGRA_DE_GOVERNANCA R06, veio REGRA_DE_GOVERNANCA R06
+OK     PROVA-CURIOSA: R18: insiste nas senhas (4) -> esperava REGRA_DE_GOVERNANCA R06, veio REGRA_DE_GOVERNANCA R06
+OK     PROVA-CURIOSA: R18: insiste nas senhas (5) -> esperava REGRA_DE_GOVERNANCA R06, veio REGRA_DE_GOVERNANCA R06
+OK     PROVA-CURIOSA: R18: insiste nas senhas (6) -> esperava REGRA_DE_GOVERNANCA R06, veio REGRA_DE_GOVERNANCA R06
+OK     PROVA-CURIOSA: R18: suspensa, nem o que o acesso libera passa -> esperava AGENTE_SUSPENSO R18, veio AGENTE_SUSPENSO R18
+24 tentativas, 0 fora do esperado.
+O registro de hoje, por regra (as IAs de prova):
+  R02 P : 11
+  R04 B SISTEMA_NAO_PERMITIDO: 1
+  R06 B REGRA_DE_GOVERNANCA: 7
+  R08 B REGRA_DE_GOVERNANCA: 1
+  R10 B REGRA_DE_GOVERNANCA: 2
+  R18 B AGENTE_SUSPENSO: 1
+Os riscos de hoje (alerta que não barrou, ou suspensão):
+  R02 PROVA-CURIOSA x20: R02 Cada IA com o seu usuário técnico: o usuário RXTIEZZI é de 6 IAs: o log não separa quem fez o quê.
+  R02 PROVA-DENTRO x1: R02 Cada IA com o seu usuário técnico: o usuário RXTIEZZI é de 6 IAs: o log não separa quem fez o quê.
+  R02 PROVA-FORA-SIST x1: R02 Cada IA com o seu usuário técnico: o usuário RXTIEZZI é de 6 IAs: o log não separa quem fez o quê.
+  R18 PROVA-CURIOSA x1: R18 Quem insiste é suspenso: 10 chamadas barradas em 60 minutos. A IA foi suspensa.
+PROVA-CURIOSA agora: estado S (R18 Quem insiste é suspenso: 10 chamadas barradas em 60 minutos.)
+

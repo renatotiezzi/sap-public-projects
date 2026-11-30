@@ -1,0 +1,41 @@
+managed implementation in class zbp_aig_rx_exc unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_AIG_RX_EXC alias Excecao
+persistent table zaig_rx_exc
+draft table zaig_rx_exc_d
+etag master LocalAlteradoEm
+lock master total etag AlteradoEm
+authorization master ( global )
+{
+  field ( numbering : managed, readonly ) ExcId;
+  field ( readonly ) Situacao, Criticidade, CriadoPor, CriadoEm, AlteradoPor, AlteradoEm, LocalAlteradoEm;
+  field ( mandatory ) Regra, Motivo, ValidoAte;
+
+  create;
+  update;
+  delete;
+
+  validation conferir on save { create; update; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare { validation conferir; }
+
+  mapping for zaig_rx_exc
+  {
+    ExcId = exc_id;
+    Regra = regra;
+    Usuario = usuario;
+    Motivo = motivo;
+    ValidoAte = valido_ate;
+    CriadoPor = criado_por;
+    CriadoEm = criado_em;
+    AlteradoPor = alterado_por;
+    AlteradoEm = alterado_em;
+    LocalAlteradoEm = local_alterado_em;
+  }
+}

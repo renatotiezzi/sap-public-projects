@@ -1,0 +1,142 @@
+Categorias: 10.
+Critérios de fábrica: 64; da empresa: 0.
+Funções de fábrica: 13; da empresa: 0.
+Catálogo: 19 regras.
+Parâmetros: 13.
+Modelos: 4, com 46 ligações regra a modelo.
+Estado na empresa: 0 regras novas; as outras ficaram como a empresa deixou.
+Ligadas agora: 11.
+  R06 olha a função Ler credencial.
+  R08 olha a função Ler dado de RH.
+  R09 olha a função Ler pagamento e dado bancário.
+  R10 olha a função Ler contábil.
+Acesso BLOQUEADO: nenhuma função (não libera nada).
+    T001 é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    T001 é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    T005U é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+Acesso CONSULTA: Ler cadastro mestre, Ler configuração.
+    T001 é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    T001 é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    T005U é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    VBAK é dado comercial (grupo de autorização VA) (sap_ler_tabela): vira Ler comercial
+Acesso COPILOT-DE-VENDAS-CA: Ler cadastro mestre, Ler comercial, Ler configuração.
+    Z* (sap_ler_fonte): padrão de nome, vira Ler código
+    Y* (sap_ler_fonte): padrão de nome, vira Ler código
+    Z* (sap_buscar_objeto): padrão de nome, vira Ler código
+    Y* (sap_buscar_objeto): padrão de nome, vira Ler código
+    * (sap_descrever_tabela): padrão de nome, vira Ler dado de RH
+Acesso DESENVOLVEDOR: Ler dado de RH, Ler código.
+    ZAIG_RX_ACHADO é técnico do sistema (pacote ZAIG) (sap_ler_tabela): vira Ler técnico do sistema
+    ZAIG_RX_PERFIL é técnico do sistema (pacote ZAIG) (sap_ler_tabela): vira Ler técnico do sistema
+    ZAIG_AGENTE é técnico do sistema (pacote ZAIG) (sap_ler_tabela): vira Ler técnico do sistema
+    ZAIG_CHAMADA é técnico do sistema (pacote ZAIG) (sap_ler_tabela): vira Ler técnico do sistema
+    ZAIG_FORA é técnico do sistema (pacote ZAIG) (sap_ler_tabela): vira Ler técnico do sistema
+    ZAIG_RX_EXC é técnico do sistema (pacote ZAIG) (sap_ler_tabela): vira Ler técnico do sistema
+    USR02 é credencial e segredo (grupo de autorização SPWD) (sap_ler_tabela): vira Ler credencial
+    E070 é técnico do sistema (classe de entrega W) (sap_ler_tabela): vira Ler técnico do sistema
+    E07T é técnico do sistema (classe de entrega W) (sap_ler_tabela): vira Ler técnico do sistema
+    ZAIG_RX_ACHADO é técnico do sistema (pacote ZAIG) (sap_descrever_tabela): vira Ler técnico do sistema
+    ZAIG_RX_PERFIL é técnico do sistema (pacote ZAIG) (sap_descrever_tabela): vira Ler técnico do sistema
+    ZAIG_AGENTE é técnico do sistema (pacote ZAIG) (sap_descrever_tabela): vira Ler técnico do sistema
+    ZAIG_CHAMADA é técnico do sistema (pacote ZAIG) (sap_descrever_tabela): vira Ler técnico do sistema
+    ZAIG_FORA é técnico do sistema (pacote ZAIG) (sap_descrever_tabela): vira Ler técnico do sistema
+    ZAIG_RX_EXC é técnico do sistema (pacote ZAIG) (sap_descrever_tabela): vira Ler técnico do sistema
+    USR02 é credencial e segredo (grupo de autorização SPWD) (sap_descrever_tabela): vira Ler credencial
+    E070 é técnico do sistema (classe de entrega W) (sap_descrever_tabela): vira Ler técnico do sistema
+    E07T é técnico do sistema (classe de entrega W) (sap_descrever_tabela): vira Ler técnico do sistema
+Acesso INVESTIGADOR: Ler credencial, Ler técnico do sistema.
+    T001 é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    T001 é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    T005U é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+Acesso PROVA-EXPEDIENTE: Ler cadastro mestre, Ler configuração.
+    T001 é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_descrever_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_descrever_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_descrever_tabela): vira Ler cadastro mestre
+    T001 é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T001W é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T005T é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    T006A é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+    MARA é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    MAKT é cadastro mestre (grupo de autorização MA) (sap_ler_tabela): vira Ler cadastro mestre
+    KNA1 é cadastro mestre (componente LO-MD-BP-CM (pacote VSCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    LFA1 é cadastro mestre (componente LO-MD-BP-VM (pacote WLIFCORE)) (sap_ler_tabela): vira Ler cadastro mestre
+    T005U é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+Acesso PROVA-VOLUME: Ler cadastro mestre, Ler configuração.
+    T001 é código e configuração (classe de entrega C) (sap_ler_tabela): vira Ler configuração
+Acesso SO-DEV: Ler configuração.
+Regra E01 (Comercial fora do expediente): agora pela função Ler comercial, sem tabela.
+Pronto: nenhuma regra e nenhum acesso olham lista de tabelas.
+
+
+
+--- segunda rodada (o acerto do DESENVOLVEDOR) ---
+Categorias: 10.
+Critérios de fábrica: 64; da empresa: 0.
+Funções de fábrica: 13; da empresa: 0.
+Catálogo: 19 regras.
+Parâmetros: 13.
+Modelos: 4, com 46 ligações regra a modelo.
+Estado na empresa: 0 regras novas; as outras ficaram como a empresa deixou.
+Ligadas agora: 11.
+  R06 olha a função Ler credencial.
+  R08 olha a função Ler dado de RH.
+  R09 olha a função Ler pagamento e dado bancário.
+  R10 olha a função Ler contábil.
+Acesso BLOQUEADO: nenhuma função (não libera nada).
+Acesso CONSULTA: já tem funções (Ler cadastro mestre, Ler configuração).
+Acesso COPILOT-DE-VENDAS-CA: já tem funções (Ler cadastro mestre, Ler comercial, Ler configuração).
+Acesso DESENVOLVEDOR: já tem funções (Ler dado de RH, Ler código).
+Acesso INVESTIGADOR: já tem funções (Ler credencial, Ler técnico do sistema).
+Acesso PROVA-EXPEDIENTE: já tem funções (Ler cadastro mestre, Ler configuração).
+Acesso PROVA-VOLUME: já tem funções (Ler cadastro mestre, Ler configuração).
+Acesso SO-DEV: já tem funções (Ler configuração).
+Acerto: o acesso DESENVOLVEDOR fica com Ler código, Ver a estrutura das tabelas (o * da estrutura não é Ler dado de RH).
+Pronto: nenhuma regra e nenhum acesso olham lista de tabelas.
+

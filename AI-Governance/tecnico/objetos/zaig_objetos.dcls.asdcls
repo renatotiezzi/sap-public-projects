@@ -1,0 +1,14 @@
+@EndUserText.label: 'Os oito objetos: so quem le o SAL (AUDD)'
+@MappingRole: true
+define role ZAIG_OBJETOS {
+  grant select on ZI_AIG_IDENTIDADE where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZI_AIG_REGRA where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZI_AIG_CONTROLE where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_CONTROLE where inheriting conditions from entity ZI_AIG_CONTROLE;
+  grant select on ZI_AIG_RISCO where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZC_AIG_RISCO where inheriting conditions from entity ZI_AIG_RISCO;
+  grant select on ZI_AIG_EXCECAO where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZI_AIG_CASO where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZI_AIG_PEND where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+  grant select on ZI_AIG_EVID where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+}

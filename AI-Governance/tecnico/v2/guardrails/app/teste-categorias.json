@@ -1,0 +1,11 @@
+{
+	"criterios": 3,
+	"excecoes": 0,
+	"guardados": 10,
+	"categorias": [
+		{ "id": "RH", "titulo": "RH", "sensivel": true, "descricao": "Fixture categoria RH", "icone": "sap-icon://employee", "chamadas7": 1, "barradas7": 1,
+			"criterios": [{ "nome": "Grupo de autorização", "valor": "PA", "porque": "Fixture" }], "excecoes": [], "funcoes": ["Ler RH"], "regras": [], "vistos": ["PA0008"] },
+		{ "id": "VENDA", "titulo": "Venda", "sensivel": false, "descricao": "Fixture categoria venda", "icone": "sap-icon://sales-order", "chamadas7": 3, "barradas7": 0,
+			"criterios": [], "excecoes": [], "funcoes": ["Ler venda"], "regras": ["P01"], "vistos": [] }
+	]
+}

@@ -1,0 +1,24 @@
+{
+ "tabela": "ZAIG_CONFIG",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 1,
+ "dados": [
+  {
+   "ID": "ATUAL",
+   "MODO_BLOQUEIO": "D",
+   "SIMULACAO": "X",
+   "GUARDA_DIAS": 365,
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261120160858.367,
+   "LOCAL_ALTERADO_EM": 20261120160858.367,
+   "CASO_LIMIAR": 0,
+   "RET_CHAMADA": 0,
+   "RET_FATO": 0,
+   "RET_ACHADO": 0,
+   "RET_CASO": 0,
+   "RET_EVID": 0,
+   "RET_RX": 0
+  }
+ ]
+}

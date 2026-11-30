@@ -1,0 +1,60 @@
+{
+	"sistema": "S4D",
+	"agora": "25/11/2026 10:00",
+	"usuario": "TESTE",
+	"total": 4,
+	"ligadas": 3,
+	"barradas7": 2,
+	"alertas7": 1,
+	"emBreve": 0,
+	"log7": 1,
+	"fora7": 0,
+	"modelos": [
+		{ "id": "BASICO", "titulo": "Modelo de teste", "icone": "sap-icon://shield", "ativo": true, "ligadas": 2, "regras": ["P01", "P02"],
+			"paraQuem": "Fixture do teste OPA", "ativadoPor": "TESTE", "ativadoEm": "20/11/2026", "deFabrica": true }
+	],
+	"vigias": [
+		{ "id": "P", "icone": "sap-icon://connected", "titulo": "Na porta", "pergunta": "Fixture P", "fonte": "Fonte P", "regras": 2, "ligadas": 2, "quebras7": 2 },
+		{ "id": "L", "icone": "sap-icon://inspection", "titulo": "No log", "pergunta": "Fixture L", "fonte": "Fonte L", "regras": 1, "ligadas": 1, "quebras7": 1 },
+		{ "id": "F", "icone": "sap-icon://journey-depart", "titulo": "Por fora", "pergunta": "Fixture F", "fonte": "Fonte F", "regras": 0, "ligadas": 0, "quebras7": 0 }
+	],
+	"grupos": [
+		{ "id": "IDENTIDADE", "vigia": "P", "icone": "sap-icon://employee", "titulo": "Grupo identidade", "pergunta": "Fixture grupo identidade",
+			"regras": [
+				{ "id": "P01", "titulo": "Regra P01 de teste", "vigia": "P", "grupo": "IDENTIDADE", "disponivel": true, "ligada": true, "ligadaFabrica": true,
+					"empresa": false, "efeito": "B", "efeitos": "BA", "gravidade": "ALTA", "funcaoTitulo": "Ler venda",
+					"porque": "FIXTURE-PORQUE-P01: o porquê da regra P01",
+					"referencia": "FIXTURE-REF-P01", "como": "FIXTURE-COMO-P01", "params": [], "quebras7": 2, "barradas7": 2,
+					"excecoes": [{ "agente": "COPILOT-VENDAS", "vencida": false, "validoAte": "31/12/2026", "motivo": "Fixture da exceção" }],
+					"alteradoPor": "TESTE", "alteradoEm": "20/11/2026", "modelos": ["BASICO"] },
+				{ "id": "P02", "titulo": "Regra P02 de teste", "vigia": "P", "grupo": "IDENTIDADE", "disponivel": true, "ligada": true, "ligadaFabrica": true,
+					"empresa": false, "efeito": "A", "efeitos": "A", "gravidade": "MEDIA", "porque": "FIXTURE-PORQUE-P02",
+					"referencia": "FIXTURE-REF-P02", "como": "FIXTURE-COMO-P02",
+					"params": [{ "param": "LIMITE", "titulo": "Limite", "tipo": "N", "valor": "100", "recomendado": "100", "ajuda": "" }],
+					"quebras7": 0, "barradas7": 0, "excecoes": [] }
+			] },
+		{ "id": "EMPRESA", "vigia": "P", "icone": "sap-icon://building", "titulo": "Grupo da empresa", "pergunta": "Fixture grupo empresa", "regras": [] },
+		{ "id": "L_LOGON", "vigia": "L", "icone": "sap-icon://log", "titulo": "Grupo logon", "pergunta": "Fixture grupo logon",
+			"regras": [
+				{ "id": "L01", "titulo": "Regra L01 de teste", "vigia": "L", "grupo": "L_LOGON", "disponivel": true, "ligada": false, "ligadaFabrica": false,
+					"empresa": false, "efeito": "A", "efeitos": "A", "porque": "FIXTURE-PORQUE-L01", "referencia": "FIXTURE-REF-L01",
+					"como": "FIXTURE-COMO-L01", "params": [], "quebras7": 1, "barradas7": 0, "excecoes": [] }
+			] }
+	],
+	"dias": [
+		{ "dia": "24/11", "barradas": 1, "alertas": 0 },
+		{ "dia": "25/11", "barradas": 1, "alertas": 1 }
+	],
+	"agentes": [
+		{ "id": "CLAUDE-CODE-TESTE", "nome": "Claude Code de teste" },
+		{ "id": "COPILOT-VENDAS", "nome": "Copilot de vendas" }
+	],
+	"funcoes": [
+		{ "id": "LER_VENDA", "titulo": "Ler venda", "descricao": "Fixture função 1", "icone": "sap-icon://sales-order", "tipo": "L", "fabrica": true,
+			"categorias": ["VENDA"], "ferramentas": "sap_ler_tabela", "regras": ["P01"], "acessos": ["CONSULTA"], "chamadas7": 3 },
+		{ "id": "LER_RH", "titulo": "Ler RH", "descricao": "Fixture função 2", "icone": "sap-icon://employee", "tipo": "L", "fabrica": true,
+			"categorias": ["RH"], "ferramentas": "sap_ler_tabela", "regras": [], "acessos": [], "chamadas7": 0 },
+		{ "id": "Z_COMPRAS", "titulo": "Compras da empresa", "descricao": "Fixture função 3", "icone": "sap-icon://cart", "tipo": "L", "fabrica": false,
+			"categorias": ["COMPRA"], "ferramentas": "sap_ler_tabela", "regras": [], "acessos": [], "chamadas7": 0 }
+	]
+}

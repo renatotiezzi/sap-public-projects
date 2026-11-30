@@ -1,0 +1,11 @@
+@EndUserText.label: 'AI Governance: os oito objetos'
+define service ZUI_AIG_OBJETOS {
+  expose ZI_AIG_IDENTIDADE as Identidade;
+  expose ZI_AIG_REGRA      as Regra;
+  expose ZC_AIG_CONTROLE   as Controle;
+  expose ZC_AIG_RISCO      as Risco;
+  expose ZI_AIG_EXCECAO    as Excecao;
+  expose ZI_AIG_CASO       as Caso;
+  expose ZI_AIG_PEND       as Pendencia;
+  expose ZI_AIG_EVID       as Evidencia;
+}

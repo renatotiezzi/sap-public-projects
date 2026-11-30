@@ -1,0 +1,11 @@
+{
+ "fonte": "o diário em docs/RAIOX_PLANO_DE_MELHORIA.md, seção 6 (antes de cada rodada ser gravada em arquivo)",
+ "rodadas": [
+  {"rodada": 1, "quando": "2026-11-13 manhã", "usuario": "RXTIEZZI", "cenarios": ["C1", "C3"], "resultado": "passou", "achados": "R10: 2 de 203.0.113.10; R11: RFC de 203.0.113.10 e 192.0.2.12; R12: 4 IPs (a rede local contava como outro IP; corrigido na rodada 6)"},
+  {"rodada": 2, "quando": "2026-11-13 manhã", "usuario": "RXTIEZZI", "cenarios": ["C1", "C2", "C3"], "resultado": "passou", "achados": "R10: 4 (freestyle e ddic); R11 com RFC_READ_TABLE no detalhe"},
+  {"rodada": 3, "quando": "2026-11-13 09h", "usuario": "RXTIEZZI", "cenarios": ["C3"], "resultado": "passou", "achados": "R11 com RFC_READ_TABLE, na hora local"},
+  {"rodada": 4, "quando": "2026-11-13 09h", "usuario": "RXTIEZZI", "cenarios": ["C1", "C3", "C4", "C5"], "resultado": "passou", "achados": "R10, R11, R13 e R14 identificados"},
+  {"rodada": 5, "quando": "2026-11-13 09:25", "usuario": "RXTIEZZI", "cenarios": ["C1", "C3", "C7"], "resultado": "passou", "achados": "ligação dos sub-registros corrigida: R11 com 17 chamadas, todas do RXTIEZZI; R10 com 25; dossiê certo"},
+  {"rodada": 6, "quando": "2026-11-13 09:59", "usuario": "RXTIEZZI", "cenarios": ["C1", "C3", "C4", "C5", "C6", "C7"], "resultado": "passou", "achados": "R10 n=5, R11 n=2, R13 n=2, R14 n=2; R12 não apareceu (negativo); dossiê 111 linhas"}
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "tabela": "ZAIG_RG_MODELO",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 4,
+ "dados": [
+  {
+   "MODELO_ID": "ESSENCIAL",
+   "ORDEM": 1,
+   "TITULO": "Essencial",
+   "PARA_QUEM": "Toda empresa que deixa IA entrar no SAP.",
+   "ICONE": "sap-icon://shield",
+   "DE_FABRICA": "X",
+   "ATIVO": "X",
+   "ATIVADO_POR": "RXTIEZZI",
+   "ATIVADO_EM": 20261125180012.355
+  },
+  {
+   "MODELO_ID": "LGPD",
+   "ORDEM": 2,
+   "TITULO": "LGPD",
+   "PARA_QUEM": "Quem trata dado pessoal (todo mundo no Brasil): o Essencial, dado bancário e e-mail e telefone escondidos.",
+   "ICONE": "sap-icon://person-placeholder",
+   "DE_FABRICA": "",
+   "ATIVO": "",
+   "ATIVADO_POR": "",
+   "ATIVADO_EM": 0
+  },
+  {
+   "MODELO_ID": "SOX",
+   "ORDEM": 3,
+   "TITULO": "Financeiro (SOX)",
+   "PARA_QUEM": "Empresa com auditoria de controles financeiros: o Essencial, produção só no horário e o controle de mudança.",
+   "ICONE": "sap-icon://lead",
+   "DE_FABRICA": "",
+   "ATIVO": "",
+   "ATIVADO_POR": "",
+   "ATIVADO_EM": 0
+  },
+  {
+   "MODELO_ID": "DEV_IA",
+   "ORDEM": 4,
+   "TITULO": "Desenvolvimento com IA",
+   "PARA_QUEM": "Quem usa IA para programar no DEV: o Essencial, o controle de mudança e o expediente.",
+   "ICONE": "sap-icon://source-code",
+   "DE_FABRICA": "",
+   "ATIVO": "",
+   "ATIVADO_POR": "",
+   "ATIVADO_EM": 0
+  }
+ ]
+}

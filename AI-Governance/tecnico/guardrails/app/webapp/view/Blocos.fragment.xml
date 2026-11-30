@@ -1,0 +1,46 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<!-- As regras de uma política, em blocos: o grupo (Onde, Quando, O quê, Quanto, Dados protegidos), a frase,
+	     o efeito na chamada e o porquê. Ligado por binding relativo ao objeto da política (v>/atual ou v>/revisao). -->
+	<VBox items="{path: 'v>grupos', templateShareable: false}">
+		<VBox class="aigGrupo">
+			<HBox alignItems="Center">
+				<Text text="{v>grupo}" class="aigGrupoTitulo"/>
+				<Text text="{v>pergunta}" class="aigNota sapUiSmallMarginBegin"/>
+			</HBox>
+			<VBox items="{path: 'v>blocos', templateShareable: false}">
+				<HBox class="aigCartao aigBloco" alignItems="Start">
+					<core:Icon src="{v>icone}" size="1.25rem" color="{v>corIcone}" width="2.75rem" height="2.75rem" class="aigIcoRedondo">
+						<core:customData><core:CustomData key="cor" value="{v>cor}" writeToDom="true"/></core:customData>
+					</core:Icon>
+					<VBox class="sapUiSmallMarginBegin" width="100%">
+						<HBox justifyContent="SpaceBetween" alignItems="Center" wrap="Wrap">
+							<Text text="{v>titulo}" class="aigCartaoTitulo"/>
+							<ObjectStatus text="{v>efeito}" state="{v>estado}" icon="{v>efeitoIcone}" inverted="true"/>
+						</HBox>
+						<Text text="{v>frase}" class="aigFrase"/>
+						<Text text="{v>detalhe}" class="aigNota sapUiTinyMarginTop" visible="{= !!${v>detalhe}}"/>
+						<VBox items="{path: 'v>areas', templateShareable: false}">
+							<HBox class="aigArea" alignItems="Center" wrap="Wrap">
+								<HBox alignItems="Center" width="13rem">
+									<core:Icon src="{v>icone}" size="0.9rem" color="Default"/>
+									<Text text="{v>area}" class="aigAreaNome sapUiTinyMarginBegin"/>
+								</HBox>
+								<FlexBox wrap="Wrap" class="aigChips" items="{path: 'v>tabelas', templateShareable: false}">
+									<ObjectStatus text="{v>nome}" icon="{= ${v>sensivel} ? 'sap-icon://warning' : ''}" state="{= ${v>sensivel} ? 'Error' : 'Information'}"
+										inverted="true" tooltip="{= ${v>sensivel} ? ${i18n>blocosSensivel}.split('{0}').join(String(${v>sensivel})) : ${v>area}}" class="sapUiTinyMarginEnd sapUiTinyMarginBottom"/>
+								</FlexBox>
+							</HBox>
+						</VBox>
+						<VBox items="{path: 'v>sensiveis', templateShareable: false}" visible="{= ${v>sensiveis}.length > 0}">
+							<MessageStrip text="{v>}" type="Error" showIcon="true" class="sapUiTinyMarginTop"/>
+						</VBox>
+						<VBox class="aigPorque">
+							<Text text="{i18n>blocosExiste}" class="aigPorqueTitulo"/>
+							<Text text="{v>porque}"/>
+						</VBox>
+					</VBox>
+				</HBox>
+			</VBox>
+		</VBox>
+	</VBox>
+</core:FragmentDefinition>

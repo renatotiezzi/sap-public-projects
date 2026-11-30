@@ -1,0 +1,19 @@
+{
+ "tabela": "ZAIG_RG_EMP",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 1,
+ "dados": [
+  {
+   "REGRA_ID": "E01",
+   "TITULO": "Comercial fora do expediente",
+   "PORQUE": "Pedido, cotação e preço são o segredo do negócio; fora do expediente ninguém está olhando.",
+   "COND_HORA_DE": "200000",
+   "COND_HORA_ATE": "070000",
+   "COND_VOLUME": 0,
+   "FUNCAO1": "LER_COMERCIAL",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261125182313.16
+  }
+ ]
+}

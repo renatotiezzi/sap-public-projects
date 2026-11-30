@@ -1,0 +1,31 @@
+{
+	"resumo": {
+		"numeros": [
+			{ "chave": "casos", "valor": 2 }, { "chave": "graves", "valor": 1 }, { "chave": "permitidas", "valor": 10 },
+			{ "chave": "barradas", "valor": 3 }, { "chave": "fora", "valor": 0 }
+		],
+		"periodo": "25/11/2026",
+		"coleta": "25/11/2026 10:00",
+		"serie": [{ "rotulo": "9h", "achados": 1, "graves": 1, "barradas": 3, "fora": 0 }],
+		"eventos": [{ "cor": "vermelho", "dia": "25/11", "hora": "09:10", "tipo": "Barrada", "quem": "Claude Code de teste", "titulo": "Fixture", "detalhe": "" }],
+		"totalCasos": 2,
+		"casos": [
+			{ "gravidadeNum": 2, "tipo": "Pessoa", "usuario": "FULANO", "agente": "", "dia": "2026-11-25", "diaAAAAMMDD": "20261125", "diaTxt": "25/11",
+				"de": "09:00", "ate": "10:00", "regras": [{ "regra": "L01", "nome": "Logon fora do horário", "vezes": 2 }] },
+			{ "gravidadeNum": 1, "tipo": "IA cadastrada", "usuario": "ZAIG_CLAUDE", "agente": "CLAUDE-CODE-TESTE", "dia": "2026-11-25", "diaAAAAMMDD": "20261125",
+				"diaTxt": "25/11", "de": "09:00", "ate": "09:30", "regras": [{ "regra": "P06", "nome": "Senha", "vezes": 3 }] }
+		]
+	},
+	"chamadas": {
+		"total": 3, "permitidas": 2, "barradas": 1, "erros": 0,
+		"serie": [{ "hora": "09", "permitidas": 2, "barradas": 1, "erros": 0 }],
+		"agentes": [{ "agente": "CLAUDE-CODE-TESTE", "permitidas": 2, "barradas": 1, "erros": 0 }],
+		"lista": [
+			{ "dia": "25/11", "hora": "09:10", "agente": "CLAUDE-CODE-TESTE", "resultado": "Barrada", "cor": "vermelho", "ferramenta": "sap_ler_tabela", "alvo": "USR02", "motivo": "P06 Senha", "linhas": 0, "ms": 12 },
+			{ "dia": "25/11", "hora": "09:05", "agente": "CLAUDE-CODE-TESTE", "resultado": "Permitida", "cor": "verde", "ferramenta": "sap_ler_tabela", "alvo": "VBAK", "motivo": "", "linhas": 10, "ms": 30 },
+			{ "dia": "25/11", "hora": "09:00", "agente": "COPILOT-VENDAS", "resultado": "Permitida", "cor": "verde", "ferramenta": "sap_ler_tabela", "alvo": "KNA1", "motivo": "", "linhas": 5, "ms": 20 }
+		]
+	},
+	"saude": { "saude": [], "excecoes": [], "regras": [] },
+	"frase": { "frase": "Fixture: trabalhou no SAP" }
+}

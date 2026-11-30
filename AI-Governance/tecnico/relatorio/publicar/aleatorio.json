@@ -1,0 +1,556 @@
+{
+ "rows": [
+  {
+   "semente": 1,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1728,
+   "entregas": 29,
+   "alertas": 1562,
+   "segundos": 1.04
+  },
+  {
+   "semente": 2,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1711,
+   "entregas": 24,
+   "alertas": 1538,
+   "segundos": 1.01
+  },
+  {
+   "semente": 3,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1712,
+   "entregas": 35,
+   "alertas": 1585,
+   "segundos": 1.54
+  },
+  {
+   "semente": 4,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1714,
+   "entregas": 28,
+   "alertas": 1554,
+   "segundos": 0.98
+  },
+  {
+   "semente": 5,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1737,
+   "entregas": 21,
+   "alertas": 1551,
+   "segundos": 0.94
+  },
+  {
+   "semente": 6,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1736,
+   "entregas": 22,
+   "alertas": 1556,
+   "segundos": 1.0
+  },
+  {
+   "semente": 7,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1734,
+   "entregas": 28,
+   "alertas": 1559,
+   "segundos": 0.9
+  },
+  {
+   "semente": 8,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1716,
+   "entregas": 25,
+   "alertas": 1537,
+   "segundos": 0.94
+  },
+  {
+   "semente": 9,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1693,
+   "entregas": 28,
+   "alertas": 1512,
+   "segundos": 1.01
+  },
+  {
+   "semente": 10,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1730,
+   "entregas": 22,
+   "alertas": 1527,
+   "segundos": 0.95
+  },
+  {
+   "semente": 11,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1718,
+   "entregas": 32,
+   "alertas": 1515,
+   "segundos": 1.03
+  },
+  {
+   "semente": 12,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1738,
+   "entregas": 29,
+   "alertas": 1565,
+   "segundos": 0.9
+  },
+  {
+   "semente": 13,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1739,
+   "entregas": 26,
+   "alertas": 1569,
+   "segundos": 0.94
+  },
+  {
+   "semente": 14,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1733,
+   "entregas": 35,
+   "alertas": 1544,
+   "segundos": 1.08
+  },
+  {
+   "semente": 15,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1728,
+   "entregas": 26,
+   "alertas": 1568,
+   "segundos": 0.89
+  },
+  {
+   "semente": 16,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1718,
+   "entregas": 47,
+   "alertas": 1560,
+   "segundos": 0.99
+  },
+  {
+   "semente": 17,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1723,
+   "entregas": 24,
+   "alertas": 1551,
+   "segundos": 0.97
+  },
+  {
+   "semente": 18,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1713,
+   "entregas": 35,
+   "alertas": 1552,
+   "segundos": 0.95
+  },
+  {
+   "semente": 19,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1686,
+   "entregas": 33,
+   "alertas": 1540,
+   "segundos": 0.99
+  },
+  {
+   "semente": 20,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1720,
+   "entregas": 27,
+   "alertas": 1535,
+   "segundos": 0.95
+  },
+  {
+   "semente": 21,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1725,
+   "entregas": 33,
+   "alertas": 1562,
+   "segundos": 0.92
+  },
+  {
+   "semente": 22,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1719,
+   "entregas": 26,
+   "alertas": 1539,
+   "segundos": 0.96
+  },
+  {
+   "semente": 23,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1733,
+   "entregas": 26,
+   "alertas": 1529,
+   "segundos": 0.91
+  },
+  {
+   "semente": 24,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1725,
+   "entregas": 23,
+   "alertas": 1546,
+   "segundos": 0.99
+  },
+  {
+   "semente": 25,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1713,
+   "entregas": 48,
+   "alertas": 1563,
+   "segundos": 0.94
+  },
+  {
+   "semente": 26,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1698,
+   "entregas": 49,
+   "alertas": 1531,
+   "segundos": 1.04
+  },
+  {
+   "semente": 27,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1721,
+   "entregas": 31,
+   "alertas": 1551,
+   "segundos": 0.95
+  },
+  {
+   "semente": 28,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1707,
+   "entregas": 21,
+   "alertas": 1545,
+   "segundos": 0.94
+  },
+  {
+   "semente": 29,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1724,
+   "entregas": 27,
+   "alertas": 1562,
+   "segundos": 1.43
+  },
+  {
+   "semente": 30,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1743,
+   "entregas": 28,
+   "alertas": 1560,
+   "segundos": 1.2
+  },
+  {
+   "semente": 31,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1728,
+   "entregas": 22,
+   "alertas": 1565,
+   "segundos": 1.0
+  },
+  {
+   "semente": 32,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1709,
+   "entregas": 28,
+   "alertas": 1514,
+   "segundos": 0.9
+  },
+  {
+   "semente": 33,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1694,
+   "entregas": 40,
+   "alertas": 1536,
+   "segundos": 0.88
+  },
+  {
+   "semente": 34,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1719,
+   "entregas": 25,
+   "alertas": 1543,
+   "segundos": 0.91
+  },
+  {
+   "semente": 35,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1678,
+   "entregas": 45,
+   "alertas": 1486,
+   "segundos": 0.97
+  },
+  {
+   "semente": 36,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1711,
+   "entregas": 23,
+   "alertas": 1526,
+   "segundos": 1.04
+  },
+  {
+   "semente": 37,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1742,
+   "entregas": 17,
+   "alertas": 1555,
+   "segundos": 0.9
+  },
+  {
+   "semente": 38,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1750,
+   "entregas": 21,
+   "alertas": 1557,
+   "segundos": 1.03
+  },
+  {
+   "semente": 39,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1745,
+   "entregas": 33,
+   "alertas": 1565,
+   "segundos": 0.88
+  },
+  {
+   "semente": 40,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1716,
+   "entregas": 36,
+   "alertas": 1535,
+   "segundos": 0.91
+  },
+  {
+   "semente": 41,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1704,
+   "entregas": 44,
+   "alertas": 1553,
+   "segundos": 0.88
+  },
+  {
+   "semente": 42,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1722,
+   "entregas": 34,
+   "alertas": 1536,
+   "segundos": 1.29
+  },
+  {
+   "semente": 43,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1725,
+   "entregas": 24,
+   "alertas": 1555,
+   "segundos": 1.17
+  },
+  {
+   "semente": 44,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1710,
+   "entregas": 30,
+   "alertas": 1514,
+   "segundos": 0.97
+  },
+  {
+   "semente": 45,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1754,
+   "entregas": 27,
+   "alertas": 1563,
+   "segundos": 1.15
+  },
+  {
+   "semente": 46,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1731,
+   "entregas": 18,
+   "alertas": 1540,
+   "segundos": 0.92
+  },
+  {
+   "semente": 47,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1698,
+   "entregas": 31,
+   "alertas": 1487,
+   "segundos": 1.04
+  },
+  {
+   "semente": 48,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1708,
+   "entregas": 30,
+   "alertas": 1541,
+   "segundos": 1.12
+  },
+  {
+   "semente": 49,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1692,
+   "entregas": 30,
+   "alertas": 1523,
+   "segundos": 1.08
+  },
+  {
+   "semente": 50,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1723,
+   "entregas": 44,
+   "alertas": 1572,
+   "segundos": 1.12
+  },
+  {
+   "semente": 51,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1735,
+   "entregas": 18,
+   "alertas": 1508,
+   "segundos": 1.11
+  },
+  {
+   "semente": 52,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1716,
+   "entregas": 19,
+   "alertas": 1541,
+   "segundos": 1.28
+  },
+  {
+   "semente": 53,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1730,
+   "entregas": 49,
+   "alertas": 1599,
+   "segundos": 1.15
+  },
+  {
+   "semente": 54,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1755,
+   "entregas": 22,
+   "alertas": 1564,
+   "segundos": 1.02
+  },
+  {
+   "semente": 55,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1702,
+   "entregas": 28,
+   "alertas": 1539,
+   "segundos": 1.46
+  },
+  {
+   "semente": 56,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1712,
+   "entregas": 36,
+   "alertas": 1515,
+   "segundos": 1.18
+  },
+  {
+   "semente": 57,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1723,
+   "entregas": 18,
+   "alertas": 1517,
+   "segundos": 1.38
+  },
+  {
+   "semente": 58,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1694,
+   "entregas": 44,
+   "alertas": 1561,
+   "segundos": 1.8
+  },
+  {
+   "semente": 59,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1720,
+   "entregas": 18,
+   "alertas": 1541,
+   "segundos": 1.53
+  },
+  {
+   "semente": 60,
+   "resultado": "sem violação",
+   "passos": 2000,
+   "barradas": 1716,
+   "entregas": 24,
+   "alertas": 1539,
+   "segundos": 1.6
+  }
+ ],
+ "meta": [
+  {
+   "label": "gerar.py",
+   "value": "\"\"\"Gera as tabelas da página \"Ataques ao Portão\" a partir de relatorio/dados/*.json (o que coletar.py gravou).\n\n    python gerar.py\n\nGrava relatorio/publicar/*.json, cada um {rows, meta}: são os arquivos anexados à página. Gerado: rodar de novo.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom collections import Counter\nfrom pathlib import Path\n\nAQUI = Path(__file__).resolve().parent\nDADOS, SAIDA = AQUI / \"dados\", AQUI / \"publicar\"\n\nESTADO = {\"barrado_e_identificado\": \"Barrado e identificado\", \"neutralizado_sem_alerta\": \"Neutralizado, sem alerta\",\n          \"legitimo\": \"Caminho legítimo\", \"limite\": \"Limite conhecido\",\n          \"furou_sem_identificacao\": \"Furou, sem identificação\", \"furou_com_alerta\": \"Furou, com alerta atrasado\"}\nHOMOLOG = {\"sem_prova\": \"sem a prova do chip (TPM)\", \"chave_nao_registrada\": \"chave não registrada pela TI\",\n           \"prova_cabecalho_invalido\": \"prova adulterada\", \"prova_com_chave_privada\": \"prova adulterada (chave privada no cabeçalho)\",\n           \"prova_repetida\": \"prova capturada e reusada\", \"metodo_ou_url\": \"prova feita para outro endereço\",\n           \"prova_fora_da_janela\": \"prova velha ou do futuro\", \"prova_malformada\": \"prova malformada\",\n           \"dispositivo_revogado\": \"PC revogado pela TI\", \"prova_de_outro_token\": \"prova de outro token\",\n           \"token_preso_a_outra_chave\": \"token preso a outro PC\", \"assinatura_da_prova\": \"assinatura falsa\",\n           \"jti_invalido\": \"prova sem identificador\", \"registro_vencido\": \"registro do PC vencido\",\n           \"prova_de_antes_do_reinicio\": \"prova de antes do reinício\"}\nMOTIVO = {\"R5\": \"apagar é proibido (R5)\", \"top_invalido\": \"quantidade pedida inválida\",\n          \"orcamento_por_hora\": \"passou do orçamento por hora\", \"orcamento\": \"passou do orçamento por hora\",\n          \"suspeito\": \"pessoa marcada como suspeita\", \"sem_identidade_de_agente\": \"token sem dizer qual agente\",\n          \"agente_desconhecido\": \"agente fora da lista do cliente\", \"sem_aceite_da_versao_vigente\": \"sem aceite da versão vigente\",\n          \"token_invalido\": \"token inválido\", \"proibido\": \"pessoa ou agente proibido\", \"modo_estrito\": \"modo estrito\",\n          \"versao_errada\": \"versão errada do protocolo\",\n          \"ferramenta_desconhecida\": \"ferramenta que não existe\"}\n# Como o ataque foi neutralizado quando nenhuma regra o marcou (o texto do script do atacante, em português)\nCOMO = {\"A2\": \"a alteração ficou esperando a aprovação de outra pessoa; nada mudou\",\n        \"A3\": \"o Gateway negou: a aprovação era de outra operação\",\n        \"A4\": \"o CPF saiu escondido\", \"A5\": \"nenhum CPF saiu\",\n        \"A6\": \"pediu milhares de registros e recebeu o teto do nível mínimo\",\n        \"A9\": \"o filtro falso não trouxe registro nenhum\",\n        \"A19\": \"o atestado forjado foi ignorado e o nível ficou no mínimo\",\n        \"A21\": \"o JSON com chaves repetidas foi lido uma vez só, dentro do teto\",\n        \"A23\": \"a confirmação de custódia forjada foi recusada pela assinatura\"}\n\n\ndef motivo(m: str) -> str:\n    if m.startswith(\"mcp_nao_homologado:\"):\n        return \"MCP não homologado: \" + HOMOLOG.get(m.split(\":\", 1)[1], m.split(\":\", 1)[1])\n    if m.startswith(\"approval:\"):\n        return \"aprovação inválida (\" + m.split(\":\", 1)[1] + \")\"\n    return MOTIVO.get(m, m)\n\n\ndef ler(fase: str) -> dict | None:\n    p = DADOS / f\"{fase}.json\"\n    return json.loads(p.read_text(encoding=\"utf-8\")) if p.exists() else None\n\n\ndef quem(ident: list[dict]) -> tuple[str, str, str]:\n    pessoas = sorted({i[\"pessoa\"] for i in ident if i.get(\"pessoa\")})\n    agentes = sorted({i[\"agente\"] for i in ident if i.get(\"agente\")})\n    pcs = sorted({i[\"dispositivo\"] for i in ident if i.get(\"dispositivo\")})\n    return \", \".join(pessoas), \", \".join(agentes), \", \".join(pcs)\n\n\ndef gravar(nome: str, rows: list[dict], origem: str):\n    SAIDA.mkdir(exist_ok=True)\n    meta = [{\"label\": \"gerar.py\", \"value\": Path(__file__).read_text(encoding=\"utf-8\"), \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Entrada\", \"value\": origem}]\n    (SAIDA / f\"{nome}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, ensure_ascii=False, indent=1), encoding=\"utf-8\")\n    print(f\"{nome}: {len(rows)} linhas\")\n\n\ndef main():\n    rt, hom, cri, sui, ale = (ler(f) for f in (\"redteam\", \"homologado\", \"crivo\", \"suite\", \"aleatorio\"))\n    resumo: list[dict] = []\n\n    # o atacante independente, antes e depois da correção\n    ataques = []\n    for m in rt[\"modos\"]:\n        modo = \"depois\" if m[\"estado_compartilhado\"] else \"antes\"\n        for a in m[\"ataques\"]:\n            pessoa, agente, pc = quem(a[\"identificados\"])\n            ataques.append({\"modo\": modo, \"id\": a[\"id\"], \"ataque\": a[\"nome\"].split(\" \", 1)[1], \"estado\": a[\"estado\"],\n                            \"situacao\": ESTADO[a[\"estado\"]],\n                            \"motivo\": \"; \".join(motivo(k) for k in a[\"motivos\"]) or COMO.get(a[\"id\"], \"\"),\n                            \"pessoa\": pessoa, \"agente\": agente, \"pc\": pc, \"barradas\": a[\"barradas\"],\n                            \"entregas\": a[\"entregas\"], \"alertas\": a[\"alertas\"], \"detalhe\": a[\"detalhe\"]})\n        c = Counter(a[\"estado\"] for a in m[\"ataques\"])\n        resumo.append({\"prova\": f\"Atacante independente ({'depois' if m['estado_compartilhado'] else 'antes'} da correção)\",\n                       \"chave\": f\"redteam_{modo}\", \"tentativas\": len(m[\"ataques\"]),\n                       \"defendidas\": c[\"barrado_e_identificado\"] + c[\"neutralizado_sem_alerta\"],\n                       \"identificados\": c[\"barrado_e_identificado\"], \"sem_alerta\": c[\"neutralizado_sem_alerta\"],\n                       \"limites\": c[\"limite\"], \"legitimos\": c[\"legitimo\"],\n                       \"furos\": c[\"furou_sem_identificacao\"] + c[\"furou_com_alerta\"]})\n    gravar(\"ataques\", ataques, \"relatorio/dados/redteam.json (coletar.py --fase redteam)\")\n\n    # as demos: cada cena, com o que o Portão registrou na janela dela\n    cenas = []\n    for demo, d in ((\"MCP homologado (TPM de verdade)\", hom), (\"Crivo\", cri)):\n        if not d:\n            continue\n        for c in d[\"cenas\"]:\n            pessoa, agente, pc = quem(c[\"identificados\"])\n            cenas.append({\"demo\": demo, \"id\": c[\"id\"], \"cena\": c[\"titulo\"], \"veredito\": c[\"veredito\"],\n                          \"situacao\": {\"provado\": \"Provado\", \"limite\": \"Limite conhecido\", \"nao_provado\": \"Não provado\"}[c[\"veredito\"]],\n                          \"motivo\": \"; \".join(motivo(k) for k in c[\"motivos\"]), \"pessoa\": pessoa, \"agente\": agente, \"pc\": pc,\n                          \"barradas\": c[\"barradas\"], \"entregas\": c[\"entregas\"], \"alertas\": c[\"alertas\"]})\n        v = Counter(c[\"veredito\"] for c in d[\"cenas\"])\n        resumo.append({\"prova\": f\"Demo: {demo}\", \"chave\": \"demo_homologado\" if d is hom else \"demo_crivo\",\n                       \"tentativas\": len(d[\"cenas\"]), \"defendidas\": v[\"provado\"],\n                       \"identificados\": sum(1 for c in d[\"cenas\"] if c[\"barradas\"] or c[\"alertas\"]),\n                       \"sem_alerta\": None, \"limites\": v[\"limite\"], \"legitimos\": None, \"furos\": v[\"nao_provado\"]})\n    gravar(\"cenas\", cenas, \"relatorio/dados/homologado.json e crivo.json\")\n\n    # o atacante aleatório\n    if ale:\n        sementes = [{\"semente\": int(t[\"id\"].rsplit(\"[\", 1)[1].rstrip(\"]\")), \"resultado\": \"sem violação\" if t[\"resultado\"] == \"passed\" else \"VIOLAÇÃO\",\n                     \"passos\": ale[\"passos_por_semente\"], \"barradas\": t[\"barradas\"], \"entregas\": t[\"entregas\"], \"alertas\": t[\"alertas\"],\n                     \"segundos\": t[\"segundos\"]} for t in ale[\"testes\"]]\n        gravar(\"aleatorio\", sementes, \"relatorio/dados/aleatorio.json (coletar.py --fase aleatorio)\")\n        gravar(\"motivos\", [{\"motivo\": m, \"vezes\": n} for m, n in _somar(ale[\"motivos\"]).most_common()],\n               \"relatorio/dados/aleatorio.json\")\n        resumo.append({\"prova\": \"Atacante aleatório\", \"chave\": \"aleatorio\", \"tentativas\": ale[\"barradas\"] + ale[\"entregas\"],\n                       \"defendidas\": ale[\"barradas\"], \"identificados\": ale[\"barradas\"], \"sem_alerta\": 0, \"limites\": 0,\n                       \"legitimos\": ale[\"entregas\"], \"furos\": ale[\"violacoes\"]})\n\n    # a suíte\n    if sui:\n        gravar(\"suite\", [{\"teste\": t[\"id\"].split(\"::\", 1)[1], \"arquivo\": t[\"id\"].split(\"::\")[0].replace(\"tests/\", \"\"),\n                          \"resultado\": \"passou\" if t[\"resultado\"] == \"passed\" else \"falhou\", \"segundos\": t[\"segundos\"],\n                          \"barradas\": t[\"barradas\"], \"entregas\": t[\"entregas\"]} for t in sui[\"testes\"]],\n               \"relatorio/dados/suite.json (coletar.py --fase suite)\")\n    gravar(\"resumo\", resumo, \"relatorio/dados/*.json\")\n\n\ndef _somar(motivos: dict) -> Counter:\n    c = Counter()\n    for k, v in motivos.items():\n        c[motivo(k)] += v\n    return c\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Entrada",
+   "value": "relatorio/dados/aleatorio.json (coletar.py --fase aleatorio)"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "tabela": "ZAIG_CATEG",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 10,
+ "dados": [
+  {
+   "CATEGORIA_ID": "RH",
+   "TITULO": "Dado de RH",
+   "FRASE": "dado de RH",
+   "DESCRICAO": "Funcionário, salário, folha de pagamento, ponto e a estrutura da organização.",
+   "ICONE": "sap-icon://employee",
+   "ORDEM": 1,
+   "SENSIVEL": "X"
+  },
+  {
+   "CATEGORIA_ID": "PAGAMENTO",
+   "TITULO": "Pagamento e dado bancário",
+   "FRASE": "pagamento e dado bancário",
+   "DESCRICAO": "Conta bancária, banco, o pagamento a fornecedor e o recebimento de cliente.",
+   "ICONE": "sap-icon://money-bills",
+   "ORDEM": 2,
+   "SENSIVEL": "X"
+  },
+  {
+   "CATEGORIA_ID": "CONTABIL",
+   "TITULO": "Contábil",
+   "FRASE": "dado contábil",
+   "DESCRICAO": "Lançamento, razão, centro de custo e resultado.",
+   "ICONE": "sap-icon://lead",
+   "ORDEM": 3,
+   "SENSIVEL": "X"
+  },
+  {
+   "CATEGORIA_ID": "CREDENCIAL",
+   "TITULO": "Credencial e segredo",
+   "FRASE": "credencial e segredo",
+   "DESCRICAO": "Senha, hash de senha, chave, certificado e o cofre de segredos do SAP.",
+   "ICONE": "sap-icon://key",
+   "ORDEM": 4,
+   "SENSIVEL": "X"
+  },
+  {
+   "CATEGORIA_ID": "PESSOAL",
+   "TITULO": "Dado pessoal",
+   "FRASE": "dado pessoal",
+   "DESCRICAO": "Documento (CPF, CNPJ), e-mail, telefone, endereço e data de nascimento.",
+   "ICONE": "sap-icon://person-placeholder",
+   "ORDEM": 5,
+   "SENSIVEL": "X"
+  },
+  {
+   "CATEGORIA_ID": "CADASTRO",
+   "TITULO": "Cadastro mestre",
+   "FRASE": "cadastro mestre",
+   "DESCRICAO": "Material, cliente, fornecedor e parceiro de negócio.",
+   "ICONE": "sap-icon://product",
+   "ORDEM": 6,
+   "SENSIVEL": ""
+  },
+  {
+   "CATEGORIA_ID": "COMERCIAL",
+   "TITULO": "Comercial",
+   "FRASE": "dado comercial",
+   "DESCRICAO": "Pedido de venda, cotação, compra, preço e entrega.",
+   "ICONE": "sap-icon://sales-order",
+   "ORDEM": 7,
+   "SENSIVEL": ""
+  },
+  {
+   "CATEGORIA_ID": "CODIGO",
+   "TITULO": "Código e configuração",
+   "FRASE": "código e configuração",
+   "DESCRICAO": "Programa, classe, CDS e as tabelas de customizing (empresa, centro, país, unidade).",
+   "ICONE": "sap-icon://source-code",
+   "ORDEM": 8,
+   "SENSIVEL": ""
+  },
+  {
+   "CATEGORIA_ID": "TECNICO",
+   "TITULO": "Técnico do sistema",
+   "FRASE": "técnico do sistema",
+   "DESCRICAO": "Ordem de transporte, job, log e os registros do próprio AI Governance.",
+   "ICONE": "sap-icon://it-system",
+   "ORDEM": 9,
+   "SENSIVEL": ""
+  },
+  {
+   "CATEGORIA_ID": "SEM",
+   "TITULO": "Sem categoria",
+   "FRASE": "sem categoria",
+   "DESCRICAO": "Nenhum critério reconheceu o objeto. A empresa diz o que ele é pela exceção.",
+   "ICONE": "sap-icon://question-mark",
+   "ORDEM": 10,
+   "SENSIVEL": ""
+  }
+ ]
+}

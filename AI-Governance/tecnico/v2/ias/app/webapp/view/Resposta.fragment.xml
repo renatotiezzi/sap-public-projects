@@ -1,0 +1,26 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+	<!-- A resposta do simulador: grande, verde ou vermelha, com a regra e o porquê -->
+	<VBox class="aigResposta">
+		<customData><core:CustomData key="ok" value="{= ${v>/simResp/passaria} ? 'sim' : 'nao'}" writeToDom="true"/></customData>
+		<HBox alignItems="Center">
+			<core:Icon src="{= ${v>/simResp/passaria} ? 'sap-icon://sys-enter-2' : 'sap-icon://decline'}" size="2.5rem" color="{= ${v>/simResp/passaria} ? 'Positive' : 'Negative'}"/>
+			<VBox class="sapUiSmallMarginBegin">
+				<Text text="{= ${v>/simResp/passaria} ? ${i18n>revisaoPassaria} : ${i18n>revisaoSeriaBarrada}}" class="aigRespostaTitulo"/>
+				<Text text="{v>/simResp/agenteNome}" class="aigNota"/>
+			</VBox>
+		</HBox>
+		<Text text="{v>/simResp/texto}" class="aigFrase sapUiSmallMarginTop"/>
+		<HBox alignItems="Center" class="sapUiSmallMarginTop" visible="{= !${v>/simResp/passaria}}">
+			<core:Icon src="{v>/simResp/icone}" size="1.1rem" color="Negative"/>
+			<Text text="{parts: ['i18n>respostaRegraQuebrada', 'v>/simResp/regra'], formatter: '.fmt'}" class="aigFrase sapUiTinyMarginBegin"/>
+		</HBox>
+		<ObjectStatus text="{parts: ['i18n>assistenteEfeito', 'v>/simResp/efeito'], formatter: '.fmt'}" state="Error" inverted="true" visible="{= !${v>/simResp/passaria} &amp;&amp; !!${v>/simResp/efeito}}" class="sapUiTinyMarginTop"/>
+		<VBox class="aigPorque" visible="{= !${v>/simResp/passaria} &amp;&amp; !!${v>/simResp/porque}}">
+			<Text text="{i18n>respostaRegraExiste}" class="aigPorqueTitulo"/>
+			<Text text="{v>/simResp/porque}"/>
+		</VBox>
+		<VBox items="{path: 'v>/simResp/avisos', templateShareable: false}">
+			<MessageStrip text="{v>}" type="Warning" showIcon="true" class="sapUiTinyMarginTop"/>
+		</VBox>
+	</VBox>
+</core:FragmentDefinition>

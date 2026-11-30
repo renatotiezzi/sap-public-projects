@@ -1,0 +1,10 @@
+{
+	"ok": true,
+	"quem": [
+		{ "tipo": "AGENTE", "sujeito": "CLAUDE-CODE-TESTE", "nome": "Claude Code de teste", "dono": "RXTIEZZI", "usuario": "ZAIG_CLAUDE",
+			"risco": 3, "investigado": true, "chamadas": 12, "barradas": 2, "objetos": 0, "sensiveis": 1, "alerta": false },
+		{ "tipo": "AGENTE", "sujeito": "COPILOT-VENDAS", "nome": "Copilot de vendas", "dono": "MARIA", "usuario": "ZAIG_COPILOT",
+			"risco": 2, "investigado": true, "chamadas": 8, "barradas": 0, "objetos": 0, "sensiveis": 0, "alerta": false },
+		{ "tipo": "USUARIO", "sujeito": "FULANO", "nome": "Fulano de Tal", "risco": 1, "investigado": false, "chamadas": 0, "barradas": 0 }
+	]
+}

@@ -1,0 +1,74 @@
+managed implementation in class zbp_aig_perfil unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_AIG_PERFIL alias Perfil
+persistent table zaig_perfil
+draft table zaig_perfil_d
+etag master LocalAlteradoEm
+lock master total etag AlteradoEm
+authorization master ( global )
+{
+  field ( mandatory : create, readonly : update ) PerfilId;
+  field ( readonly ) Predefinido, CriadoPor, CriadoEm, AlteradoPor, AlteradoEm, LocalAlteradoEm;
+  field ( mandatory ) Nome;
+
+  create;
+  update;
+  delete;
+
+  association _Permissoes { create; with draft; }
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zaig_perfil
+  {
+    PerfilId = perfil_id;
+    Nome = nome;
+    Descricao = descricao;
+    Predefinido = predefinido;
+    LimiteDia = limite_dia;
+    Sistemas = sistemas;
+    CpfCnpj = cpf_cnpj;
+    HoraDe = hora_de;
+    HoraAte = hora_ate;
+    CriadoPor = criado_por;
+    CriadoEm = criado_em;
+    AlteradoPor = alterado_por;
+    AlteradoEm = alterado_em;
+    LocalAlteradoEm = local_alterado_em;
+  }
+}
+
+define behavior for ZR_AIG_PERMIS alias Permissao
+persistent table zaig_permis
+draft table zaig_permis_d
+etag master LocalAlteradoEm
+lock dependent by _Perfil
+authorization dependent by _Perfil
+{
+  field ( readonly ) PerfilId, LocalAlteradoEm;
+  field ( mandatory : create, readonly : update ) Ferramenta;
+
+  update;
+  delete;
+
+  association _Perfil { with draft; }
+
+  mapping for zaig_permis
+  {
+    PerfilId = perfil_id;
+    Ferramenta = ferramenta;
+    Alvos = alvos;
+    Mascarados = mascarados;
+    MaxLinhas = max_linhas;
+    ChamadasHora = chamadas_hora;
+    HoraDe = hora_de;
+    HoraAte = hora_ate;
+    LocalAlteradoEm = local_alterado_em;
+  }
+}

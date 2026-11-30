@@ -1,0 +1,15 @@
+{
+ "tabela": "ZAIG_CTRL_NORMA",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 1,
+ "dados": [
+  {
+   "CONTROLE_ID": "CPROVA01",
+   "NORMA": "ISO27001",
+   "ARTIGO": "A.5.16",
+   "FORCA": "I",
+   "TEXTO": "Gestao de identidades"
+  }
+ ]
+}

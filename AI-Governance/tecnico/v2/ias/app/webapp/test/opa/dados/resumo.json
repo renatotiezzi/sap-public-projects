@@ -1,0 +1,46 @@
+{
+	"sistema": "S4D",
+	"agora": "25/11/2026 10:00",
+	"numeros": {
+		"iasAtivas": 2, "iasCadastradas": 2, "chamadas7": 25, "barradas7": 3, "agentesForaHoje": 1, "iasComAviso": 0,
+		"prodProntos": 0, "prodTotal": 1, "prodFila": 2, "semAgente7": 0, "barradasLic7": 0, "chamadasCad7": 25
+	},
+	"agentes": [
+		{ "agenteId": "COPILOT-VENDAS", "nome": "Copilot de vendas", "perfilId": "VENDAS", "politicaNome": "Vendas", "dono": "MARIA",
+			"tipo": "Copilot", "tipoIcone": "sap-icon://collaborate", "estado": "A", "estadoTxt": "Ativo", "validoAte": "31/12/2026",
+			"diasValidade": 36, "chamadas7": 15, "barradas7": 0, "fora7": 0, "hoje": 0, "usuario": "ZAIG_COPILOT", "usuarioTipo": "técnico", "usuarioTipoCod": "B",
+			"usuarioAviso": "", "chamadasHoje": 2, "entradasFora7": 0 },
+		{ "agenteId": "CLAUDE-CODE-TESTE", "nome": "Claude Code de teste", "perfilId": "CONSULTA", "politicaNome": "Consulta", "dono": "RXTIEZZI",
+			"tipo": "Claude Code", "tipoIcone": "sap-icon://source-code", "estado": "A", "estadoTxt": "Ativo", "validoAte": "31/12/2026",
+			"diasValidade": 36, "chamadas7": 10, "barradas7": 3, "fora7": 3, "hoje": 1, "usuario": "ZAIG_CLAUDE", "usuarioTipo": "técnico", "usuarioTipoCod": "B",
+			"usuarioAviso": "", "chamadasHoje": 4, "entradasFora7": 0 }
+	],
+	"fora": [
+		{ "sujeito": "CLAUDE-CODE-TESTE", "agenteId": "CLAUDE-CODE-TESTE", "nome": "Claude Code de teste", "hoje": 1, "violacoes": 3,
+			"regras": [{ "regra": "P06 Senha e credencial", "n": 3 }],
+			"ultima": { "quando": "25/11 09:10", "regra": "P06 Senha e credencial", "alvo": "USR02", "motivo": "ALVO_FORA_DA_LISTA" },
+			"ultimas": [{ "quando": "25/11 09:10", "regra": "P06 Senha e credencial", "ferramenta": "sap_ler_tabela", "alvo": "USR02",
+				"texto": "Fixture: a porta barrou", "porque": "Fixture: senha não sai do SAP" }] }
+	],
+	"politicas": [
+		{ "id": "CONSULTA", "nome": "Consulta", "descricao": "Fixture acesso consulta", "predefinido": true,
+			"permissoes": [{ "ferramenta": "sap_ler_tabela", "maxLinhas": 100 }], "libera": [{ "texto": "Ler dados", "icone": "sap-icon://table-view" }],
+			"agentes": [{ "nome": "Claude Code de teste", "fora7": 3 }], "chamadas7": 10, "barradas7": 3, "blocos": [], "violacoes": [],
+			"funcoesTxt": "FIXTURE-PODE-CONSULTA: ler dados de venda", "sistemas": "DEV,QAS", "horaDe": "", "horaAte": "", "limiteDia": 500, "cpfCnpj": "M" },
+		{ "id": "VENDAS", "nome": "Vendas", "descricao": "Fixture acesso vendas", "predefinido": false,
+			"permissoes": [{ "ferramenta": "sap_ler_tabela", "maxLinhas": 50 }], "libera": [{ "texto": "Ler venda", "icone": "sap-icon://sales-order" }],
+			"agentes": [{ "nome": "Copilot de vendas", "fora7": 0 }], "chamadas7": 15, "barradas7": 0, "blocos": [], "violacoes": [],
+			"funcoesTxt": "FIXTURE-PODE-VENDAS: ler pedido e cliente", "sistemas": "", "horaDe": "07:00", "horaAte": "20:00", "limiteDia": 0, "cpfCnpj": "" }
+	],
+	"produto": [
+		{ "agenteId": "INVESTIGADOR", "nome": "Investigador", "estado": "SEM_CHAVE", "temChave": false, "naFila": 2, "pareceres": 0, "casos": [], "falta": [] }
+	],
+	"ferramentas": [
+		{ "ferramenta": "sap_ler_tabela", "titulo": "Ler dados", "descricao": "Fixture", "risco": "M", "politicas": [] }
+	],
+	"modelos": [],
+	"funcoes": [],
+	"regras": [],
+	"ajudas": [],
+	"config": { "modos": [] }
+}

@@ -1,0 +1,344 @@
+{
+ "tabela": "ZAIG_RG_EST",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 42,
+ "dados": [
+  {
+   "REGRA_ID": "E01",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125182313.17
+  },
+  {
+   "REGRA_ID": "P01",
+   "LIGADA": "X",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P02",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P03",
+   "LIGADA": "",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P04",
+   "LIGADA": "X",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P05",
+   "LIGADA": "",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P06",
+   "LIGADA": "X",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125182020.734
+  },
+  {
+   "REGRA_ID": "P07",
+   "LIGADA": "X",
+   "EFEITO": "M",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P08",
+   "LIGADA": "X",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P09",
+   "LIGADA": "",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P10",
+   "LIGADA": "X",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P11",
+   "LIGADA": "",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P12",
+   "LIGADA": "",
+   "EFEITO": "M",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P13",
+   "LIGADA": "",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P14",
+   "LIGADA": "",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P15",
+   "LIGADA": "",
+   "EFEITO": "B",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P16",
+   "LIGADA": "X",
+   "EFEITO": "B",
+   "PARAMETROS": "DIA=500;HORA=100",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125182106.996
+  },
+  {
+   "REGRA_ID": "P17",
+   "LIGADA": "",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "P18",
+   "LIGADA": "X",
+   "EFEITO": "S",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "F01",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125180012.355
+  },
+  {
+   "REGRA_ID": "L00",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L01",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L02",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L03",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L04",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L05",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L06",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L07",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L08",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L09",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L10",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L11",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L12",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L13",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L14",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L15",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L16",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L17",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "L18",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125204452.816
+  },
+  {
+   "REGRA_ID": "C01",
+   "LIGADA": "",
+   "EFEITO": "A",
+   "PARAMETROS": "DIAS=QUA",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261126003215.723
+  },
+  {
+   "REGRA_ID": "C99",
+   "LIGADA": "",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261126003215.82
+  },
+  {
+   "REGRA_ID": "L19",
+   "LIGADA": "X",
+   "EFEITO": "A",
+   "PARAMETROS": "",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 0
+  }
+ ]
+}

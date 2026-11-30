@@ -1,0 +1,7 @@
+{
+	"ok": true,
+	"frase": "Fixture: a regra pega a IA que ler venda.",
+	"pegaria": 2,
+	"agentes": 1,
+	"exemplos": ["CLAUDE-CODE-TESTE leu VBAK"]
+}

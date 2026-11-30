@@ -1,0 +1,56 @@
+{
+ "tabela": "ZAIG_RX_EXC",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 4,
+ "dados": [
+  {
+   "EXC_ID": "0201022D00011FD1B9E5C507EA694000",
+   "REGRA": "R1",
+   "USUARIO": "SAP_WFRT",
+   "MOTIVO": "Workflow do SAP falhando logon do proprio servidor (motivo 53): configuracao a corrigir pelo Basis, nao e ataque",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261123130806.188,
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261123130806.188,
+   "LOCAL_ALTERADO_EM": 20261123130806.188
+  },
+  {
+   "EXC_ID": "0201022D00011FD1B9E5C507EA69A000",
+   "REGRA": "R1",
+   "USUARIO": "SAP_SYSTEM",
+   "MOTIVO": "Usuario tecnico da SAP com senha desatualizada numa conexao RFC: configuracao a corrigir pelo Basis",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261123130806.227,
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261123130806.227,
+   "LOCAL_ALTERADO_EM": 20261123130806.227
+  },
+  {
+   "EXC_ID": "0201022D00011FD1B9E5C507EA6A0000",
+   "REGRA": "R1",
+   "USUARIO": "BGRRFDEST",
+   "MOTIVO": "Usuario tecnico do bgRFC com senha desatualizada: configuracao a corrigir pelo Basis",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261123130806.254,
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261123130806.254,
+   "LOCAL_ALTERADO_EM": 20261123130806.254
+  },
+  {
+   "EXC_ID": "0201022D00011FD1B9E5C507EA6A6000",
+   "REGRA": "R2",
+   "USUARIO": "",
+   "MOTIVO": "Logon sem criptografia no S/4 de treinamento: achado de configuracao, vai para o Check-up",
+   "VALIDO_ATE": "2027-01-22T00:00:00.000Z",
+   "CRIADO_POR": "RXTIEZZI",
+   "CRIADO_EM": 20261123130806.28,
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261123130806.28,
+   "LOCAL_ALTERADO_EM": 20261123130806.28
+  }
+ ]
+}

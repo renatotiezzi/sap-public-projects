@@ -1,0 +1,7 @@
+{
+	"ok": true,
+	"ias": [
+		{ "agenteId": "CLAUDE-CODE-TESTE", "casoAberto": true, "casoGravidade": "ALTA", "casoPontos": 12, "pendAbertas": 0 },
+		{ "agenteId": "COPILOT-VENDAS", "casoAberto": false, "casoGravidade": "", "pendAbertas": 0 }
+	]
+}

@@ -1,0 +1,648 @@
+{
+ "tabela": "ZAIG_CAT_CRIT",
+ "origem": "S/4 de teste (RIEVO), client 250",
+ "exportado_em": "2026-11-26",
+ "linhas": 64,
+ "dados": [
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "SPWD",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "O grupo das tabelas de senha do SAP.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "SPSE",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "O grupo do cofre de segredos (secure storage).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "BC-SEC-LGN*",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "Logon e senha do usuário.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "BC-SEC-STO*",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "O cofre de segredos do SAP.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "BC-SEC-SSF*",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "Certificados e PSE.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "XUCODE",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "O hash da senha do usuário.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "SHA1_HASH",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "Hash de senha.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "PWD_SALTED_HASH*",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "Hash de senha com sal.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "CAMPO",
+   "VALOR": "SEGREDO",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "O campo guarda um segredo.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "CAMPO",
+   "VALOR": "*CLIENT_SECRET*",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "Segredo de OAuth.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "CAMPO",
+   "VALOR": "*PASSWORD*",
+   "CATEGORIA": "CREDENCIAL",
+   "PRIORIDADE": 90,
+   "PORQUE": "O campo guarda uma senha.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "PA",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "O grupo dos infotipos e da folha (HCM).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "PB",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "O grupo do recrutamento (candidatos).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "PC",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "O grupo dos clusters da folha.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "PA*",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "Administração de pessoal.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "PY*",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "Folha de pagamento.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "PT*",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "Gestão de tempo (ponto).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "PE*",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "Treinamento e eventos.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "BC-BMT-OM*",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "A estrutura da organização (OM de RH).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "CA-WFD*",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "A força de trabalho (os empregados no S/4).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "PACOTE",
+   "VALOR": "*SHCM*",
+   "CATEGORIA": "RH",
+   "PRIORIDADE": 80,
+   "PORQUE": "Os pacotes do RH do S/4 (SHCM).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "CA-BK*",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "O cadastro de bancos.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "FI-AP-AP-B*",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "O programa de pagamento.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "FI-BL*",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "A contabilidade bancária.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "BANKN",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "Número de conta bancária.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "IBAN",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "Conta bancária internacional (IBAN).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "BANKK",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "Código do banco.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ELEMENTO",
+   "VALOR": "*BANKN",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "Número de conta bancária (elemento de dados).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ELEMENTO",
+   "VALOR": "*BANKK",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "Código do banco (elemento de dados).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ELEMENTO",
+   "VALOR": "*IBAN",
+   "CATEGORIA": "PAGAMENTO",
+   "PRIORIDADE": 70,
+   "PORQUE": "IBAN (elemento de dados).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "FI-GL*",
+   "CATEGORIA": "CONTABIL",
+   "PRIORIDADE": 60,
+   "PORQUE": "O razão geral.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "CO*",
+   "CATEGORIA": "CONTABIL",
+   "PRIORIDADE": 60,
+   "PORQUE": "Controladoria (custo e resultado).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "FI*",
+   "CATEGORIA": "CONTABIL",
+   "PRIORIDADE": 45,
+   "PORQUE": "Finanças, sem um componente mais preciso.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "FA",
+   "CATEGORIA": "CONTABIL",
+   "PRIORIDADE": 40,
+   "PORQUE": "O grupo amplo de finanças: cobre também fornecedor e banco, por isso pesa pouco.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ENTREGA",
+   "VALOR": "C",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Tabela de customizing (a configuração do SAP).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ENTREGA",
+   "VALOR": "G",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Tabela de customizing protegida.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ENTREGA",
+   "VALOR": "E",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Tabela de controle do sistema.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "TIPO",
+   "VALOR": "CLAS",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Classe ABAP.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "TIPO",
+   "VALOR": "INTF",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Interface ABAP.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "TIPO",
+   "VALOR": "PROG",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Programa ABAP.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "TIPO",
+   "VALOR": "FUGR",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Grupo de funções.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "TIPO",
+   "VALOR": "BDEF",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Comportamento RAP.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "TIPO",
+   "VALOR": "SRVD",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Definição de serviço.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "TIPO",
+   "VALOR": "ENHO",
+   "CATEGORIA": "CODIGO",
+   "PRIORIDADE": 55,
+   "PORQUE": "Ampliação.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "LO-MD*",
+   "CATEGORIA": "CADASTRO",
+   "PRIORIDADE": 50,
+   "PORQUE": "Os dados mestre de logística.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "SD-MD*",
+   "CATEGORIA": "CADASTRO",
+   "PRIORIDADE": 50,
+   "PORQUE": "Os dados mestre de vendas.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "AP-MD*",
+   "CATEGORIA": "CADASTRO",
+   "PRIORIDADE": 50,
+   "PORQUE": "O parceiro de negócio.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "MA",
+   "CATEGORIA": "CADASTRO",
+   "PRIORIDADE": 50,
+   "PORQUE": "O grupo do cadastro de material.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "SD*",
+   "CATEGORIA": "COMERCIAL",
+   "PRIORIDADE": 45,
+   "PORQUE": "Vendas e distribuição.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "MM-PUR*",
+   "CATEGORIA": "COMERCIAL",
+   "PRIORIDADE": 45,
+   "PORQUE": "Compras.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "VA",
+   "CATEGORIA": "COMERCIAL",
+   "PRIORIDADE": 45,
+   "PORQUE": "O grupo de vendas.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "GRUPO",
+   "VALOR": "MB",
+   "CATEGORIA": "COMERCIAL",
+   "PRIORIDADE": 45,
+   "PORQUE": "O grupo de compras.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "STCD1",
+   "CATEGORIA": "PESSOAL",
+   "PRIORIDADE": 35,
+   "PORQUE": "Número fiscal (CPF ou CNPJ).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "STCD2",
+   "CATEGORIA": "PESSOAL",
+   "PRIORIDADE": 35,
+   "PORQUE": "Número fiscal 2.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "J_1BCPF",
+   "CATEGORIA": "PESSOAL",
+   "PRIORIDADE": 35,
+   "PORQUE": "CPF.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "J_1BCGC",
+   "CATEGORIA": "PESSOAL",
+   "PRIORIDADE": 35,
+   "PORQUE": "CNPJ.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "AD_SMTPADR",
+   "CATEGORIA": "PESSOAL",
+   "PRIORIDADE": 35,
+   "PORQUE": "Endereço de e-mail.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "DOMINIO",
+   "VALOR": "AD_TLNMBR",
+   "CATEGORIA": "PESSOAL",
+   "PRIORIDADE": 35,
+   "PORQUE": "Número de telefone.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "BC-SRV-ADR*",
+   "CATEGORIA": "PESSOAL",
+   "PRIORIDADE": 35,
+   "PORQUE": "O cadastro de endereços.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "PACOTE",
+   "VALOR": "ZAIG*",
+   "CATEGORIA": "TECNICO",
+   "PRIORIDADE": 30,
+   "PORQUE": "Os registros do próprio AI Governance.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ENTREGA",
+   "VALOR": "W",
+   "CATEGORIA": "TECNICO",
+   "PRIORIDADE": 30,
+   "PORQUE": "Tabela do sistema (transporte, log).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ENTREGA",
+   "VALOR": "S",
+   "CATEGORIA": "TECNICO",
+   "PRIORIDADE": 30,
+   "PORQUE": "Tabela do sistema.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "ENTREGA",
+   "VALOR": "L",
+   "CATEGORIA": "TECNICO",
+   "PRIORIDADE": 30,
+   "PORQUE": "Tabela temporária.",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  },
+  {
+   "CRITERIO": "COMPONENTE",
+   "VALOR": "BC*",
+   "CATEGORIA": "TECNICO",
+   "PRIORIDADE": 25,
+   "PORQUE": "A base técnica do SAP (Basis).",
+   "FABRICA": "X",
+   "ALTERADO_POR": "RXTIEZZI",
+   "ALTERADO_EM": 20261125202359.438
+  }
+ ]
+}

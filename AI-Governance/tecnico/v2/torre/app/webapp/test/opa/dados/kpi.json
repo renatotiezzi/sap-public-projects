@@ -1,0 +1,9 @@
+{
+	"ok": true,
+	"linhas": [
+		{ "dia": "", "hora": "10", "tipo": "CHAMADA", "agente": "CLAUDE-CODE-TESTE", "agenteNome": "Claude Code de teste", "cadastrado": "X", "qtd": 5, "atualizado": "" },
+		{ "dia": "", "hora": "10", "tipo": "BARRADA", "agente": "CLAUDE-CODE-TESTE", "agenteNome": "Claude Code de teste", "cadastrado": "X", "qtd": 2, "atualizado": "" },
+		{ "dia": "", "hora": "11", "tipo": "CHAMADA", "agente": "COPILOT-VENDAS", "agenteNome": "Copilot de vendas", "cadastrado": "X", "qtd": 3, "atualizado": "" }
+	],
+	"barradaMaisSensivel": null
+}

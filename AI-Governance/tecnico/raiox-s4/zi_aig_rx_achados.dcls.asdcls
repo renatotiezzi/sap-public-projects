@@ -1,0 +1,6 @@
+@EndUserText.label: 'Monitor MCP: so quem le o SAL (SM20)'
+@MappingRole: true
+define role ZI_AIG_RX_ACHADOS {
+  grant select on ZI_AIG_RX_ACHADOS
+    where ( ) = aspect pfcg_auth( S_ADMI_FCD, S_ADMI_FCD = 'AUDD' );
+}

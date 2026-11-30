@@ -1,0 +1,3 @@
+ABAP Unit da ZCL_AIG_PORTA, 25/11/2026 15:21 (sap.abap.unit.run pelo Speed Up):
+sap.abap.unit.run: 27 teste(s), 0 com alerta.
+(16 casos antigos c01-c16, o do registro, e 10 das regras r01-r10: tabela proibida, regra desligada vale o acesso, excecao, alerta passa, volume, insiste e suspende, CPF pela R07, regra da empresa, simulador, linhas.)

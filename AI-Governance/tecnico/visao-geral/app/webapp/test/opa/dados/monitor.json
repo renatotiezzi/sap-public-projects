@@ -1,0 +1,18 @@
+{
+	"resumo": {
+		"eventos": [
+			{ "cor": "vermelho", "dia": "25/11", "hora": "09:10", "tipo": "Barrada", "quem": "Claude Code de teste", "titulo": "Fixture: pediu USR02", "detalhe": "" }
+		],
+		"casos": [
+			{ "gravidadeNum": 2, "tipo": "Pessoa", "usuario": "FULANO", "agente": "", "dia": "2026-11-25", "diaAAAAMMDD": "20261125", "diaTxt": "25/11",
+				"de": "09:00", "ate": "10:00", "regras": [{ "regra": "L01", "nome": "Logon fora do horário", "vezes": 2 }] }
+		],
+		"totalCasos": 1
+	},
+	"chamadas": {
+		"lista": [
+			{ "resultado": "Barrada", "agente": "Claude Code de teste", "alvo": "USR02", "motivo": "ALVO_FORA_DA_LISTA" }
+		]
+	},
+	"frase": { "frase": "Fixture: trabalhou no SAP" }
+}

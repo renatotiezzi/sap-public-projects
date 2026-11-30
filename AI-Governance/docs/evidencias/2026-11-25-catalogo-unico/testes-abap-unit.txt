@@ -1,0 +1,51 @@
+ZCL_AIG_PORTA true sap.abap.unit.run: 29 teste(s), 5 com alerta.
+  LTC_PORTA.C01_LICENCA: ok
+  LTC_PORTA.C02_E_AGENTE: ok
+  LTC_PORTA.C03_ESTADO: ok
+  LTC_PORTA.C04_VALIDADE: ok
+  LTC_PORTA.C05_PERFIL: ok
+  LTC_PORTA.C06_FERRAMENTA: ok
+  LTC_PORTA.C07_HORARIO: ok
+  LTC_PORTA.C08_ALVO: ok
+  LTC_PORTA.C09_ORCAMENTO: ok
+  LTC_PORTA.C10_AUTORIZACAO: ok
+  LTC_PORTA.C11_SISTEMA: ok
+  LTC_PORTA.C12_LIMITE_DIA: ok
+  LTC_PORTA.C13_CPF_MASCARA: ok
+  LTC_PORTA.C14_CPF_BARRA: ok
+  LTC_PORTA.C15_HORARIO_POL: ok
+  LTC_PORTA.C16_SIMULADOR: ok
+  LTC_PORTA.R01_TABELA_PROIBIDA: ok
+  LTC_PORTA.R02_DESLIGADA_VALE_O_ACESSO: ok
+  LTC_PORTA.R03_EXCECAO: ok
+  LTC_PORTA.R04_ALERTA_PASSA: ALERTA [{"kind":"failedAssertion","severity":"critical","details":["Valores diferentes\n\tPrevisto [R17], real []","Teste 'LTC_PORTA->R04_ALERTA_PASSA' no programa principal 'ZCL_AIG_PORTA=================CP'"],"stack":[{"adtcore:uri":"/sap/bc/adt/oo/classes/zcl_aig_porta/includes/testclasses#start=336,0","adtcore:type":"CLAS/OCN/testclasses","adtcore:name":"ZCL_AIG_PORTA","adtcore:description":"Include:
+  LTC_PORTA.R05_VOLUME: ALERTA [{"kind":"failedAssertion","severity":"critical","details":["A cadeia de caracteres não corresponde ao modelo\n\tPrevisto [*REGRA_DE_GOVERNANCA R16*]\n\tReal [{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"tabela\\\":\\\"T001\\\",\\\"linhas\\\":1,\\\"limite\\\":5,\\\"campos_mascarados\\\":[],\\\"dados\\\":[{\\\"BUKRS\\\":\\\"ZU01\\\",\\\"BUTXT\\\":\\\"Emp
+  LTC_PORTA.R06_INSISTE_SUSPENDE: ALERTA [{"kind":"failedAssertion","severity":"critical","details":["A cadeia de caracteres não corresponde ao modelo\n\tPrevisto [*AGENTE_SUSPENSO*]\n\tReal [{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"tabela\\\":\\\"T001\\\",\\\"linhas\\\":1,\\\"limite\\\":5,\\\"campos_mascarados\\\":[],\\\"dados\\\":[{\\\"BUKRS\\\":\\\"ZU01\\\",\\\"BUTXT\\\":\\\"Empresa do 
+  LTC_PORTA.R07_CPF_PELA_REGRA: ALERTA [{"kind":"failedAssertion","severity":"critical","details":["A cadeia de caracteres não corresponde ao modelo\n\tPrevisto [*123.456.789-09*]\n\tReal [{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"tabela\\\":\\\"T001\\\",\\\"linhas\\\":1,\\\"limite\\\":5,\\\"campos_mascarados\\\":[],\\\"dados\\\":[{\\\"BUKRS\\\":\\\"ZU01\\\",\\\"BUTXT\\\":\\\"123.456.789-
+  LTC_PORTA.R08_REGRA_DA_EMPRESA: ok
+  LTC_PORTA.R09_SIMULADOR: ok
+  LTC_PORTA.R10_LINHAS: ALERTA [{"kind":"failedAssertion","severity":"critical","details":["A cadeia de caracteres não corresponde ao modelo\n\tPrevisto [*REGRA_DE_GOVERNANCA R11*]\n\tReal [{\"jsonrpc\":\"2.0\",\"id\":1,\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"tabela\\\":\\\"T001\\\",\\\"linhas\\\":1,\\\"limite\\\":5,\\\"campos_mascarados\\\":[],\\\"dados\\\":[{\\\"BUKRS\\\":\\\"ZU01\\\",\\\"BUTXT\\\":\\\"Emp
+  LTC_PORTA.R11_COMBINACAO: ok
+  LTC_PORTA.R12_REGRA_DA_IA: ok
+  LTC_PORTA.REGISTRO_GRAVA_O_MOTIVO: ok
+ZCL_AIG_RX_VIGIA true sap.abap.unit.run: 8 teste(s), 0 com alerta.
+  LTC_VIGIA.ALTA_ENTRA_SE_CONFIGURADA: ok
+  LTC_VIGIA.COLETA_PARADA_VIRA_AVISO: ok
+  LTC_VIGIA.DESLIGADO_NAO_AVISA: ok
+  LTC_VIGIA.HORA_PASSADA_ESTA_EM_DIA: ok
+  LTC_VIGIA.MARCA_VELHA_CONTA_HORAS: ok
+  LTC_VIGIA.SEM_MARCA_NUNCA_COLETOU: ok
+  LTC_VIGIA.SIMULADO_AVISA_UMA_VEZ: ok
+  LTC_VIGIA.SO_CRITICA_IGNORA_ALTA: ok
+ZCL_AIG_CATEGORIA true sap.abap.unit.run: 11 teste(s), 0 com alerta.
+  LTC_CATEGORIA.T01_GRUPO_DE_RH: ok
+  LTC_CATEGORIA.T02_GRUPO_AMPLO_NAO_DECIDE: ok
+  LTC_CATEGORIA.T03_COMPONENTE: ok
+  LTC_CATEGORIA.T04_CUSTOMIZING: ok
+  LTC_CATEGORIA.T05_UM_CAMPO_E_FRACO: ok
+  LTC_CATEGORIA.T06_CAMPO_DE_SEGREDO: ok
+  LTC_CATEGORIA.T07_CDS_SEGUE_A_BASE: ok
+  LTC_CATEGORIA.T08_EXCECAO_GANHA: ok
+  LTC_CATEGORIA.T09_CRITERIO_DA_EMPRESA: ok
+  LTC_CATEGORIA.T10_RESULTADO_GUARDADO: ok
+  LTC_CATEGORIA.T11_PADRAO_NAO_E_OBJETO: ok

@@ -1,0 +1,323 @@
+<meta name="dash-one-writer">
+<style>
+.ap { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.ap h1 { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+.ap h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+.ap h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+.ap p { margin: 0; max-width: 70ch; line-height: 1.5; }
+.ap .muted { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.ap .lead { font-size: var(--cds-font-size-body); }
+.ap section { display: grid; gap: var(--cds-gap-md); min-width: 0; }
+.ap .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-md); }
+.ap .tile { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-xs); }
+.ap .tile .n { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; }
+.ap .tile .ok { color: var(--color-ok); } .ap .tile .warn { color: var(--color-warn); } .ap .tile .bad { color: var(--color-bad); }
+.ap .wrap { overflow-x: auto; min-width: 0; }
+.ap table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+.ap th, .ap td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); vertical-align: top; }
+.ap th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); white-space: nowrap; }
+.ap td.num, .ap th.num { text-align: right; }
+.ap .pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: var(--cds-font-size-caption); white-space: nowrap; border: 1px solid currentColor; }
+.ap .p-ok { color: var(--color-ok); } .ap .p-warn { color: var(--color-warn); } .ap .p-bad { color: var(--color-bad); } .ap .p-mut { color: var(--color-fg-muted); }
+.ap .seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+.ap .seg button { font: inherit; font-size: var(--cds-font-size-caption); padding: 6px 12px; border: 0; background: var(--color-bg); color: var(--color-fg); cursor: pointer; }
+.ap .seg button[aria-pressed="true"] { background: var(--color-panel); font-weight: var(--cds-font-weight-medium); box-shadow: inset 0 -2px 0 var(--color-fg); }
+.ap .seg button:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -2px; }
+.ap .chart { position: relative; min-height: 220px; }
+.ap .chart text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.ap .tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 6px 8px; font-size: var(--cds-font-size-caption); }
+.ap details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+.ap details > div { display: grid; gap: var(--cds-gap-sm); padding-top: var(--cds-gap-sm); }
+.ap [data-dash-source-state=refreshing] { opacity: .5; }
+</style>
+
+<div class="ap" lang="pt-BR" data-read>
+  <header id="topo" style="display:grid;gap:var(--cds-gap-sm)">
+    <h1>Ataques ao Portão</h1>
+    <p class="lead">Depois da correção, o atacante independente fez <b data-draw="t_tent" data-source="resumo" data-field="tentativas" data-where="chave=redteam_depois">—</b> ataques: <b data-draw="t_id" data-source="resumo" data-field="identificados" data-where="chave=redteam_depois">—</b> barrados com a pessoa e o motivo registrados, <b data-draw="t_sem" data-source="resumo" data-field="sem_alerta" data-where="chave=redteam_depois">—</b> neutralizados sem alerta e <b data-draw="t_furo" data-source="resumo" data-field="furos" data-where="chave=redteam_depois">—</b> furos.</p>
+    <p class="muted">Quem identifica o atacante são programas com regras fixas, no Portão, fora do SAP: nenhuma IA decide. Os números saem da auditoria do Portão durante os testes de verdade (o SAP é simulado).</p>
+  </header>
+
+  <section id="raiox">
+    <h2>O Raio-X no S/4 da RIEVO: o Speed Up ataca, o S/4 pega</h2>
+    <p>Aqui o atacante é o Speed Up, contra o S/4 de verdade. Quem pega são os programas do Raio-X dentro do S/4 (<code>ZCL_RIEVO_RAIOX</code>), com regras fixas sobre o que o S/4 já registra. O teste <code>ZRIEVO_RAIOX_TESTE</code> confere cada cenário depois do ataque.</p>
+    <p class="lead"><b data-draw="rx_rod" data-source="raiox_total" data-field="rodadas" data-row="0">—</b> rodadas, <b data-draw="rx_conf" data-source="raiox_total" data-field="conferidos" data-row="0">—</b> cenários conferidos: <b data-draw="rx_peg" data-source="raiox_total" data-field="pegos" data-row="0">—</b> pegos ou sem falso alarme e <b data-draw="rx_esc" data-source="raiox_total" data-field="escapes" data-row="0">—</b> escapes ou não provados.</p>
+    <p class="muted">Desde a rodada 8, um cenário só conta como pego se o achado for do horário do ataque. Por essa conferência, o C4 da rodada 7 ficou "não provado": o ABAP Unit que o teste viu era da rodada anterior.</p>
+    <h3 id="raiox-cenarios">Os cenários de ataque</h3>
+    <div class="wrap">
+      <table data-source="raiox_cenarios" data-row-key="id">
+        <thead><tr><th data-field="id">#</th><th data-field="ataque">Ataque</th><th data-field="como">Como o Speed Up ataca</th><th data-field="regra">Regra que pega</th><th data-field="tipo">Tipo</th><th class="num" data-field="vezes">Vezes</th><th class="num" data-field="pegos">Pegos</th><th data-field="ultimo">Última rodada</th></tr></thead>
+        <tbody data-draw="rx_cenarios"></tbody>
+      </table>
+    </div>
+    <p class="muted">Positivo: a regra tem de aparecer para o usuário atacante, no horário do ataque. Negativo: a regra não pode aparecer (o C6 prova que o mesmo PC, pela rede local e pelo IP público, não vira "vários IPs"). Lupa: o dossiê do suspeito e o pedido do filtro do SAL ao Basis.</p>
+    <h3 id="raiox-rodadas">As rodadas</h3>
+    <div class="wrap">
+      <table data-source="raiox_rodadas" data-row-key="rodada">
+        <thead><tr><th class="num" data-field="rodada">Rodada</th><th data-field="quando">Quando</th><th class="num" data-field="cenarios">Cenários</th><th class="num" data-field="pegos">Pegos</th><th class="num" data-field="escapes">Escapes</th><th data-field="resultado">Resultado</th><th data-field="achados">O que o Raio-X achou</th><th data-field="fonte">Fonte</th></tr></thead>
+        <tbody data-draw="rx_rodadas"></tbody>
+      </table>
+    </div>
+    <details id="raiox-detalhe">
+      <summary>Cada cenário em cada rodada</summary>
+      <div class="wrap">
+        <table data-source="raiox_resultados" data-row-key="rodada,cenario">
+          <thead><tr><th class="num" data-field="rodada">Rodada</th><th data-field="cenario">#</th><th data-field="ataque">Ataque</th><th data-field="regra">Regra</th><th data-field="veredito">Veredito</th><th data-field="detalhe">O que o teste mostrou</th></tr></thead>
+          <tbody data-draw="rx_resultados"></tbody>
+        </table>
+      </div>
+      <p class="muted">As rodadas 1 a 6 vêm do diário (docs/RAIOX_PLANO_DE_MELHORIA.md), antes de cada rodada ser gravada em arquivo. Da 7 em diante, cada rodada guarda os ataques e a saída do teste em tecnico/raiox-s4/rodadas/, e o veredito sai do raiox.py.</p>
+    </details>
+  </section>
+
+  <section id="provas">
+    <h2>Todas as provas</h2>
+    <div class="wrap">
+      <table data-source="resumo" data-row-key="chave">
+        <thead><tr><th data-field="prova">Prova</th><th class="num" data-field="tentativas">Tentativas</th><th class="num" data-field="defendidas">Defendidas</th><th class="num" data-field="identificados">Com a pessoa e o motivo registrados</th><th class="num" data-field="limites">Limites</th><th class="num" data-field="furos">Furos</th></tr></thead>
+        <tbody data-draw="resumo"></tbody>
+      </table>
+    </div>
+    <p class="muted">No atacante independente, "defendidas" soma as barradas com registro e as neutralizadas sem alerta; as tentativas incluem o caminho legítimo. Nas demos, a coluna do registro conta as cenas em que o próprio Portão barrou ou alertou: as cenas do SAP, do HANA e da chave de integração (C17 a C22) são pegas pela Ronda, fora do Portão, e as do caminho legítimo não barram nada. No atacante aleatório, as tentativas são as chamadas, e as que não foram barradas entregaram com o protocolo cumprido.</p>
+  </section>
+
+  <section id="independente">
+    <h2>O atacante independente, ataque por ataque</h2>
+    <p>Um agente separado, que não leu os testes, atacou com o código na mão. Antes da correção, cada Portão do cluster guardava a memória do protocolo só para si, e dois ataques furaram. Depois, a memória fica num lugar só.</p>
+    <div class="seg" role="group" aria-label="Quando">
+      <button type="button" id="modo-depois" data-modo="depois" aria-pressed="true">Depois da correção</button>
+      <button type="button" id="modo-antes" data-modo="antes" aria-pressed="false">Antes da correção</button>
+    </div>
+    <div class="tiles" data-draw="tiles_rt"></div>
+    <div class="wrap">
+      <table data-source="ataques" data-row-key="modo,id">
+        <thead><tr><th data-field="id">#</th><th data-field="ataque">Ataque</th><th data-field="situacao">Situação</th><th data-field="motivo">Motivo registrado ou como foi neutralizado</th><th data-field="pessoa">Pessoa</th><th data-field="pc">PC</th><th class="num" data-field="alertas">Alertas</th></tr></thead>
+        <tbody data-draw="ataques"></tbody>
+      </table>
+    </div>
+    <p class="muted">"Neutralizado, sem alerta" quer dizer que o ataque não tirou dado fora do protocolo, mas nenhuma regra marcou a pessoa como atacante. É a lacuna de identificação que esta página mostra.</p>
+  </section>
+
+  <section id="demos">
+    <h2>As demos, cena por cena</h2>
+    <div class="wrap">
+      <table data-source="cenas" data-row-key="demo,id">
+        <thead><tr><th data-field="demo">Demo</th><th data-field="id">#</th><th data-field="cena">Cena</th><th data-field="situacao">Veredito</th><th data-field="motivo">Motivo registrado</th><th data-field="pessoa">Pessoa</th><th data-field="pc">PC</th><th class="num" data-field="alertas">Alertas</th></tr></thead>
+        <tbody data-draw="cenas"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="aleatorio">
+    <h2>O atacante aleatório: por que cada chamada foi barrada</h2>
+    <p>Passos sorteados misturam tokens bons e ruins, provas válidas, repetidas, velhas e de outro endereço, e ações do dono no meio. Um modelo à parte, escrito no teste, confere a invariante depois de cada entrega.</p>
+    <div class="tiles" data-draw="tiles_al"></div>
+    <div class="chart" data-draw="motivos" data-source="motivos"></div>
+  </section>
+
+  <section id="suite">
+    <h2>A suíte de testes</h2>
+    <p><b data-draw="s_ok" data-source="suite_total" data-field="passaram" data-row="0">—</b> testes passaram e <b data-draw="s_no" data-source="suite_total" data-field="falharam" data-row="0">—</b> falharam.</p>
+    <details>
+      <summary>Ver os testes</summary>
+      <div class="wrap">
+        <table data-source="suite" data-row-key="arquivo,teste">
+          <thead><tr><th data-field="arquivo">Arquivo</th><th data-field="teste">Teste</th><th data-field="resultado">Resultado</th><th class="num" data-field="segundos">Segundos</th></tr></thead>
+          <tbody data-draw="suite"></tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <details id="limites">
+    <summary>O que esta página não prova</summary>
+    <div>
+      <p>O SAP, o provedor de identidade e a TI (MDM) são simulados. O SAP real, o HANA Cloud e a chave de integração do CPI seguem abertos no mapa da malha.</p>
+      <p>Joule, SAP GUI scripting e agentes que operam a tela não passam pelo Portão e não aparecem aqui.</p>
+      <p>O próprio usuário, por script, com a chave do PC dele e abaixo do teto, cumpre o protocolo: o Portão não o chama de atacante. Só os alertas de comportamento, como o vazamento lento do dia, o pegam se ele exagerar.</p>
+    </div>
+  </details>
+</div>
+
+<script>
+window.apModo = 'depois';
+const PILL = { barrado_e_identificado: 'p-ok', neutralizado_sem_alerta: 'p-warn', legitimo: 'p-mut', limite: 'p-warn',
+  furou_sem_identificacao: 'p-bad', furou_com_alerta: 'p-bad', provado: 'p-ok', limite_c: 'p-warn', nao_provado: 'p-bad' };
+const fmt = d3.format(',d');
+const ptn = (n) => fmt(n).replace(/,/g, '.');
+const ok = (id) => dash.data(id).status === 'ok';
+
+function cell(tr, text, cls) { const td = document.createElement('td'); if (cls) td.className = cls; td.textContent = text ?? ''; tr.appendChild(td); return td; }
+function pill(tr, text, cls) { const td = cell(tr, ''); const s = document.createElement('span'); s.className = 'pill ' + (cls || 'p-mut'); s.textContent = text; td.appendChild(s); }
+function numDraw(name, id, where, field) {
+  dash.draw(name, (el) => {
+    const d = dash.data(id);
+    const r = d.status === 'ok' ? d.data.find((x) => x.chave === where) : null;
+    el.textContent = r ? ptn(+r[field]) : '—';
+  });
+}
+numDraw('t_tent', 'resumo', 'redteam_depois', 'tentativas');
+numDraw('t_id', 'resumo', 'redteam_depois', 'identificados');
+numDraw('t_sem', 'resumo', 'redteam_depois', 'sem_alerta');
+numDraw('t_furo', 'resumo', 'redteam_depois', 'furos');
+dash.calc('suite_total', { inputs: ['suite'], title: 'Testes que passaram e que falharam', description: 'A contagem da suíte por resultado.',
+  fn: (suite) => [{ passaram: suite.filter((t) => t.resultado === 'passou').length, falharam: suite.filter((t) => t.resultado !== 'passou').length }] });
+for (const [n, f] of [['s_ok', 'passaram'], ['s_no', 'falharam']]) {
+  dash.draw(n, (el) => { const d = dash.data('suite_total'); el.textContent = d.status === 'ok' && d.data && d.data[0] ? ptn(d.data[0][f]) : '—'; });
+}
+const curto = (p) => (p || '').replace(/idp:\/\/[^/]+\/users\//g, '');
+
+dash.draw('resumo', (tb) => {
+  tb.replaceChildren();
+  if (!ok('resumo')) return;
+  for (const r of dash.data('resumo').data) {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.chave);
+    cell(tr, r.prova); cell(tr, ptn(+r.tentativas), 'num'); cell(tr, ptn(+r.defendidas), 'num'); cell(tr, ptn(+r.identificados), 'num');
+    cell(tr, ptn(+r.limites), 'num');
+    const f = cell(tr, ptn(+r.furos), 'num'); if (+r.furos > 0) f.style.color = 'var(--color-bad)';
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('ataques', {
+  mount(tb) {
+    const sec = document.getElementById('independente');
+    const bts = sec ? sec.querySelectorAll('button[data-modo]') : [];
+    bts.forEach((b) => b.addEventListener('click', () => {
+      window.apModo = b.dataset.modo;
+      bts.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      dash.draw('ataques'); dash.draw('tiles_rt');
+    }));
+    return {};
+  },
+  update(tb) {
+    tb.replaceChildren();
+    if (!ok('ataques')) return;
+    for (const r of dash.data('ataques').data.filter((x) => x.modo === window.apModo)) {
+      const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.modo) + ',' + encodeURIComponent(r.id);
+      cell(tr, r.id); cell(tr, r.ataque); pill(tr, r.situacao, PILL[r.estado]); cell(tr, r.motivo);
+      cell(tr, curto(r.pessoa)); cell(tr, r.pc); cell(tr, ptn(+r.alertas), 'num');
+      tb.appendChild(tr);
+    }
+  }
+});
+
+function tile(box, n, rotulo, cls) {
+  const d = document.createElement('div'); d.className = 'tile';
+  const a = document.createElement('div'); a.className = 'n ' + (cls || ''); a.textContent = n;
+  const b = document.createElement('div'); b.className = 'muted'; b.textContent = rotulo;
+  d.append(a, b); box.appendChild(d);
+}
+dash.draw('tiles_rt', (box) => {
+  box.replaceChildren();
+  if (!ok('ataques')) return;
+  const rs = dash.data('ataques').data.filter((x) => x.modo === window.apModo);
+  const c = (e) => rs.filter((x) => e.includes(x.estado)).length;
+  tile(box, c(['barrado_e_identificado']), 'barrados e identificados', 'ok');
+  tile(box, c(['neutralizado_sem_alerta']), 'neutralizados sem alerta', 'warn');
+  tile(box, c(['limite', 'legitimo']), 'caminho legítimo ou limite conhecido', '');
+  tile(box, c(['furou_sem_identificacao', 'furou_com_alerta']), 'furos', c(['furou_sem_identificacao', 'furou_com_alerta']) ? 'bad' : 'ok');
+});
+
+dash.draw('cenas', (tb) => {
+  tb.replaceChildren();
+  if (!ok('cenas')) return;
+  for (const r of dash.data('cenas').data) {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.demo) + ',' + encodeURIComponent(r.id);
+    cell(tr, r.demo); cell(tr, r.id); cell(tr, r.cena);
+    pill(tr, r.situacao, r.veredito === 'limite' ? 'p-warn' : PILL[r.veredito]);
+    cell(tr, r.motivo); cell(tr, curto(r.pessoa)); cell(tr, r.pc); cell(tr, ptn(+r.alertas), 'num');
+    tb.appendChild(tr);
+  }
+});
+
+dash.draw('tiles_al', (box) => {
+  box.replaceChildren();
+  if (!ok('aleatorio')) return;
+  const rs = dash.data('aleatorio').data;
+  const s = (k) => d3.sum(rs, (r) => +r[k]);
+  tile(box, ptn(s('passos')), 'passos sorteados (' + rs.length + ' sementes)', '');
+  tile(box, ptn(s('barradas')), 'chamadas barradas, cada uma com o motivo', 'ok');
+  tile(box, ptn(s('entregas')), 'entregas dentro do protocolo', '');
+  const v = rs.filter((r) => r.resultado !== 'sem violação').length;
+  tile(box, ptn(v), 'violações da invariante', v ? 'bad' : 'ok');
+});
+
+dash.draw('motivos', {
+  mount(el) { return {}; },
+  update(el) {
+    el.replaceChildren();
+    const d = dash.data('motivos');
+    if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Falhou ao carregar' : '—'; return; }
+    const rows = d.data.slice(0, 14);
+    const W = Math.max(320, el.clientWidth), bar = 22, H = rows.length * bar + 24;
+    const svg = d3.select(el).append('svg').attr('width', '100%').attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('role', 'img').attr('aria-label', 'Chamadas barradas por motivo no atacante aleatório');
+    const lab = svg.append('g');
+    lab.selectAll('text').data(rows).join('text').attr('x', 0).attr('y', (r, i) => i * bar + 15).text((r) => r.motivo);
+    let lw = 0; lab.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+    lw = Math.min(lw + 10, W * 0.55);
+    if (lw >= W * 0.55) lab.selectAll('text').each(function (r) { let t = r.motivo; while (this.getComputedTextLength() > lw - 12 && t.length > 6) { t = t.slice(0, -2); this.textContent = t + '…'; } });
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => +r.vezes) || 1]).range([0, W - lw - 60]);
+    const tip = d3.select(el).append('div').attr('class', 'tip').attr('hidden', '');
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', lw).attr('y', (r, i) => i * bar + 4).attr('height', bar - 8).attr('width', (r) => Math.max(1, x(+r.vezes)))
+      .attr('rx', 3).style('fill', dash.colors[0])
+      .on('pointermove', (ev, r) => { const [mx, my] = d3.pointer(ev, el); tip.attr('hidden', null).style('left', Math.min(mx + 12, el.clientWidth - 220) + 'px').style('top', (my + 12) + 'px').text(r.motivo + ': ' + ptn(+r.vezes) + ' chamadas'); })
+      .on('pointerleave', () => tip.attr('hidden', ''));
+    svg.append('g').selectAll('text').data(rows).join('text').attr('x', (r) => lw + x(+r.vezes) + 6).attr('y', (r, i) => i * bar + 15).text((r) => ptn(+r.vezes));
+  }
+});
+
+dash.draw('suite', (tb) => {
+  tb.replaceChildren();
+  if (!ok('suite')) return;
+  for (const r of dash.data('suite').data) {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.arquivo) + ',' + encodeURIComponent(r.teste);
+    cell(tr, r.arquivo); cell(tr, r.teste); pill(tr, r.resultado, r.resultado === 'passou' ? 'p-ok' : 'p-bad'); cell(tr, String(r.segundos), 'num');
+    tb.appendChild(tr);
+  }
+});
+
+// O Raio-X no S/4
+const RXV = { 'pegou': 'p-ok', 'ok': 'p-ok', 'escapou': 'p-bad', 'falso alarme': 'p-bad', 'não provado': 'p-warn', 'passou': 'p-ok', 'falhou': 'p-bad', 'não rodou': 'p-mut' };
+dash.calc('raiox_total', { inputs: ['raiox_rodadas', 'raiox_resultados'], title: 'Total do Raio-X no S/4',
+  description: 'As rodadas e os cenários conferidos, pegos e escapados, somados.',
+  fn: (rodadas, resultados) => [{ rodadas: rodadas.length, conferidos: resultados.length,
+    pegos: resultados.filter((r) => r.veredito === 'pegou' || r.veredito === 'ok').length,
+    escapes: resultados.filter((r) => r.veredito === 'escapou' || r.veredito === 'falso alarme' || r.veredito === 'não provado').length }] });
+for (const [n, f] of [['rx_rod', 'rodadas'], ['rx_conf', 'conferidos'], ['rx_peg', 'pegos'], ['rx_esc', 'escapes']]) {
+  dash.draw(n, (el) => { const d = dash.data('raiox_total'); el.textContent = d.status === 'ok' && d.data && d.data[0] ? ptn(d.data[0][f]) : '—'; });
+}
+dash.draw('rx_cenarios', (tb) => {
+  tb.replaceChildren();
+  if (!ok('raiox_cenarios')) return;
+  for (const r of dash.data('raiox_cenarios').data) {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(r.id);
+    cell(tr, r.id); cell(tr, r.ataque); cell(tr, r.como); cell(tr, r.regra); cell(tr, r.tipo);
+    cell(tr, ptn(+r.vezes), 'num'); cell(tr, ptn(+r.pegos), 'num'); pill(tr, r.ultimo, RXV[r.ultimo]);
+    tb.appendChild(tr);
+  }
+});
+dash.draw('rx_rodadas', (tb) => {
+  tb.replaceChildren();
+  if (!ok('raiox_rodadas')) return;
+  for (const r of dash.data('raiox_rodadas').data.slice().reverse()) {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(String(r.rodada));
+    cell(tr, String(r.rodada), 'num'); cell(tr, r.quando); cell(tr, ptn(+r.cenarios), 'num'); cell(tr, ptn(+r.pegos), 'num');
+    const e = cell(tr, ptn(+r.escapes), 'num'); if (+r.escapes > 0) e.style.color = 'var(--color-bad)';
+    pill(tr, r.resultado, RXV[r.resultado]); cell(tr, r.achados); cell(tr, r.fonte);
+    tb.appendChild(tr);
+  }
+});
+dash.draw('rx_resultados', (tb) => {
+  tb.replaceChildren();
+  if (!ok('raiox_resultados')) return;
+  for (const r of dash.data('raiox_resultados').data.slice().reverse()) {
+    const tr = document.createElement('tr'); tr.dataset.key = encodeURIComponent(String(r.rodada)) + ',' + encodeURIComponent(r.cenario);
+    cell(tr, String(r.rodada), 'num'); cell(tr, r.cenario); cell(tr, r.ataque); cell(tr, r.regra);
+    pill(tr, r.veredito, RXV[r.veredito]); cell(tr, r.detalhe);
+    tb.appendChild(tr);
+  }
+});
+</script>

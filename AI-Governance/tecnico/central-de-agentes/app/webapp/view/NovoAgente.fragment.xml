@@ -1,0 +1,128 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout">
+	<!-- O assistente "Novo agente (guiado)": o tipo, o dono, o usuário, a política, a validade, a conexão e a revisão -->
+	<Dialog id="dlgNovo" title="{i18n>cabNovoAgenteGuiado}" contentWidth="52rem" contentHeight="38rem" resizable="true" draggable="true"
+		verticalScrolling="false" busy="{v>/w/ocupado}" busyIndicatorDelay="0" afterClose=".onNovoFechado">
+		<content>
+			<Wizard id="wiz" showNextButton="true" complete=".onWizardRevisar" height="100%" enableBranching="false">
+
+				<WizardStep id="pTipo" title="{i18n>tipoTipoAgente}" icon="sap-icon://choice" validated="true">
+					<VBox class="aigPasso">
+						<Text text="{i18n>tipoIaForaEntra}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<RadioButtonGroup selectedIndex="{v>/w/tipoIdx}" select=".onWizTipo">
+							<RadioButton text="{i18n>tipoIaForaClaude}"/>
+							<RadioButton text="{i18n>tipoAgenteProdutoLigar}"/>
+						</RadioButtonGroup>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="pDono" title="{i18n>donoQuemQuemResponde}" icon="sap-icon://person-placeholder" validated="{v>/w/okDono}">
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 0}">
+						<Label text="{i18n>donoNomeAgente}" required="true"/>
+						<Input valueLiveUpdate="true" value="{v>/w/Nome}" liveChange=".onWizConferir" placeholder="{i18n>donoExCopilotTime}"/>
+						<Label text="{i18n>donoIdentificacaoCurtaSem}" required="true" class="sapUiSmallMarginTop"/>
+						<Input valueLiveUpdate="true" value="{v>/w/AgenteId}" liveChange=".onWizConferir" maxLength="20" placeholder="{i18n>donoExCopilotVendas}"/>
+						<Label text="{i18n>donoDonoPessoaArea}" required="true" class="sapUiSmallMarginTop"/>
+						<Input valueLiveUpdate="true" value="{v>/w/Dono}" liveChange=".onWizConferir" placeholder="{i18n>donoExMariaSouza}"/>
+						<Text text="{i18n>donoDonoQuemRecebe}" class="aigNota sapUiTinyMarginTop" wrapping="true"/>
+					</VBox>
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 1}">
+						<Label text="{i18n>donoQualAgenteProduto}" required="true"/>
+						<Select selectedKey="{v>/w/ProdutoId}" items="{v>/produto}" change=".onWizConferir" forceSelection="false" width="100%">
+							<core:Item key="{v>AgenteId}" text="{v>Nome} ({v>Estado})"/>
+						</Select>
+						<Text text="{v>/w/produtoDescricao}" class="aigNota sapUiTinyMarginTop" wrapping="true"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="pUsuario" title="{i18n>usuarioUsuarioSap}" icon="sap-icon://key" validated="{v>/w/okUsuario}">
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 0}">
+						<Text text="{i18n>usuarioPortaReconheceAgente}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<Label text="{i18n>fichaUsuarioSapTecnico2}" required="true"/>
+						<Input valueLiveUpdate="true" value="{v>/w/Usuario}" liveChange=".onWizUsuario" maxLength="12" placeholder="{i18n>usuarioExZaigCopilot}"/>
+						<MessageStrip text="{v>/w/usuarioAviso}" type="{v>/w/usuarioAvisoTipo}" visible="{= !!${v>/w/usuarioAviso}}" showIcon="true" class="sapUiTinyMarginTop"/>
+						<Text text="{i18n>usuarioCriarUsuarioSenha}" class="aigNota sapUiTinyMarginTop" wrapping="true"/>
+					</VBox>
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 1}">
+						<Text text="{i18n>usuarioAgentesProdutoEntram}" wrapping="true"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="pPolitica" title="{i18n>politicaPolitica}" icon="sap-icon://shield" validated="{v>/w/okPolitica}">
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 0}">
+						<VBox class="aigRecomenda sapUiSmallMarginBottom">
+							<Label text="{i18n>politicaRecomendacao}" design="Bold"/>
+							<Text text="{v>/w/recomendacao}" wrapping="true"/>
+						</VBox>
+						<Label text="{i18n>politicaPolitica2}" required="true"/>
+						<Select selectedKey="{v>/w/PerfilId}" items="{v>/perfis}" change=".onWizPolitica" forceSelection="false" width="100%">
+							<core:Item key="{v>PerfilId}" text="{v>Nome} ({v>PerfilId})"/>
+						</Select>
+						<Label text="{i18n>fichaLiberaBarra}" class="sapUiSmallMarginTop"/>
+						<Text text="{v>/w/politicaFrases}" class="aigFrases" wrapping="true"/>
+					</VBox>
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 1}">
+						<Text text="{i18n>politicaAgenteProdutoSegue}" wrapping="true"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="pValidade" title="{i18n>validadeValidade}" icon="sap-icon://appointment-2" validated="{v>/w/okValidade}">
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 0}">
+						<Text text="{i18n>validadeTodoAgenteFora}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<Label text="{i18n>fichaValidoAte}" required="true"/>
+						<DatePicker dateValue="{v>/w/ValidoAte}" displayFormat="dd/MM/yyyy" change=".onWizConferir" width="12rem"/>
+						<HBox class="sapUiTinyMarginTop">
+							<Button text="{i18n>ficha30Dias}" type="Transparent" press=".onWizValidade"><customData><core:CustomData key="dias" value="30"/></customData></Button>
+							<Button text="{i18n>validade90Dias}" type="Transparent" press=".onWizValidade"><customData><core:CustomData key="dias" value="90"/></customData></Button>
+							<Button text="{i18n>validadeAteFimAno}" type="Transparent" press=".onWizValidade"><customData><core:CustomData key="dias" value="ano"/></customData></Button>
+						</HBox>
+					</VBox>
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 1}">
+						<Text text="{i18n>validadeAgentesProdutoNao}" wrapping="true"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="pConexao" title="{i18n>fichaConexao}" icon="sap-icon://chain-link" validated="{v>/w/okConexao}">
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 0}">
+						<Text text="{i18n>conexaoArquivoDonoPoe}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<Label text="{i18n>fichaEnderecoPortaMcp}"/>
+						<Text text="{v>/w/Endereco}" wrapping="true" class="sapUiTinyMarginBottom"/>
+						<Label text="{i18n>conexaoArquivoMcp}"/>
+						<Text text="{v>/w/McpJson}" class="aigCodigo"/>
+						<Button text="{i18n>fichaCopiarArquivoMcp}" icon="sap-icon://copy" press=".onWizCopiar" class="sapUiTinyMarginTop"/>
+					</VBox>
+					<VBox class="aigPasso" visible="{= ${v>/w/tipoIdx} === 1}">
+						<Label text="{i18n>fichaIa}" required="true"/>
+						<Select selectedKey="{v>/w/Adaptador}" items="{v>/ias}" change=".onWizIa" width="100%">
+							<core:Item key="{v>Adaptador}" text="{v>Texto}"/>
+						</Select>
+						<Label text="{i18n>fichaModelo}" required="true" class="sapUiSmallMarginTop"/>
+						<Select selectedKey="{v>/w/Modelo}" items="{v>/w/modelos}" change=".onWizConferir" forceSelection="false" width="100%">
+							<core:Item key="{v>Modelo}" text="{v>Modelo}: {v>Texto}"/>
+						</Select>
+						<Input valueLiveUpdate="true" value="{v>/w/Modelo}" liveChange=".onWizConferir" placeholder="{i18n>conexaoDigiteNomeModelo}" visible="{= ${v>/w/modelos}.length === 0}"/>
+						<HBox alignItems="Center" class="sapUiSmallMarginTop">
+							<Button text="{i18n>fichaCabTestarConexao}" icon="sap-icon://connected" press=".onWizTestar" class="sapUiSmallMarginEnd"/>
+							<ObjectStatus text="{v>/w/testeTexto}" state="{v>/w/testeCor}"/>
+						</HBox>
+						<Text text="{i18n>conexaoChaveContaDigitada}" class="aigNota sapUiTinyMarginTop" wrapping="true"/>
+					</VBox>
+				</WizardStep>
+
+				<WizardStep id="pRevisao" title="{i18n>revisaoRevisao}" icon="sap-icon://complete" validated="true">
+					<VBox class="aigPasso">
+						<Text text="{i18n>revisaoConfiraAntesGravar}" wrapping="true" class="sapUiSmallMarginBottom"/>
+						<List items="{v>/w/resumo}" showSeparators="Inner">
+							<DisplayListItem label="{v>rotulo}" value="{v>valor}"/>
+						</List>
+					</VBox>
+				</WizardStep>
+			</Wizard>
+		</content>
+		<beginButton>
+			<Button text="{= ${v>/w/tipoIdx} === 0 ? ${i18n>novoCriarAgente} : ${i18n>novoGravarIaAgente}}" type="Emphasized" enabled="{v>/w/podeGravar}" press=".onWizGravar"/>
+		</beginButton>
+		<endButton>
+			<Button text="{i18n>novoCancelar}" press=".onWizCancelar"/>
+		</endButton>
+	</Dialog>
+</core:FragmentDefinition>

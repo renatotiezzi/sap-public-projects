@@ -1,0 +1,37 @@
+managed implementation in class zbp_aig_ag_cad unique;
+strict ( 2 );
+
+define behavior for ZR_AIG_AG_CAD alias AgenteProduto
+persistent table zaig_ag_cad
+lock master
+authorization master ( global )
+etag master AlteradoEm
+{
+  field ( readonly ) AgenteId, Nome, Descricao, Classe, Ligado, Estado, Criticidade, GatilhoCodigo, Gatilho, Agenda,
+                     AdaptadorTexto, Conta, CriticidadeConta, AlteradoPor, AlteradoEm;
+  field ( mandatory ) Adaptador, Modelo;
+
+  update;
+
+  action testarConexao result [1] $self;
+  action trocarIa parameter ZA_AIG_TROCAR_IA result [1] $self;
+
+  validation conferirIa on save { field Adaptador, Modelo, MaxPassos, MaxTokensDia; }
+
+  mapping for zaig_ag_cad
+  {
+    AgenteId = agente_id;
+    Nome = nome;
+    Descricao = descricao;
+    Classe = classe;
+    Ligado = ligado;
+    GatilhoCodigo = gatilho;
+    Agenda = agenda;
+    Adaptador = adaptador;
+    Modelo = modelo;
+    MaxPassos = max_passos;
+    MaxTokensDia = max_tokens_dia;
+    AlteradoPor = alterado_por;
+    AlteradoEm = alterado_em;
+  }
+}

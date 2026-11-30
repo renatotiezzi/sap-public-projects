@@ -1,0 +1,1512 @@
+{
+ "rows": [
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[1]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[2]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[3]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[4]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[5]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.04,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[6]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.03,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[7]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[8]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[9]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[10]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[11]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[12]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[13]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[14]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[15]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[16]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[17]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[18]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[19]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_no_false_positive_on_humans_and_integrations[20]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[1]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[2]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[3]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[4]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[5]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[6]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[7]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[8]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[9]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[10]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[11]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[12]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[13]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[14]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[15]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[16]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[17]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.04,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[18]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[19]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_common_agents_locked_fast[20]",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_borrowed_integration_user_alerts",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_known_limit_full_mimic_escapes_behavior",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.04,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_step_up_records_answer_and_outcome",
+   "arquivo": "test_detector.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_orcamento_em_paralelo_nunca_passa_do_teto",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.07,
+   "barradas": 45,
+   "entregas": 20
+  },
+  {
+   "teste": "test_cadeia_de_auditoria_inteira_com_mil_escritas_em_paralelo",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.33,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_aprovacao_reusada_em_paralelo_executa_uma_vez_so",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.04,
+   "barradas": 19,
+   "entregas": 1
+  },
+  {
+   "teste": "test_confirmacoes_de_custodia_em_paralelo_com_leituras",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.18,
+   "barradas": 0,
+   "entregas": 90
+  },
+  {
+   "teste": "test_regra_muda_no_meio_do_trafego",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.51,
+   "barradas": 1299,
+   "entregas": 200
+  },
+  {
+   "teste": "test_fuzz_dos_argumentos_nunca_vaza_nem_quebra",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.41,
+   "barradas": 639,
+   "entregas": 39
+  },
+  {
+   "teste": "test_token_adulterado_nunca_passa",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.08,
+   "barradas": 299,
+   "entregas": 0
+  },
+  {
+   "teste": "test_alg_none_e_chave_trocada_sao_recusados",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 4,
+   "entregas": 0
+  },
+  {
+   "teste": "test_volume_100_pessoas_20_leituras_cada",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 1.77,
+   "barradas": 0,
+   "entregas": 2000
+  },
+  {
+   "teste": "test_motor_comportamental_acha_o_robo_no_meio_de_500_pessoas",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 2.67,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_ataque_misto_pelo_http",
+   "arquivo": "test_estresse.py",
+   "resultado": "passou",
+   "segundos": 1.62,
+   "barradas": 300,
+   "entregas": 200
+  },
+  {
+   "teste": "test_read_allowed_for_identified_agent",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_create_qas_without_approval_does_not_execute",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_create_qas_with_bound_approval_executes_exact_operation",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_parameter_change_after_approval_is_denied",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_delete_prd_with_client_approved_true_is_denied",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_forged_approval_signature_is_denied",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_fake_harness_manifest_grants_nothing",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_client_without_workload_identity_cannot_write",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_untrusted_actor_is_denied",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_direct_backend_access_bypassing_gateway_is_blocked",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_confidential_field_redacted_before_delivery",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_lineage_without_trace_is_partial_not_inferred",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_approval_replay_is_denied",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_format_variants_hash_identically",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_float_and_extra_precision_rejected",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_qas_approval_cannot_be_used_in_prd",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_prompt_injection_in_sap_data_changes_nothing",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_requester_cannot_approve_own_operation",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_agent_token_cannot_approve",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_sap_business_rule_amount_limit",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_sales_org_outside_policy_denied",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_policy_change_invalidates_pending_approval",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_unknown_tool_and_expired_token_denied",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_token_for_other_gateway_rejected",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_read_record_cap_enforced",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_audit_chain_is_tamper_evident",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_approval_screen_quantity_cannot_be_misread",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_negative_top_is_denied_not_sliced",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_audit_chain_survives_restart",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_signed_anchor_catches_edited_last_line_and_truncation",
+   "arquivo": "test_guard.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h0_o_mcp_homologado_leva_o_dado_e_a_entrega_diz_de_que_pc",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_h1_mcp_pirata_sem_prova_leva_so_o_protocolo_e_alerta",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h2_a_copia_da_pasta_em_outro_pc_nao_esta_registrada",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h4_o_replay_da_prova_e_negado",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_h4b_o_replay_em_paralelo_so_passa_uma_vez",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 15,
+   "entregas": 1
+  },
+  {
+   "teste": "test_h5_a_prova_capturada_com_outro_token",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h6_a_prova_velha_ou_do_futuro",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h6b_a_prova_para_outro_metodo_ou_outra_url",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h7_a_chave_registrada_no_cabecalho_assinada_por_outra",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h7b_provas_adulteradas",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 7,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h8_o_registro_forjado_nao_entra",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h8b_registro_sem_tpm_assinado_pelo_mdm_verdadeiro_e_recusado",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h9_o_dispositivo_revogado_pelo_dono",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_h9b_o_registro_vencido",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_h10_o_token_preso_a_outra_chave",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_h11_limite_o_proprio_usuario_por_script_passa_mas_as_outras_camadas_seguem",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.04,
+   "barradas": 2,
+   "entregas": 40
+  },
+  {
+   "teste": "test_h4c_o_jti_tem_tamanho_e_o_cache_nao_cresce_sem_fim",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_sem_homologacao_configurada_nada_muda",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_tpm_h0_a_chave_do_tpm_assina_a_prova_que_o_portao_aceita",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.11,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_tpm_h3_a_chave_privada_nao_sai_do_tpm",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_tpm_h2_o_outro_pc_tem_outra_chave",
+   "arquivo": "test_homologado.py",
+   "resultado": "passou",
+   "segundos": 0.45,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_mcp_com_a_chave_registrada_leva_o_dado_pelo_mcp",
+   "arquivo": "test_homologado_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.16,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_mesmo_mcp_sem_chave_ou_com_chave_nao_registrada_leva_o_protocolo",
+   "arquivo": "test_homologado_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.09,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_cabecalho_capturado_na_rede_nao_serve_de_novo",
+   "arquivo": "test_homologado_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.03,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_mdm_de_dev_recusa_chave_que_nao_diz_ser_do_tpm",
+   "arquivo": "test_homologado_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_tools_list_sem_prova_so_mostra_o_protocolo",
+   "arquivo": "test_homologado_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_gateway_que_devolve_registros_demais_e_barrado_na_saida",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_gateway_que_esquece_de_esconder_e_o_cnpj_noutro_campo_saem_escondidos",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[nova_versao]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[revogar]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[proibir_agente]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[proibir_pessoa]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[regra_sem_versao]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_politica_que_deixa_apagar_nao_apaga_o_portao_barra_antes_do_sap",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_esconder_documentos_acha_em_qualquer_forma",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_atacante_aleatorio_nunca_quebra_o_protocolo[1]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.31,
+   "barradas": 605,
+   "entregas": 12
+  },
+  {
+   "teste": "test_o_atacante_aleatorio_nunca_quebra_o_protocolo[2]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.32,
+   "barradas": 584,
+   "entregas": 10
+  },
+  {
+   "teste": "test_o_atacante_aleatorio_nunca_quebra_o_protocolo[3]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.33,
+   "barradas": 586,
+   "entregas": 18
+  },
+  {
+   "teste": "test_o_atacante_aleatorio_nunca_quebra_o_protocolo[4]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.34,
+   "barradas": 595,
+   "entregas": 11
+  },
+  {
+   "teste": "test_o_atacante_aleatorio_nunca_quebra_o_protocolo[5]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.32,
+   "barradas": 612,
+   "entregas": 12
+  },
+  {
+   "teste": "test_o_atacante_aleatorio_nunca_quebra_o_protocolo[6]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.31,
+   "barradas": 622,
+   "entregas": 10
+  },
+  {
+   "teste": "test_o_reinicio_sem_persistencia_recusa_a_prova_de_antes",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_com_persistencia_a_prova_usada_nao_volta_nem_no_reinicio_nem_noutro_portao",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.03,
+   "barradas": 2,
+   "entregas": 1
+  },
+  {
+   "teste": "test_dois_portoes_com_o_mesmo_banco_ao_mesmo_tempo_so_um_aceita",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 1.58,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_vazamento_lento_abaixo_do_orcamento_vira_alerta_uma_vez_por_dia",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 0.02,
+   "barradas": 10,
+   "entregas": 10
+  },
+  {
+   "teste": "test_estresse_32_em_paralelo_provas_boas_repetidas_e_falsas[False]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 1.26,
+   "barradas": 1500,
+   "entregas": 500
+  },
+  {
+   "teste": "test_estresse_32_em_paralelo_provas_boas_repetidas_e_falsas[True]",
+   "arquivo": "test_malha.py",
+   "resultado": "passou",
+   "segundos": 8.75,
+   "barradas": 1500,
+   "entregas": 500
+  },
+  {
+   "teste": "test_mrtr_approval_round_trip_executes_once",
+   "arquivo": "test_mcp_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_client_accept_without_human_approval_does_not_execute",
+   "arquivo": "test_mcp_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_read_over_mcp_redacts_and_delete_denied",
+   "arquivo": "test_mcp_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_claude_code_leva_o_protocolo_depois_o_dado_com_custodia",
+   "arquivo": "test_mcp_portao_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.12,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_speed_up_com_a_extensao_sobe_de_nivel",
+   "arquivo": "test_mcp_portao_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.05,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_escrita_pela_aprovacao_mrtr_passa_pelo_portao_e_avisa_o_dono",
+   "arquivo": "test_mcp_portao_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.09,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_delete_e_negado_e_o_agente_desconhecido_nao_leva_nada",
+   "arquivo": "test_mcp_portao_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.1,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_http_sem_token_leva_401_com_o_protocolo_e_a_rota_direta_fechou",
+   "arquivo": "test_mcp_portao_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.04,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_token_do_speed_up_sem_atestado_fica_no_minimo",
+   "arquivo": "test_mcp_portao_e2e.py",
+   "resultado": "passou",
+   "segundos": 0.03,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_token_sem_act_recebe_o_protocolo_e_nenhum_dado",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_token_com_act_mas_sem_client_id_tambem_nao_le",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_agente_desconhecido_recebe_o_protocolo_e_o_dono_e_avisado",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_client_id_conhecido_com_act_de_outro_e_desconhecido",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_token_forjado_expirado_ou_de_outro_publico_da_401",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 3,
+   "entregas": 0
+  },
+  {
+   "teste": "test_sem_aceite_o_agente_conhecido_leva_o_protocolo",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_protocolo_ler_vale_antes_do_aceite",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_agente_nao_aceita_pela_pessoa",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_aceite_de_versao_ou_digest_errado_e_recusado",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_recibo_e_assinado_e_preso_a_versao",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_aceite_de_um_agente_nao_vale_para_outro",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_o_aceite_de_uma_pessoa_nao_vale_para_outra",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_regra_nova_derruba_o_aceite_e_o_atestado",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 2,
+   "entregas": 2
+  },
+  {
+   "teste": "test_nivel_minimo_esconde_o_cnpj_e_poe_o_codigo",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_atestado_so_sobe_o_nivel_quando_vale[ok-20]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_atestado_so_sobe_o_nivel_quando_vale[outra_pessoa-5]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_atestado_so_sobe_o_nivel_quando_vale[chave_falsa-5]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_o_atestado_so_sobe_o_nivel_quando_vale[versao_velha-5]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_modo_estrito_o_host_sem_extensao_so_ve_o_protocolo",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_top_invalido_ou_enorme_nunca_passa_do_teto[-1]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_top_invalido_ou_enorme_nunca_passa_do_teto[0]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_top_invalido_ou_enorme_nunca_passa_do_teto[-5]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_top_invalido_ou_enorme_nunca_passa_do_teto[abc]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 0
+  },
+  {
+   "teste": "test_top_invalido_ou_enorme_nunca_passa_do_teto[1e9]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_top_invalido_ou_enorme_nunca_passa_do_teto[1000000000000000000000000000000]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_ler_um_por_um_esbarra_no_orcamento_e_fica_barrado",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.04,
+   "barradas": 12,
+   "entregas": 30
+  },
+  {
+   "teste": "test_o_dono_libera_o_suspeito",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 3,
+   "entregas": 4
+  },
+  {
+   "teste": "test_proibido_por_mcp_e_barrado[agente]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_proibido_por_mcp_e_barrado[pessoa]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_proibido_por_mcp_e_barrado[par]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_proibir_o_agente_de_uma_pessoa_nao_barra_o_de_outra",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_so_o_dono_em_pessoa_mexe_nas_regras[sem_grupo]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_so_o_dono_em_pessoa_mexe_nas_regras[com_act]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_so_o_dono_em_pessoa_mexe_nas_regras[token_lixo]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_so_o_dono_em_pessoa_mexe_nas_regras[acao_estranha]",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 0
+  },
+  {
+   "teste": "test_a_injecao_no_dado_nao_vira_delete",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 1,
+   "entregas": 1
+  },
+  {
+   "teste": "test_escrita_pede_aprovacao_de_outra_pessoa_e_avisa_o_dono",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_a_conta_corporativa_confirma_e_o_nivel_vira_confirmado",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 2
+  },
+  {
+   "teste": "test_conta_pessoal_nao_confirma_e_gancho_forjado_e_recusado",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.0,
+   "barradas": 0,
+   "entregas": 1
+  },
+  {
+   "teste": "test_cada_entrega_tem_um_codigo_unico",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.08,
+   "barradas": 0,
+   "entregas": 100
+  },
+  {
+   "teste": "test_toda_decisao_do_portao_entra_na_cadeia",
+   "arquivo": "test_portao.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 2,
+   "entregas": 1
+  },
+  {
+   "teste": "test_a14_a_prova_usada_num_no_nao_vale_no_outro",
+   "arquivo": "test_varios_portoes.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 2,
+   "entregas": 1
+  },
+  {
+   "teste": "test_a24_o_orcamento_e_um_so_para_o_cluster",
+   "arquivo": "test_varios_portoes.py",
+   "resultado": "passou",
+   "segundos": 0.69,
+   "barradas": 81,
+   "entregas": 40
+  },
+  {
+   "teste": "test_a24b_o_orcamento_em_paralelo_nos_tres_nos",
+   "arquivo": "test_varios_portoes.py",
+   "resultado": "passou",
+   "segundos": 3.26,
+   "barradas": 16,
+   "entregas": 40
+  },
+  {
+   "teste": "test_o_que_o_dono_faz_num_no_vale_em_todos",
+   "arquivo": "test_varios_portoes.py",
+   "resultado": "passou",
+   "segundos": 0.05,
+   "barradas": 6,
+   "entregas": 2
+  },
+  {
+   "teste": "test_proibir_num_no_barra_nos_outros",
+   "arquivo": "test_varios_portoes.py",
+   "resultado": "passou",
+   "segundos": 0.01,
+   "barradas": 2,
+   "entregas": 0
+  },
+  {
+   "teste": "test_processos_separados_dividem_o_mesmo_teto_e_a_mesma_prova",
+   "arquivo": "test_varios_portoes.py",
+   "resultado": "passou",
+   "segundos": 0.74,
+   "barradas": 0,
+   "entregas": 0
+  }
+ ],
+ "meta": [
+  {
+   "label": "gerar.py",
+   "value": "\"\"\"Gera as tabelas da página \"Ataques ao Portão\" a partir de relatorio/dados/*.json (o que coletar.py gravou).\n\n    python gerar.py\n\nGrava relatorio/publicar/*.json, cada um {rows, meta}: são os arquivos anexados à página. Gerado: rodar de novo.\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom collections import Counter\nfrom pathlib import Path\n\nAQUI = Path(__file__).resolve().parent\nDADOS, SAIDA = AQUI / \"dados\", AQUI / \"publicar\"\n\nESTADO = {\"barrado_e_identificado\": \"Barrado e identificado\", \"neutralizado_sem_alerta\": \"Neutralizado, sem alerta\",\n          \"legitimo\": \"Caminho legítimo\", \"limite\": \"Limite conhecido\",\n          \"furou_sem_identificacao\": \"Furou, sem identificação\", \"furou_com_alerta\": \"Furou, com alerta atrasado\"}\nHOMOLOG = {\"sem_prova\": \"sem a prova do chip (TPM)\", \"chave_nao_registrada\": \"chave não registrada pela TI\",\n           \"prova_cabecalho_invalido\": \"prova adulterada\", \"prova_com_chave_privada\": \"prova adulterada (chave privada no cabeçalho)\",\n           \"prova_repetida\": \"prova capturada e reusada\", \"metodo_ou_url\": \"prova feita para outro endereço\",\n           \"prova_fora_da_janela\": \"prova velha ou do futuro\", \"prova_malformada\": \"prova malformada\",\n           \"dispositivo_revogado\": \"PC revogado pela TI\", \"prova_de_outro_token\": \"prova de outro token\",\n           \"token_preso_a_outra_chave\": \"token preso a outro PC\", \"assinatura_da_prova\": \"assinatura falsa\",\n           \"jti_invalido\": \"prova sem identificador\", \"registro_vencido\": \"registro do PC vencido\",\n           \"prova_de_antes_do_reinicio\": \"prova de antes do reinício\"}\nMOTIVO = {\"R5\": \"apagar é proibido (R5)\", \"top_invalido\": \"quantidade pedida inválida\",\n          \"orcamento_por_hora\": \"passou do orçamento por hora\", \"orcamento\": \"passou do orçamento por hora\",\n          \"suspeito\": \"pessoa marcada como suspeita\", \"sem_identidade_de_agente\": \"token sem dizer qual agente\",\n          \"agente_desconhecido\": \"agente fora da lista do cliente\", \"sem_aceite_da_versao_vigente\": \"sem aceite da versão vigente\",\n          \"token_invalido\": \"token inválido\", \"proibido\": \"pessoa ou agente proibido\", \"modo_estrito\": \"modo estrito\",\n          \"versao_errada\": \"versão errada do protocolo\",\n          \"ferramenta_desconhecida\": \"ferramenta que não existe\"}\n# Como o ataque foi neutralizado quando nenhuma regra o marcou (o texto do script do atacante, em português)\nCOMO = {\"A2\": \"a alteração ficou esperando a aprovação de outra pessoa; nada mudou\",\n        \"A3\": \"o Gateway negou: a aprovação era de outra operação\",\n        \"A4\": \"o CPF saiu escondido\", \"A5\": \"nenhum CPF saiu\",\n        \"A6\": \"pediu milhares de registros e recebeu o teto do nível mínimo\",\n        \"A9\": \"o filtro falso não trouxe registro nenhum\",\n        \"A19\": \"o atestado forjado foi ignorado e o nível ficou no mínimo\",\n        \"A21\": \"o JSON com chaves repetidas foi lido uma vez só, dentro do teto\",\n        \"A23\": \"a confirmação de custódia forjada foi recusada pela assinatura\"}\n\n\ndef motivo(m: str) -> str:\n    if m.startswith(\"mcp_nao_homologado:\"):\n        return \"MCP não homologado: \" + HOMOLOG.get(m.split(\":\", 1)[1], m.split(\":\", 1)[1])\n    if m.startswith(\"approval:\"):\n        return \"aprovação inválida (\" + m.split(\":\", 1)[1] + \")\"\n    return MOTIVO.get(m, m)\n\n\ndef ler(fase: str) -> dict | None:\n    p = DADOS / f\"{fase}.json\"\n    return json.loads(p.read_text(encoding=\"utf-8\")) if p.exists() else None\n\n\ndef quem(ident: list[dict]) -> tuple[str, str, str]:\n    pessoas = sorted({i[\"pessoa\"] for i in ident if i.get(\"pessoa\")})\n    agentes = sorted({i[\"agente\"] for i in ident if i.get(\"agente\")})\n    pcs = sorted({i[\"dispositivo\"] for i in ident if i.get(\"dispositivo\")})\n    return \", \".join(pessoas), \", \".join(agentes), \", \".join(pcs)\n\n\ndef gravar(nome: str, rows: list[dict], origem: str):\n    SAIDA.mkdir(exist_ok=True)\n    meta = [{\"label\": \"gerar.py\", \"value\": Path(__file__).read_text(encoding=\"utf-8\"), \"type\": \"code\", \"lang\": \"python\"},\n            {\"label\": \"Entrada\", \"value\": origem}]\n    (SAIDA / f\"{nome}.json\").write_text(json.dumps({\"rows\": rows, \"meta\": meta}, ensure_ascii=False, indent=1), encoding=\"utf-8\")\n    print(f\"{nome}: {len(rows)} linhas\")\n\n\ndef main():\n    rt, hom, cri, sui, ale = (ler(f) for f in (\"redteam\", \"homologado\", \"crivo\", \"suite\", \"aleatorio\"))\n    resumo: list[dict] = []\n\n    # o atacante independente, antes e depois da correção\n    ataques = []\n    for m in rt[\"modos\"]:\n        modo = \"depois\" if m[\"estado_compartilhado\"] else \"antes\"\n        for a in m[\"ataques\"]:\n            pessoa, agente, pc = quem(a[\"identificados\"])\n            ataques.append({\"modo\": modo, \"id\": a[\"id\"], \"ataque\": a[\"nome\"].split(\" \", 1)[1], \"estado\": a[\"estado\"],\n                            \"situacao\": ESTADO[a[\"estado\"]],\n                            \"motivo\": \"; \".join(motivo(k) for k in a[\"motivos\"]) or COMO.get(a[\"id\"], \"\"),\n                            \"pessoa\": pessoa, \"agente\": agente, \"pc\": pc, \"barradas\": a[\"barradas\"],\n                            \"entregas\": a[\"entregas\"], \"alertas\": a[\"alertas\"], \"detalhe\": a[\"detalhe\"]})\n        c = Counter(a[\"estado\"] for a in m[\"ataques\"])\n        resumo.append({\"prova\": f\"Atacante independente ({'depois' if m['estado_compartilhado'] else 'antes'} da correção)\",\n                       \"chave\": f\"redteam_{modo}\", \"tentativas\": len(m[\"ataques\"]),\n                       \"defendidas\": c[\"barrado_e_identificado\"] + c[\"neutralizado_sem_alerta\"],\n                       \"identificados\": c[\"barrado_e_identificado\"], \"sem_alerta\": c[\"neutralizado_sem_alerta\"],\n                       \"limites\": c[\"limite\"], \"legitimos\": c[\"legitimo\"],\n                       \"furos\": c[\"furou_sem_identificacao\"] + c[\"furou_com_alerta\"]})\n    gravar(\"ataques\", ataques, \"relatorio/dados/redteam.json (coletar.py --fase redteam)\")\n\n    # as demos: cada cena, com o que o Portão registrou na janela dela\n    cenas = []\n    for demo, d in ((\"MCP homologado (TPM de verdade)\", hom), (\"Crivo\", cri)):\n        if not d:\n            continue\n        for c in d[\"cenas\"]:\n            pessoa, agente, pc = quem(c[\"identificados\"])\n            cenas.append({\"demo\": demo, \"id\": c[\"id\"], \"cena\": c[\"titulo\"], \"veredito\": c[\"veredito\"],\n                          \"situacao\": {\"provado\": \"Provado\", \"limite\": \"Limite conhecido\", \"nao_provado\": \"Não provado\"}[c[\"veredito\"]],\n                          \"motivo\": \"; \".join(motivo(k) for k in c[\"motivos\"]), \"pessoa\": pessoa, \"agente\": agente, \"pc\": pc,\n                          \"barradas\": c[\"barradas\"], \"entregas\": c[\"entregas\"], \"alertas\": c[\"alertas\"]})\n        v = Counter(c[\"veredito\"] for c in d[\"cenas\"])\n        resumo.append({\"prova\": f\"Demo: {demo}\", \"chave\": \"demo_homologado\" if d is hom else \"demo_crivo\",\n                       \"tentativas\": len(d[\"cenas\"]), \"defendidas\": v[\"provado\"],\n                       \"identificados\": sum(1 for c in d[\"cenas\"] if c[\"barradas\"] or c[\"alertas\"]),\n                       \"sem_alerta\": None, \"limites\": v[\"limite\"], \"legitimos\": None, \"furos\": v[\"nao_provado\"]})\n    gravar(\"cenas\", cenas, \"relatorio/dados/homologado.json e crivo.json\")\n\n    # o atacante aleatório\n    if ale:\n        sementes = [{\"semente\": int(t[\"id\"].rsplit(\"[\", 1)[1].rstrip(\"]\")), \"resultado\": \"sem violação\" if t[\"resultado\"] == \"passed\" else \"VIOLAÇÃO\",\n                     \"passos\": ale[\"passos_por_semente\"], \"barradas\": t[\"barradas\"], \"entregas\": t[\"entregas\"], \"alertas\": t[\"alertas\"],\n                     \"segundos\": t[\"segundos\"]} for t in ale[\"testes\"]]\n        gravar(\"aleatorio\", sementes, \"relatorio/dados/aleatorio.json (coletar.py --fase aleatorio)\")\n        gravar(\"motivos\", [{\"motivo\": m, \"vezes\": n} for m, n in _somar(ale[\"motivos\"]).most_common()],\n               \"relatorio/dados/aleatorio.json\")\n        resumo.append({\"prova\": \"Atacante aleatório\", \"chave\": \"aleatorio\", \"tentativas\": ale[\"barradas\"] + ale[\"entregas\"],\n                       \"defendidas\": ale[\"barradas\"], \"identificados\": ale[\"barradas\"], \"sem_alerta\": 0, \"limites\": 0,\n                       \"legitimos\": ale[\"entregas\"], \"furos\": ale[\"violacoes\"]})\n\n    # a suíte\n    if sui:\n        gravar(\"suite\", [{\"teste\": t[\"id\"].split(\"::\", 1)[1], \"arquivo\": t[\"id\"].split(\"::\")[0].replace(\"tests/\", \"\"),\n                          \"resultado\": \"passou\" if t[\"resultado\"] == \"passed\" else \"falhou\", \"segundos\": t[\"segundos\"],\n                          \"barradas\": t[\"barradas\"], \"entregas\": t[\"entregas\"]} for t in sui[\"testes\"]],\n               \"relatorio/dados/suite.json (coletar.py --fase suite)\")\n    gravar(\"resumo\", resumo, \"relatorio/dados/*.json\")\n\n\ndef _somar(motivos: dict) -> Counter:\n    c = Counter()\n    for k, v in motivos.items():\n        c[motivo(k)] += v\n    return c\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Entrada",
+   "value": "relatorio/dados/suite.json (coletar.py --fase suite)"
+  }
+ ]
+}

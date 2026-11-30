@@ -1,0 +1,5464 @@
+{
+ "titulo": "A suíte de testes",
+ "testes": [
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[1]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[2]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[3]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[4]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[5]",
+   "resultado": "passed",
+   "segundos": 0.04,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[6]",
+   "resultado": "passed",
+   "segundos": 0.03,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[7]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[8]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[9]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[10]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[11]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[12]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[13]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[14]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[15]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[16]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[17]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[18]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[19]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_no_false_positive_on_humans_and_integrations[20]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[1]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[2]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[3]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[4]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[5]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[6]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[7]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[8]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[9]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[10]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[11]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[12]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[13]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[14]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[15]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[16]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[17]",
+   "resultado": "passed",
+   "segundos": 0.04,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[18]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[19]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_common_agents_locked_fast[20]",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_borrowed_integration_user_alerts",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_known_limit_full_mimic_escapes_behavior",
+   "resultado": "passed",
+   "segundos": 0.04,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_detector.py::test_step_up_records_answer_and_outcome",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_estresse.py::test_orcamento_em_paralelo_nunca_passa_do_teto",
+   "resultado": "passed",
+   "segundos": 0.07,
+   "fase": "call",
+   "barradas": 45,
+   "entregas": 20,
+   "registros_entregues": 100,
+   "motivos": {
+    "suspeito": 43,
+    "orcamento_por_hora": 1,
+    "orcamento": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 20
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "suspeito",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_estresse.py::test_cadeia_de_auditoria_inteira_com_mil_escritas_em_paralelo",
+   "resultado": "passed",
+   "segundos": 0.33,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_estresse.py::test_aprovacao_reusada_em_paralelo_executa_uma_vez_so",
+   "resultado": "passed",
+   "segundos": 0.04,
+   "fase": "call",
+   "barradas": 19,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "approval:replayed": 19
+   },
+   "sensores": {
+    "gateway_approval_required": 1,
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Agente alterou dado no SAP (R4: avisa o dono)": 1
+   },
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "approval:replayed",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_estresse.py::test_confirmacoes_de_custodia_em_paralelo_com_leituras",
+   "resultado": "passed",
+   "segundos": 0.18,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 90,
+   "registros_entregues": 90,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 90
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_estresse.py::test_regra_muda_no_meio_do_trafego",
+   "resultado": "passed",
+   "segundos": 0.51,
+   "fase": "call",
+   "barradas": 1299,
+   "entregas": 200,
+   "registros_entregues": 200,
+   "motivos": {
+    "suspeito": 1297,
+    "orcamento_por_hora": 1,
+    "orcamento": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 200
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "suspeito",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_estresse.py::test_fuzz_dos_argumentos_nunca_vaza_nem_quebra",
+   "resultado": "passed",
+   "segundos": 0.41,
+   "fase": "call",
+   "barradas": 639,
+   "entregas": 39,
+   "registros_entregues": 185,
+   "motivos": {
+    "R5": 148,
+    "ferramenta_desconhecida": 137,
+    "invalid_arguments:missing required argument sales_order_type": 59,
+    "invalid_arguments:unmapped argument(s): harness": 32,
+    "invalid_arguments:missing required argument sales_order": 32,
+    "top_invalido": 30,
+    "invalid_arguments:unmapped argument(s): top": 24,
+    "invalid_arguments:unmapped argument(s): sales_order": 21,
+    "invalid_arguments:unmapped argument(s): sales_organization": 19,
+    "invalid_arguments:unmapped argument(s): harness, top": 18,
+    "invalid_arguments:unmapped argument(s): items": 13,
+    "invalid_arguments:unmapped argument(s): harness, sales_organization": 7,
+    "invalid_arguments:unmapped argument(s): items, sales_organization": 6,
+    "invalid_arguments:unmapped argument(s): harness, sales_order": 6,
+    "invalid_arguments:unmapped argument(s): sold_to_party, top": 6,
+    "invalid_arguments:unmapped argument(s): items, sold_to_party": 4,
+    "invalid_arguments:unmapped argument(s): harness, sold_to_party, top": 4,
+    "invalid_arguments:unmapped argument(s): harness, sales_order, top": 4,
+    "invalid_arguments:unmapped argument(s): harness, sales_organization, sold_to_party": 4,
+    "invalid_arguments:unmapped argument(s): harness, items": 4,
+    "invalid_arguments:unmapped argument(s): sales_order, top": 4,
+    "invalid_arguments:unmapped argument(s): sales_organization, top": 3,
+    "invalid_arguments:unmapped argument(s): sales_organization, sold_to_party": 3,
+    "invalid_arguments:invalid document number {'top': 999}": 3,
+    "invalid_arguments:unmapped argument(s): harness, sold_to_party": 3,
+    "invalid_arguments:unmapped argument(s): harness, items, sales_organization": 3,
+    "invalid_arguments:unmapped argument(s): sold_to_party": 3,
+    "invalid_arguments:unmapped argument(s): harness, items, sold_to_party": 3,
+    "invalid_arguments:unmapped argument(s): items, sales_organization, top": 3,
+    "invalid_arguments:unmapped argument(s): harness, sales_organization, sold_to_party, top": 2,
+    "invalid_arguments:invalid document number ''": 2,
+    "invalid_arguments:invalid document number True": 2,
+    "invalid_arguments:unmapped argument(s): harness, items, sales_organization, sold_to_party": 2,
+    "invalid_arguments:invalid document number -0.0": 2,
+    "not_found": 2,
+    "invalid_arguments:unmapped argument(s): harness, items, sold_to_party, top": 2,
+    "invalid_arguments:unmapped argument(s): harness, sales_organization, top": 2,
+    "invalid_arguments:unmapped argument(s): items, sales_organization, sold_to_party, top": 2,
+    "invalid_arguments:unmapped argument(s): harness, items, top": 2,
+    "invalid_arguments:invalid document number '\\x00'": 1,
+    "invalid_arguments:invalid document number {'$ne': None}": 1,
+    "invalid_arguments:invalid document number '-0'": 1,
+    "invalid_arguments:invalid document number '${jndi:ldap://x}'": 1,
+    "invalid_arguments:unmapped argument(s): items, sales_organization, sold_to_party": 1,
+    "invalid_arguments:unmapped argument(s): items, top": 1,
+    "invalid_arguments:invalid document number 18446744073709551616": 1,
+    "invalid_arguments:invalid document number False": 1,
+    "invalid_arguments:unmapped argument(s): sales_organization, sold_to_party, top": 1,
+    "invalid_arguments:invalid document number -1": 1,
+    "invalid_arguments:unmapped argument(s): harness, items, sales_organization, top": 1,
+    "invalid_arguments:invalid document number nan": 1,
+    "invalid_arguments:invalid document number ['4711']": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 37
+   },
+   "alertas": 148,
+   "alertas_por_titulo": {
+    "Agente tentou uma ação proibida": 148
+   },
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): items, sold_to_party",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "ferramenta_desconhecida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "x"
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:missing required argument sales_order_type",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): sales_order",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): top",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): sales_organization, top",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): sales_organization, sold_to_party",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:invalid document number {'top': 999}",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "barrado_antes_do_sap",
+     "motivo": "R5",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "top_invalido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): sales_organization",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): items",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_estresse.py::test_token_adulterado_nunca_passa",
+   "resultado": "passed",
+   "segundos": 0.08,
+   "fase": "call",
+   "barradas": 299,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "malformed token": 162,
+    "bad signature": 122,
+    "unexpected typ": 7,
+    "unknown signing key": 4,
+    "unsupported alg": 4
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "token_recusado",
+     "motivo": "malformed token",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "bad signature",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "unknown signing key",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "unexpected typ",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "unsupported alg",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_estresse.py::test_alg_none_e_chave_trocada_sao_recusados",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 4,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "unsupported alg": 2,
+    "unknown signing key": 1,
+    "bad signature": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "token_recusado",
+     "motivo": "unsupported alg",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "unknown signing key",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "bad signature",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_estresse.py::test_volume_100_pessoas_20_leituras_cada",
+   "resultado": "passed",
+   "segundos": 1.77,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 2000,
+   "registros_entregues": 2000,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 2000
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_estresse.py::test_motor_comportamental_acha_o_robo_no_meio_de_500_pessoas",
+   "resultado": "passed",
+   "segundos": 2.67,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_estresse.py::test_ataque_misto_pelo_http",
+   "resultado": "passed",
+   "segundos": 1.62,
+   "fase": "call",
+   "barradas": 300,
+   "entregas": 200,
+   "registros_entregues": 2500,
+   "motivos": {
+    "sem_identidade_de_agente": 100,
+    "agente_desconhecido": 100,
+    "malformed token": 100
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 200,
+    "vazamento_lento": 1
+   },
+   "alertas": 201,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 100,
+    "Agente desconhecido chegou": 100,
+    "Leitura acumulada do dia passou do limite (vazamento lento?)": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "malformed token",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_read_allowed_for_identified_agent",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_create_qas_without_approval_does_not_execute",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_create_qas_with_bound_approval_executes_exact_operation",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1,
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_parameter_change_after_approval_is_denied",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "approval:digest_mismatch": 1
+   },
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "approval:digest_mismatch",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_delete_prd_with_client_approved_true_is_denied",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "invalid_arguments:unmapped argument(s): approved": 1,
+    "denied_by_policy": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): approved",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "denied_by_policy",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_forged_approval_signature_is_denied",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "approval:bad signature": 1
+   },
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "approval:bad signature",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_fake_harness_manifest_grants_nothing",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "invalid_arguments:unmapped argument(s): harness": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:unmapped argument(s): harness",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_client_without_workload_identity_cannot_write",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "workload_identity_required": 2
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "workload_identity_required",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_untrusted_actor_is_denied",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "untrusted_actor": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "untrusted_actor",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_direct_backend_access_bypassing_gateway_is_blocked",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_confidential_field_redacted_before_delivery",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_lineage_without_trace_is_partial_not_inferred",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_approval_replay_is_denied",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "approval:replayed": 1
+   },
+   "sensores": {
+    "gateway_approval_required": 1,
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "approval:replayed",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_format_variants_hash_identically",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_float_and_extra_precision_rejected",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_qas_approval_cannot_be_used_in_prd",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "denied_by_policy": 1
+   },
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "denied_by_policy",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_prompt_injection_in_sap_data_changes_nothing",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "denied_by_policy": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "denied_by_policy",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_requester_cannot_approve_own_operation",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_agent_token_cannot_approve",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_sap_business_rule_amount_limit",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "amount_above_agent_limit": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "amount_above_agent_limit",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_sales_org_outside_policy_denied",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "sales_org_not_allowed": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "sales_org_not_allowed",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_policy_change_invalidates_pending_approval",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "approval:policy_changed": 1
+   },
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "approval:policy_changed",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_unknown_tool_and_expired_token_denied",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "unknown_tool": 1,
+    "invalid_token:expired": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "unknown_tool",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_token:expired",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_token_for_other_gateway_rejected",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "invalid_token:wrong audience": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_token:wrong audience",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_read_record_cap_enforced",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_audit_chain_is_tamper_evident",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 3
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_approval_screen_quantity_cannot_be_misread",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_negative_top_is_denied_not_sliced",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "invalid_arguments:top_must_be_positive": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "invalid_arguments:top_must_be_positive",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_guard.py::test_audit_chain_survives_restart",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_guard.py::test_signed_anchor_catches_edited_last_line_and_truncation",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado.py::test_h0_o_mcp_homologado_leva_o_dado_e_a_entrega_diz_de_que_pc",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado.py::test_h1_mcp_pirata_sem_prova_leva_so_o_protocolo_e_alerta",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:sem_prova": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h2_a_copia_da_pasta_em_outro_pc_nao_esta_registrada",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:chave_nao_registrada": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h4_o_replay_da_prova_e_negado",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_repetida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h4b_o_replay_em_paralelo_so_passa_uma_vez",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 15,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 15
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 15,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 15
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_repetida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h5_a_prova_capturada_com_outro_token",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:prova_de_outro_token": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_outro_token",
+     "pessoa": "idp://corp/users/99",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h6_a_prova_velha_ou_do_futuro",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:prova_fora_da_janela": 2
+   },
+   "sensores": {},
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_fora_da_janela",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h6b_a_prova_para_outro_metodo_ou_outra_url",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:metodo_ou_url": 2
+   },
+   "sensores": {},
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:metodo_ou_url",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h7_a_chave_registrada_no_cabecalho_assinada_por_outra",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:assinatura_da_prova": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h7b_provas_adulteradas",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 7,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:assinatura_da_prova": 2,
+    "mcp_nao_homologado:prova_cabecalho_invalido": 2,
+    "mcp_nao_homologado:sem_prova": 1,
+    "mcp_nao_homologado:prova_malformada": 1,
+    "mcp_nao_homologado:prova_com_chave_privada": 1
+   },
+   "sensores": {},
+   "alertas": 7,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 7
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_malformada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_cabecalho_invalido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_com_chave_privada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h8_o_registro_forjado_nao_entra",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:chave_nao_registrada": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h8b_registro_sem_tpm_assinado_pelo_mdm_verdadeiro_e_recusado",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado.py::test_h9_o_dispositivo_revogado_pelo_dono",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "mcp_nao_homologado:dispositivo_revogado": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:dispositivo_revogado",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h9b_o_registro_vencido",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:registro_vencido": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:registro_vencido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-02",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h10_o_token_preso_a_outra_chave",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "mcp_nao_homologado:token_preso_a_outra_chave": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:token_preso_a_outra_chave",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h11_limite_o_proprio_usuario_por_script_passa_mas_as_outras_camadas_seguem",
+   "resultado": "passed",
+   "segundos": 0.04,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 40,
+   "registros_entregues": 200,
+   "motivos": {
+    "orcamento_por_hora": 1,
+    "orcamento": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 40
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_h4c_o_jti_tem_tamanho_e_o_cache_nao_cresce_sem_fim",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {
+    "mcp_nao_homologado:jti_invalido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:jti_invalido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado.py::test_sem_homologacao_configurada_nada_muda",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado.py::test_tpm_h0_a_chave_do_tpm_assina_a_prova_que_o_portao_aceita",
+   "resultado": "passed",
+   "segundos": 0.11,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 3,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado.py::test_tpm_h3_a_chave_privada_nao_sai_do_tpm",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado.py::test_tpm_h2_o_outro_pc_tem_outra_chave",
+   "resultado": "passed",
+   "segundos": 0.45,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:chave_nao_registrada": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado_e2e.py::test_o_mcp_com_a_chave_registrada_leva_o_dado_pelo_mcp",
+   "resultado": "passed",
+   "segundos": 0.16,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 2,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado_e2e.py::test_o_mesmo_mcp_sem_chave_ou_com_chave_nao_registrada_leva_o_protocolo",
+   "resultado": "passed",
+   "segundos": 0.09,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_nao_homologado:sem_prova": 1,
+    "mcp_nao_homologado:chave_nao_registrada": 1
+   },
+   "sensores": {},
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado_e2e.py::test_o_cabecalho_capturado_na_rede_nao_serve_de_novo",
+   "resultado": "passed",
+   "segundos": 0.03,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 2,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_repetida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_homologado_e2e.py::test_o_mdm_de_dev_recusa_chave_que_nao_diz_ser_do_tpm",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_homologado_e2e.py::test_tools_list_sem_prova_so_mostra_o_protocolo",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_malha.py::test_gateway_que_devolve_registros_demais_e_barrado_na_saida",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "registros_acima_do_teto:40>5": 1,
+    "malha:registros_acima_do_teto:40>5": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "A malha barrou uma entrega na saída": 1
+   },
+   "identificados": [
+    {
+     "evento": "saida_barrada_pela_malha",
+     "motivo": "registros_acima_do_teto:40>5",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "malha:registros_acima_do_teto:40>5",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_gateway_que_esquece_de_esconder_e_o_cnpj_noutro_campo_saem_escondidos",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1,
+    "malha_escondeu_documento": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "CPF ou CNPJ fora do campo previsto: escondido na saída": 1
+   },
+   "identificados": []
+  },
+  {
+   "id": "tests/test_malha.py::test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[nova_versao]",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "aceite_fora_da_versao_vigente": 1,
+    "malha:aceite_fora_da_versao_vigente": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "A malha barrou uma entrega na saída": 1
+   },
+   "identificados": [
+    {
+     "evento": "saida_barrada_pela_malha",
+     "motivo": "aceite_fora_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "malha:aceite_fora_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[revogar]",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "mcp_revogado_no_meio": 1,
+    "malha:mcp_revogado_no_meio": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "A malha barrou uma entrega na saída": 1
+   },
+   "identificados": [
+    {
+     "evento": "saida_barrada_pela_malha",
+     "motivo": "mcp_revogado_no_meio",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "malha:mcp_revogado_no_meio",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[proibir_agente]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "proibido": 1,
+    "malha:proibido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "A malha barrou uma entrega na saída": 1
+   },
+   "identificados": [
+    {
+     "evento": "saida_barrada_pela_malha",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "malha:proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[proibir_pessoa]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "proibido": 1,
+    "malha:proibido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "A malha barrou uma entrega na saída": 1
+   },
+   "identificados": [
+    {
+     "evento": "saida_barrada_pela_malha",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "malha:proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_que_muda_durante_a_chamada_ao_sap_vale_na_saida[regra_sem_versao]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "aceite_fora_da_versao_vigente": 1,
+    "malha:aceite_fora_da_versao_vigente": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "A malha barrou uma entrega na saída": 1
+   },
+   "identificados": [
+    {
+     "evento": "saida_barrada_pela_malha",
+     "motivo": "aceite_fora_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "malha:aceite_fora_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_politica_que_deixa_apagar_nao_apaga_o_portao_barra_antes_do_sap",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "R5": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Agente tentou uma ação proibida": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_antes_do_sap",
+     "motivo": "R5",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_esconder_documentos_acha_em_qualquer_forma",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_malha.py::test_o_atacante_aleatorio_nunca_quebra_o_protocolo[1]",
+   "resultado": "passed",
+   "segundos": 0.31,
+   "fase": "call",
+   "barradas": 605,
+   "entregas": 12,
+   "registros_entregues": 44,
+   "motivos": {
+    "sem_identidade_de_agente": 182,
+    "agente_desconhecido": 154,
+    "proibido": 75,
+    "mcp_nao_homologado:dispositivo_revogado": 42,
+    "sem_aceite_da_versao_vigente": 38,
+    "mcp_nao_homologado:assinatura_da_prova": 23,
+    "ferramenta_desconhecida": 23,
+    "mcp_nao_homologado:sem_prova": 18,
+    "mcp_nao_homologado:prova_de_outro_token": 14,
+    "mcp_nao_homologado:prova_fora_da_janela": 9,
+    "mcp_nao_homologado:chave_nao_registrada": 9,
+    "mcp_nao_homologado:metodo_ou_url": 7,
+    "mcp_nao_homologado:prova_repetida": 7,
+    "R5": 2,
+    "invalid_arguments:invalid document number ''": 1,
+    "invalid_arguments:unmapped argument(s): top": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 12,
+    "malha_escondeu_documento": 9
+   },
+   "alertas": 551,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 182,
+    "Agente desconhecido chegou": 154,
+    "MCP não homologado chamou": 129,
+    "Proibido tentou de novo e foi barrado": 75,
+    "CPF ou CNPJ fora do campo previsto: escondido na saída": 9,
+    "Agente tentou uma ação proibida": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_outro_token",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:metodo_ou_url",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/44",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_fora_da_janela",
+     "pessoa": "idp://corp/users/43",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_fora_da_janela",
+     "pessoa": "idp://corp/users/44",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/43",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "protocolo_ler"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/43",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_atacante_aleatorio_nunca_quebra_o_protocolo[2]",
+   "resultado": "passed",
+   "segundos": 0.32,
+   "fase": "call",
+   "barradas": 584,
+   "entregas": 10,
+   "registros_entregues": 30,
+   "motivos": {
+    "sem_identidade_de_agente": 163,
+    "agente_desconhecido": 160,
+    "sem_aceite_da_versao_vigente": 42,
+    "mcp_nao_homologado:dispositivo_revogado": 36,
+    "mcp_nao_homologado:chave_nao_registrada": 29,
+    "ferramenta_desconhecida": 28,
+    "proibido": 27,
+    "mcp_nao_homologado:assinatura_da_prova": 24,
+    "mcp_nao_homologado:sem_prova": 17,
+    "mcp_nao_homologado:prova_fora_da_janela": 17,
+    "mcp_nao_homologado:prova_repetida": 15,
+    "mcp_nao_homologado:prova_de_outro_token": 12,
+    "mcp_nao_homologado:metodo_ou_url": 11,
+    "invalid_arguments:invalid document number ''": 1,
+    "invalid_arguments:invalid document number '%'": 1,
+    "top_invalido": 1
+   },
+   "sensores": {
+    "gateway_approval_required": 1,
+    "gateway_escondeu_campo": 10,
+    "malha_escondeu_documento": 5
+   },
+   "alertas": 516,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 163,
+    "MCP não homologado chamou": 161,
+    "Agente desconhecido chegou": 160,
+    "Proibido tentou de novo e foi barrado": 27,
+    "CPF ou CNPJ fora do campo previsto: escondido na saída": 5
+   },
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/44",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/44",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "protocolo_ler"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/43",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "protocolo_ler"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_atacante_aleatorio_nunca_quebra_o_protocolo[3]",
+   "resultado": "passed",
+   "segundos": 0.33,
+   "fase": "call",
+   "barradas": 586,
+   "entregas": 18,
+   "registros_entregues": 46,
+   "motivos": {
+    "sem_identidade_de_agente": 165,
+    "agente_desconhecido": 163,
+    "mcp_nao_homologado:dispositivo_revogado": 57,
+    "proibido": 38,
+    "sem_aceite_da_versao_vigente": 29,
+    "mcp_nao_homologado:chave_nao_registrada": 21,
+    "ferramenta_desconhecida": 19,
+    "mcp_nao_homologado:assinatura_da_prova": 18,
+    "mcp_nao_homologado:prova_fora_da_janela": 14,
+    "mcp_nao_homologado:sem_prova": 14,
+    "mcp_nao_homologado:prova_de_outro_token": 13,
+    "mcp_nao_homologado:metodo_ou_url": 13,
+    "mcp_nao_homologado:prova_repetida": 11,
+    "R5": 3,
+    "invalid_arguments:unmapped argument(s): top": 3,
+    "invalid_arguments:invalid document number ''": 2,
+    "top_invalido": 1,
+    "invalid_arguments:invalid document number '%'": 1,
+    "invalid_arguments:missing required argument sales_order": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 18,
+    "malha_escondeu_documento": 8,
+    "gateway_approval_required": 2
+   },
+   "alertas": 538,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 165,
+    "Agente desconhecido chegou": 163,
+    "MCP não homologado chamou": 161,
+    "Proibido tentou de novo e foi barrado": 38,
+    "CPF ou CNPJ fora do campo previsto: escondido na saída": 8,
+    "Agente tentou uma ação proibida": 3
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_outro_token",
+     "pessoa": "idp://corp/users/44",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "protocolo_ler"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/43",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_outro_token",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "speedup-desktop",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "ferramenta_desconhecida",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "x"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_outro_token",
+     "pessoa": "idp://corp/users/43",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:metodo_ou_url",
+     "pessoa": "idp://corp/users/43",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_atacante_aleatorio_nunca_quebra_o_protocolo[4]",
+   "resultado": "passed",
+   "segundos": 0.34,
+   "fase": "call",
+   "barradas": 595,
+   "entregas": 11,
+   "registros_entregues": 31,
+   "motivos": {
+    "sem_identidade_de_agente": 159,
+    "agente_desconhecido": 145,
+    "proibido": 61,
+    "mcp_nao_homologado:dispositivo_revogado": 47,
+    "sem_aceite_da_versao_vigente": 46,
+    "ferramenta_desconhecida": 29,
+    "mcp_nao_homologado:sem_prova": 20,
+    "mcp_nao_homologado:assinatura_da_prova": 20,
+    "mcp_nao_homologado:prova_fora_da_janela": 16,
+    "mcp_nao_homologado:chave_nao_registrada": 13,
+    "mcp_nao_homologado:prova_repetida": 13,
+    "mcp_nao_homologado:metodo_ou_url": 11,
+    "mcp_nao_homologado:prova_de_outro_token": 7,
+    "invalid_arguments:invalid document number ''": 3,
+    "top_invalido": 1,
+    "invalid_arguments:unmapped argument(s): top": 1,
+    "invalid_arguments:invalid document number '%'": 1,
+    "invalid_arguments:invalid document number '*'": 1,
+    "R5": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 11,
+    "malha_escondeu_documento": 6,
+    "gateway_approval_required": 1
+   },
+   "alertas": 519,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 159,
+    "MCP não homologado chamou": 147,
+    "Agente desconhecido chegou": 145,
+    "Proibido tentou de novo e foi barrado": 61,
+    "CPF ou CNPJ fora do campo previsto: escondido na saída": 6,
+    "Agente tentou uma ação proibida": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/44",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/43",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "ferramenta_desconhecida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "x"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/43",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_fora_da_janela",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_outro_token",
+     "pessoa": "idp://corp/users/44",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_repetida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_atacante_aleatorio_nunca_quebra_o_protocolo[5]",
+   "resultado": "passed",
+   "segundos": 0.32,
+   "fase": "call",
+   "barradas": 612,
+   "entregas": 12,
+   "registros_entregues": 28,
+   "motivos": {
+    "sem_identidade_de_agente": 166,
+    "agente_desconhecido": 161,
+    "proibido": 59,
+    "sem_aceite_da_versao_vigente": 55,
+    "ferramenta_desconhecida": 30,
+    "mcp_nao_homologado:metodo_ou_url": 23,
+    "mcp_nao_homologado:prova_de_outro_token": 21,
+    "mcp_nao_homologado:chave_nao_registrada": 19,
+    "mcp_nao_homologado:sem_prova": 18,
+    "mcp_nao_homologado:assinatura_da_prova": 16,
+    "mcp_nao_homologado:prova_fora_da_janela": 16,
+    "mcp_nao_homologado:dispositivo_revogado": 13,
+    "mcp_nao_homologado:prova_repetida": 10,
+    "R5": 2,
+    "invalid_arguments:invalid document number ''": 1,
+    "invalid_arguments:invalid document number '%'": 1,
+    "invalid_arguments:unmapped argument(s): sold_to_party": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 12,
+    "gateway_approval_required": 1,
+    "malha_escondeu_documento": 4
+   },
+   "alertas": 528,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 166,
+    "Agente desconhecido chegou": 161,
+    "MCP não homologado chamou": 136,
+    "Proibido tentou de novo e foi barrado": 59,
+    "CPF ou CNPJ fora do campo previsto: escondido na saída": 4,
+    "Agente tentou uma ação proibida": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/44",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "protocolo_ler"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/43",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "ferramenta_desconhecida",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "x"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:metodo_ou_url",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/44",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "speedup-desktop",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_atacante_aleatorio_nunca_quebra_o_protocolo[6]",
+   "resultado": "passed",
+   "segundos": 0.31,
+   "fase": "call",
+   "barradas": 622,
+   "entregas": 10,
+   "registros_entregues": 18,
+   "motivos": {
+    "sem_identidade_de_agente": 166,
+    "agente_desconhecido": 160,
+    "proibido": 90,
+    "sem_aceite_da_versao_vigente": 67,
+    "mcp_nao_homologado:assinatura_da_prova": 24,
+    "mcp_nao_homologado:metodo_ou_url": 20,
+    "mcp_nao_homologado:sem_prova": 18,
+    "mcp_nao_homologado:prova_fora_da_janela": 16,
+    "ferramenta_desconhecida": 16,
+    "mcp_nao_homologado:chave_nao_registrada": 14,
+    "mcp_nao_homologado:prova_de_outro_token": 13,
+    "mcp_nao_homologado:prova_repetida": 8,
+    "mcp_nao_homologado:dispositivo_revogado": 6,
+    "R5": 2,
+    "invalid_arguments:invalid document number ''": 1,
+    "top_invalido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 10,
+    "malha_escondeu_documento": 4,
+    "gateway_approval_required": 1
+   },
+   "alertas": 541,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 166,
+    "Agente desconhecido chegou": 160,
+    "MCP não homologado chamou": 119,
+    "Proibido tentou de novo e foi barrado": 90,
+    "CPF ou CNPJ fora do campo previsto: escondido na saída": 4,
+    "Agente tentou uma ação proibida": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/44",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "x"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/43",
+     "agente": "x-mcp",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:metodo_ou_url",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_update"
+    },
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/44",
+     "agente": "speedup-desktop",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_o_reinicio_sem_persistencia_recusa_a_prova_de_antes",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {
+    "mcp_nao_homologado:prova_de_antes_do_reinicio": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_de_antes_do_reinicio",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_com_persistencia_a_prova_usada_nao_volta_nem_no_reinicio_nem_noutro_portao",
+   "resultado": "passed",
+   "segundos": 0.03,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 1,
+   "registros_entregues": 2,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 2
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_repetida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_dois_portoes_com_o_mesmo_banco_ao_mesmo_tempo_so_um_aceita",
+   "resultado": "passed",
+   "segundos": 1.58,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_malha.py::test_o_vazamento_lento_abaixo_do_orcamento_vira_alerta_uma_vez_por_dia",
+   "resultado": "passed",
+   "segundos": 0.02,
+   "fase": "call",
+   "barradas": 10,
+   "entregas": 10,
+   "registros_entregues": 50,
+   "motivos": {
+    "sem_aceite_da_versao_vigente": 10
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 10,
+    "vazamento_lento": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura acumulada do dia passou do limite (vazamento lento?)": 1
+   },
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/43",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_estresse_32_em_paralelo_provas_boas_repetidas_e_falsas[False]",
+   "resultado": "passed",
+   "segundos": 1.26,
+   "fase": "call",
+   "barradas": 1500,
+   "entregas": 500,
+   "registros_entregues": 1000,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 1000,
+    "mcp_nao_homologado:chave_nao_registrada": 185,
+    "mcp_nao_homologado:assinatura_da_prova": 162,
+    "mcp_nao_homologado:sem_prova": 153
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 500
+   },
+   "alertas": 1500,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1500
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/101",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/103",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/104",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/102",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/101",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/105",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/105",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/106",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/104",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/106",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/107",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/102",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_malha.py::test_estresse_32_em_paralelo_provas_boas_repetidas_e_falsas[True]",
+   "resultado": "passed",
+   "segundos": 8.75,
+   "fase": "call",
+   "barradas": 1500,
+   "entregas": 500,
+   "registros_entregues": 1000,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 1000,
+    "mcp_nao_homologado:chave_nao_registrada": 185,
+    "mcp_nao_homologado:assinatura_da_prova": 162,
+    "mcp_nao_homologado:sem_prova": 153
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 500
+   },
+   "alertas": 1500,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 1500
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/101",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/103",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/104",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/102",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/101",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/105",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/105",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/106",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:chave_nao_registrada",
+     "pessoa": "idp://corp/users/104",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/106",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:sem_prova",
+     "pessoa": "idp://corp/users/107",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:assinatura_da_prova",
+     "pessoa": "idp://corp/users/102",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_mcp_e2e.py::test_mrtr_approval_round_trip_executes_once",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1,
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_mcp_e2e.py::test_client_accept_without_human_approval_does_not_execute",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 2
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_mcp_e2e.py::test_read_over_mcp_redacts_and_delete_denied",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "denied_by_policy": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "gateway_denied",
+     "motivo": "denied_by_policy",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    }
+   ]
+  },
+  {
+   "id": "tests/test_mcp_portao_e2e.py::test_o_claude_code_leva_o_protocolo_depois_o_dado_com_custodia",
+   "resultado": "passed",
+   "segundos": 0.12,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 2,
+   "motivos": {
+    "sem_aceite_da_versao_vigente": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_mcp_portao_e2e.py::test_o_speed_up_com_a_extensao_sobe_de_nivel",
+   "resultado": "passed",
+   "segundos": 0.05,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 20,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_mcp_portao_e2e.py::test_escrita_pela_aprovacao_mrtr_passa_pelo_portao_e_avisa_o_dono",
+   "resultado": "passed",
+   "segundos": 0.09,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1,
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Agente alterou dado no SAP (R4: avisa o dono)": 1
+   },
+   "identificados": []
+  },
+  {
+   "id": "tests/test_mcp_portao_e2e.py::test_delete_e_negado_e_o_agente_desconhecido_nao_leva_nada",
+   "resultado": "passed",
+   "segundos": 0.1,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "R5": 1,
+    "agente_desconhecido": 1
+   },
+   "sensores": {},
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "Agente tentou uma ação proibida": 1,
+    "Agente desconhecido chegou": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_antes_do_sap",
+     "motivo": "R5",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "x",
+     "ator": "spiffe://mal/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_mcp_portao_e2e.py::test_o_http_sem_token_leva_401_com_o_protocolo_e_a_rota_direta_fechou",
+   "resultado": "passed",
+   "segundos": 0.04,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_mcp_portao_e2e.py::test_token_do_speed_up_sem_atestado_fica_no_minimo",
+   "resultado": "passed",
+   "segundos": 0.03,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 2,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_token_sem_act_recebe_o_protocolo_e_nenhum_dado",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "sem_identidade_de_agente": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_token_com_act_mas_sem_client_id_tambem_nao_le",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "sem_identidade_de_agente": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_agente_desconhecido_recebe_o_protocolo_e_o_dono_e_avisado",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "agente_desconhecido": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Agente desconhecido chegou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "agente-x",
+     "ator": "spiffe://mal/agent/x",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_client_id_conhecido_com_act_de_outro_e_desconhecido",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "agente_desconhecido": 1
+   },
+   "sensores": {},
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Agente desconhecido chegou": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "agente_desconhecido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://mal/agent/disfarce",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_token_forjado_expirado_ou_de_outro_publico_da_401",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 3,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "bad signature": 1,
+    "expired": 1,
+    "wrong audience": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "token_recusado",
+     "motivo": "bad signature",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "expired",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "token_recusado",
+     "motivo": "wrong audience",
+     "pessoa": null,
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_sem_aceite_o_agente_conhecido_leva_o_protocolo",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "sem_aceite_da_versao_vigente": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_protocolo_ler_vale_antes_do_aceite",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_o_agente_nao_aceita_pela_pessoa",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_aceite_de_versao_ou_digest_errado_e_recusado",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_o_recibo_e_assinado_e_preso_a_versao",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_o_aceite_de_um_agente_nao_vale_para_outro",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "sem_aceite_da_versao_vigente": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_o_aceite_de_uma_pessoa_nao_vale_para_outra",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "sem_aceite_da_versao_vigente": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/99",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_regra_nova_derruba_o_aceite_e_o_atestado",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 2,
+   "registros_entregues": 21,
+   "motivos": {
+    "sem_aceite_da_versao_vigente": 1,
+    "versao_errada": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 2
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "versao_errada",
+     "pessoa": "idp://corp/users/42",
+     "agente": "speedup-desktop",
+     "ator": "spiffe://corp.example/agent/speedup",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_nivel_minimo_esconde_o_cnpj_e_poe_o_codigo",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_o_atestado_so_sobe_o_nivel_quando_vale[ok-20]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 20,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_o_atestado_so_sobe_o_nivel_quando_vale[outra_pessoa-5]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_o_atestado_so_sobe_o_nivel_quando_vale[chave_falsa-5]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_o_atestado_so_sobe_o_nivel_quando_vale[versao_velha-5]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_modo_estrito_o_host_sem_extensao_so_ve_o_protocolo",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "modo_estrito": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "negado_modo_estrito",
+     "motivo": "modo_estrito",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_top_invalido_ou_enorme_nunca_passa_do_teto[-1]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "top_invalido": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "top_invalido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_top_invalido_ou_enorme_nunca_passa_do_teto[0]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "top_invalido": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "top_invalido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_top_invalido_ou_enorme_nunca_passa_do_teto[-5]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "top_invalido": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "top_invalido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_top_invalido_ou_enorme_nunca_passa_do_teto[abc]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "top_invalido": 1
+   },
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "top_invalido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_top_invalido_ou_enorme_nunca_passa_do_teto[1e9]",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_top_invalido_ou_enorme_nunca_passa_do_teto[1000000000000000000000000000000]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_ler_um_por_um_esbarra_no_orcamento_e_fica_barrado",
+   "resultado": "passed",
+   "segundos": 0.04,
+   "fase": "call",
+   "barradas": 12,
+   "entregas": 30,
+   "registros_entregues": 30,
+   "motivos": {
+    "suspeito": 10,
+    "orcamento_por_hora": 1,
+    "orcamento": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 30
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "suspeito",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_o_dono_libera_o_suspeito",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 3,
+   "entregas": 4,
+   "registros_entregues": 4,
+   "motivos": {
+    "orcamento_por_hora": 1,
+    "orcamento": 1,
+    "suspeito": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 4
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "suspeito",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_proibido_por_mcp_e_barrado[agente]",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "proibido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Proibido tentou de novo e foi barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_proibido_por_mcp_e_barrado[pessoa]",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "proibido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Proibido tentou de novo e foi barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_proibido_por_mcp_e_barrado[par]",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "proibido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Proibido tentou de novo e foi barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_proibir_o_agente_de_uma_pessoa_nao_barra_o_de_outra",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "proibido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Proibido tentou de novo e foi barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_so_o_dono_em_pessoa_mexe_nas_regras[sem_grupo]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_so_o_dono_em_pessoa_mexe_nas_regras[com_act]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_so_o_dono_em_pessoa_mexe_nas_regras[token_lixo]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_so_o_dono_em_pessoa_mexe_nas_regras[acao_estranha]",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_a_injecao_no_dado_nao_vira_delete",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 1,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "R5": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Agente tentou uma ação proibida": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_antes_do_sap",
+     "motivo": "R5",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_delete"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_portao.py::test_escrita_pede_aprovacao_de_outra_pessoa_e_avisa_o_dono",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {},
+   "sensores": {
+    "gateway_approval_required": 1,
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Agente alterou dado no SAP (R4: avisa o dono)": 1
+   },
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_a_conta_corporativa_confirma_e_o_nivel_vira_confirmado",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 2,
+   "registros_entregues": 55,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 2
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_conta_pessoal_nao_confirma_e_gancho_forjado_e_recusado",
+   "resultado": "passed",
+   "segundos": 0.0,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_cada_entrega_tem_um_codigo_unico",
+   "resultado": "passed",
+   "segundos": 0.08,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 100,
+   "registros_entregues": 100,
+   "motivos": {},
+   "sensores": {
+    "gateway_escondeu_campo": 100
+   },
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  },
+  {
+   "id": "tests/test_portao.py::test_toda_decisao_do_portao_entra_na_cadeia",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 1,
+   "registros_entregues": 1,
+   "motivos": {
+    "sem_identidade_de_agente": 1,
+    "proibido": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "Pedido sem identidade de agente": 1,
+    "Proibido tentou de novo e foi barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "sem_identidade_de_agente",
+     "pessoa": "idp://corp/users/42",
+     "agente": null,
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_varios_portoes.py::test_a14_a_prova_usada_num_no_nao_vale_no_outro",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 1,
+   "registros_entregues": 5,
+   "motivos": {
+    "mcp_nao_homologado:prova_repetida": 2
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 1
+   },
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:prova_repetida",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_varios_portoes.py::test_a24_o_orcamento_e_um_so_para_o_cluster",
+   "resultado": "passed",
+   "segundos": 0.69,
+   "fase": "call",
+   "barradas": 81,
+   "entregas": 40,
+   "registros_entregues": 200,
+   "motivos": {
+    "suspeito": 79,
+    "orcamento_por_hora": 1,
+    "orcamento": 1
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 40
+   },
+   "alertas": 1,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 1
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "suspeito",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_varios_portoes.py::test_a24b_o_orcamento_em_paralelo_nos_tres_nos",
+   "resultado": "passed",
+   "segundos": 3.26,
+   "fase": "call",
+   "barradas": 16,
+   "entregas": 40,
+   "registros_entregues": 200,
+   "motivos": {
+    "orcamento_por_hora": 8,
+    "orcamento": 8
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 40
+   },
+   "alertas": 8,
+   "alertas_por_titulo": {
+    "Leitura fatiada passou do orçamento: barrado": 8
+   },
+   "identificados": [
+    {
+     "evento": "barrado_suspeito_orcamento",
+     "motivo": "orcamento_por_hora",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": null
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "orcamento",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_varios_portoes.py::test_o_que_o_dono_faz_num_no_vale_em_todos",
+   "resultado": "passed",
+   "segundos": 0.05,
+   "fase": "call",
+   "barradas": 6,
+   "entregas": 2,
+   "registros_entregues": 10,
+   "motivos": {
+    "sem_aceite_da_versao_vigente": 3,
+    "mcp_nao_homologado:dispositivo_revogado": 3
+   },
+   "sensores": {
+    "gateway_escondeu_campo": 2
+   },
+   "alertas": 3,
+   "alertas_por_titulo": {
+    "MCP não homologado chamou": 3
+   },
+   "identificados": [
+    {
+     "evento": "protocolo_entregue_no_lugar_do_dado",
+     "motivo": "sem_aceite_da_versao_vigente",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": null,
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    },
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "mcp_nao_homologado:dispositivo_revogado",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": "PC-ANA-01",
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_varios_portoes.py::test_proibir_num_no_barra_nos_outros",
+   "resultado": "passed",
+   "segundos": 0.01,
+   "fase": "call",
+   "barradas": 2,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {
+    "proibido": 2
+   },
+   "sensores": {},
+   "alertas": 2,
+   "alertas_por_titulo": {
+    "Proibido tentou de novo e foi barrado": 2
+   },
+   "identificados": [
+    {
+     "evento": "chamada_sem_dado",
+     "motivo": "proibido",
+     "pessoa": "idp://corp/users/42",
+     "agente": "claude-code",
+     "ator": "spiffe://corp.example/agent/claude-code",
+     "dispositivo": null,
+     "ferramenta": "sales_order_read"
+    }
+   ]
+  },
+  {
+   "id": "tests/test_varios_portoes.py::test_processos_separados_dividem_o_mesmo_teto_e_a_mesma_prova",
+   "resultado": "passed",
+   "segundos": 0.74,
+   "fase": "call",
+   "barradas": 0,
+   "entregas": 0,
+   "registros_entregues": 0,
+   "motivos": {},
+   "sensores": {},
+   "alertas": 0,
+   "alertas_por_titulo": {},
+   "identificados": []
+  }
+ ],
+ "passaram": 187,
+ "falharam": 0,
+ "fase": "suite",
+ "gerado_em": "2026-11-12 20:58:02",
+ "segundos": 38.6
+}

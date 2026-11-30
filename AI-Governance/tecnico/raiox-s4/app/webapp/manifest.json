@@ -1,0 +1,81 @@
+{
+  "_version": "1.32.0",
+  "sap.app": {
+    "id": "rievo.raiox",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": { "version": "1.0.0" },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZUI_RIEVO_RAIOX_O2/",
+        "type": "OData",
+        "settings": { "odataVersion": "2.0", "annotations": ["ZUI_RIEVO_RAIOX_O2_VAN"] }
+      },
+      "ZUI_RIEVO_RAIOX_O2_VAN": {
+        "uri": "/sap/opu/odata/IWFND/CATALOGSERVICE;v=2/Annotations(TechnicalName='ZUI_RIEVO_RAIOX_O2_VAN',Version='0001')/$value/",
+        "type": "ODataAnnotation",
+        "settings": { "localUri": "localService/ZUI_RIEVO_RAIOX_O2_VAN.xml" }
+      }
+    },
+    "crossNavigation": {
+      "inbounds": {
+        "raiox-display": {
+          "semanticObject": "RievoRaioX",
+          "action": "display",
+          "title": "{{appTitle}}",
+          "subTitle": "{{appSubTitle}}",
+          "icon": "sap-icon://shield",
+          "signature": { "parameters": {}, "additionalParameters": "allowed" }
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": { "icon": "sap-icon://shield" },
+    "deviceTypes": { "desktop": true, "tablet": true, "phone": true }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.96.0",
+      "libs": {
+        "sap.ui.core": {},
+        "sap.ui.generic.app": {},
+        "sap.suite.ui.generic.template": {}
+      }
+    },
+    "models": {
+      "i18n": { "type": "sap.ui.model.resource.ResourceModel", "uri": "i18n/i18n.properties" },
+      "@i18n": { "type": "sap.ui.model.resource.ResourceModel", "uri": "i18n/i18n.properties" },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": { "defaultBindingMode": "OneWay", "defaultCountMode": "Inline", "refreshAfterChange": false }
+      }
+    },
+    "contentDensities": { "compact": true, "cozy": true }
+  },
+  "sap.ui.generic.app": {
+    "_version": "1.3.0",
+    "settings": { "forceGlobalRefresh": false, "objectPageHeaderType": "Dynamic" },
+    "pages": {
+      "ListReport|Achado": {
+        "entitySet": "Achado",
+        "component": {
+          "name": "sap.suite.ui.generic.template.ListReport",
+          "list": true,
+          "settings": { "condensedTableLayout": true, "smartVariantManagement": true, "enableTableFilterInPageVariant": true }
+        },
+        "pages": {
+          "ObjectPage|Achado": {
+            "entitySet": "Achado",
+            "component": { "name": "sap.suite.ui.generic.template.ObjectPage" }
+          }
+        }
+      }
+    }
+  },
+  "sap.fiori": { "registrationIds": [], "archeType": "transactional" }
+}
